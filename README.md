@@ -1,0 +1,6 @@
+# Gerundo, beta
+Mappa viva del territorio tra Adda e Serio: mappa con filtri, Scopri, pagine dei 47 comuni. Sito statico, nessuna compilazione: basta servire `sito/`.
+- `sito/app.js`: tutto il codice. `sito/dati/`: i dati. `sito/config.js`: indirizzo per le proposte (vuoto: il testo si copia).
+- `strumenti/comuni.py` e `strumenti/voci.py` generano `comuni.json`, `voci.json` e `calendario.json`: i testi si correggono lì.
+- Regole: nessun fatto inventato, ogni racconto con la fonte, dubbi dichiarati, testi riscritti e mai copiati, nessun nome di persone viventi senza consenso, nessun invito a entrare in terreni privati, nessuna posizione esatta di specie rare. Le proposte dei lettori si rileggono prima di pubblicarle.
+- Il sito «Tra Adda e Serio» resta separato e non si tocca.
