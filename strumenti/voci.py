@@ -50,7 +50,7 @@ for v in V: assert set(v['c'])<=nomi,v['c']
 # calendario: m mese, g giorno (0 = tutto il mese), fine: testo sul quando
 C=[
 (2,0,'La fiera di Sant\'Apollonia','A Rivolta, la seconda domenica di febbraio e il lunedì dopo: bestiame, merci, artigianato.','comune-rivolta-d-adda','seconda domenica'),
-(4,2,'Il delitto del Novelletto','La sera del 2 aprile 1490 Caterina degli Uberti fu ferita nel bosco. Lì oggi c\'è Santa Maria della Croce.','l67e560ce',''),
+(4,2,'Il delitto del Novelletto','La sera del 2 aprile 1490 Caterina degli Uberti fu ferita nel bosco. Lì oggi c\'è Santa Maria della Croce.','l792aa90c',''),
 (4,9,'La pace di Lodi','Il 9 aprile 1454 gli Stati italiani firmarono a Lodi circa quarant\'anni di equilibrio.','comune-lodi',''),
 (5,14,'La battaglia di Agnadello','Il 14 maggio 1509 Venezia perse contro i francesi, in questi campi.','comune-agnadello',''),
 (6,0,'Panda a Pandino','Un raduno nato da un gioco di parole.','comune-pandino','un giorno di giugno'),

@@ -177,7 +177,9 @@ function racconta(x,q){const D=$("dlg"),po=window.GERUNDO?.posta||[],mail=po.eve
 $("piu").onclick=()=>racconta(!$("vPagina").hidden?BY[location.hash.slice(1)]:null);
 // --- indirizzi
 let visti=0,ultima="mappa",pronta=0;
-function vai(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch{}const x=BY[h],v=x?"vPagina":h=="scopri"?"vScopri":"vMappa";visti++;if(!x)ultima=h=="scopri"?"scopri":"mappa";
+function vai(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch{}
+ if(h=="l67e560ce")return location.replace("#l792aa90c"); // vecchio doppione del santuario di Santa Maria della Croce
+ const x=BY[h],v=x?"vPagina":h=="scopri"?"vScopri":"vMappa";visti++;if(!x)ultima=h=="scopri"?"scopri":"mappa";
  for(const i of["vMappa","vScopri","vPagina"])$(i).hidden=i!=v;document.querySelectorAll("#viste a").forEach(a=>a.getAttribute("href")=="#"+ultima?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  document.title=(x?nome(x)+", ":"")+"Gerundo, mappa viva";
  if(x)pagina(x);else if(v=="vScopri"){if(!$("vScopri").innerHTML)scopri()}else{map.invalidateSize({animate:false});if(!pronta){pronta=1;tutto()}cose()}}
