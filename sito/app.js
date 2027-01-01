@@ -94,16 +94,24 @@ function fondo(){gF.clearLayers();const o=x=>({renderer:cF,interactive:false,...
  L.polygon(base.per.map(ll),o({stroke:false,fillColor:C.terra,fillOpacity:1})).addTo(gF);li(base.comuni,{color:C.com,weight:1,dashArray:"4 4"});
  li(base.strade.filter(s=>s[0]==2).flatMap(s=>s[1]),{color:C.str,weight:1.5});li(base.strade.filter(s=>s[0]==1).flatMap(s=>s[1]),{color:C.str,weight:3});
  for(const r of base.fiumi)li(r.l,{color:C.fiume,weight:/^(Adda|Serio)$/.test(r.n)?6:2.4})}
-const accesa=t=>!filtro.size||filtro.has(t);
-function sceglie(x,z){const t=tema(x);if(!accesa(t))return 0;const solo=filtro.has(t),s=storia(x);
+// Sottofiltri: per tema, gruppi di tipi. L'ultimo gruppo senza elenco raccoglie quello che resta. Nessuna scelta = tutto il tema.
+const GRUPPI={acqua:[["Fontanili",x=>x.k=="f"||x.t=="Asta di fontanile"],["Rogge con un nome",x=>x.t=="Roggia"&&!x.an],["Rogge senza nome",x=>x.an],["Canali, cavi e fossi"]],
+ natura:[["Robinie",["Robinieto"]],["Salici",["Saliceto"]],["Boschi di riva",["Formazione ripariale"]],["Querce",["Querceto di farnia"]],["Ontani",["Alneto di ontano nero"]],["Rimboschimenti",["Rimboschimento recente"]],["Altri boschi"]],
+ storia:[["Cascine",x=>x.k=="c"],["Chiese e conventi",["Chiesa","Cappella","Oratorio","Convento","Monastero"]],["Santelle e croci",["Santella","Croce"]],["Castelli e torri",["Castello","Torre","Casaforte","Mura","Palazzo fortificato"]],["Palazzi e ville",["Palazzo","Villa"]],["Mulini e chiuse",["Mulino","Opera idraulica"]],["Altri luoghi"]],
+ percorsi:[["A piedi",x=>x.k=="s"],["In bici",x=>x.k=="w"]]};
+const gruppo=x=>x.gr??=(G=>G.findIndex(([,q])=>!q||(typeof q=="function"?q(x):q.includes(x.t))))(GRUPPI[tema(x)]||[]);
+const quantiG={},gruppoN=x=>{const t=tema(x),i=gruppo(x);return quantiG[t+i]??=PT.filter(y=>tema(y)==t&&gruppo(y)==i).length};
+let aperto="",scelti={};const scelto=x=>scelti[tema(x)]?.has(gruppo(x));
+const accesa=x=>{const t=tema(x);return!filtro.size||filtro.has(t)&&(!scelti[t]?.size||scelto(x))};
+function sceglie(x,z){const t=tema(x);if(!accesa(x))return 0;if(scelto(x))return 1;const solo=filtro.has(t),s=storia(x);
  if(x.k=="r")return x.an?z>=14||solo&&z>=12.5:1;if(x.k=="b")return 1;if(via(x))return solo||z>=13;
  return z>=13.5||s&&(z>=11.5||solo)||solo&&z>=12||solo&&x.k=="f"}
 let zPrima=0;function cose(){const C=K(),z=map.getZoom(),vb=map.getBounds().pad(.3);gC.clearLayers();let n=0,tot=0;const big=z<11.5?3.6:z<13?5:z<15?7:9;
  const met=(l,x)=>l.on("click",e=>{L.DomEvent.stop(e);apri(x)}).addTo(gC);
- for(const x of PT){if(!accesa(tema(x)))continue;tot++;if(!sceglie(x,z))continue;n++;const b=x.bb;if(b[2]<vb.getWest()||b[0]>vb.getEast()||b[3]<vb.getSouth()||b[1]>vb.getNorth())continue;
+ for(const x of PT){if(!accesa(x))continue;tot++;if(!sceglie(x,z))continue;n++;const b=x.bb;if(b[2]<vb.getWest()||b[0]>vb.getEast()||b[3]<vb.getSouth()||b[1]>vb.getNorth())continue;
   if(x.k=="b")met(L.polygon(x.g.map(r=>r.map(ll)),{renderer:cC,stroke:!!sat,color:C.natura,weight:filtro.has("natura")?2.5:1.2,fillColor:filtro.has("natura")?C.natura:C.bosco,fillOpacity:sat?(filtro.has("natura")?.4:.18):filtro.has("natura")?.75:.8}),x);
   else if(x.l)met(L.polyline(x.l.map(s=>s.map(ll)),{renderer:cC,color:via(x)?C.percorsi:x.an?C.min:filtro.has("acqua")?C.acqua:C.rog,weight:via(x)?4:x.an?1.6:z<12?1.6:3,dashArray:x.k=="s"?"8 7":null}),x)}
- for(const x of PT)if(!x.l&&!x.g&&accesa(tema(x))&&sceglie(x,z)&&vb.contains(ll(x.p)))met(L.circleMarker(ll(x.p),{renderer:cC,radius:storia(x)?big*1.15:big*.8,color:C.terra,weight:storia(x)?2:1,fillColor:C[tema(x)],fillOpacity:sat||storia(x)?1:.6}),x);
+ for(const x of PT)if(!x.l&&!x.g&&accesa(x)&&sceglie(x,z)&&vb.contains(ll(x.p)))met(L.circleMarker(ll(x.p),{renderer:cC,radius:Math.max(storia(x)?big*1.15:big*.8,scelto(x)&&gruppoN(x)<160?5.5:0),color:C.terra,weight:storia(x)?2:1,fillColor:C[tema(x)],fillOpacity:sat||storia(x)?1:.6}),x);
  $("stato").textContent=n<tot&&z<13.5?"Avvicinati per vedere tutti i luoghi":"";
  if(Math.floor(z*2)!=zPrima){zPrima=Math.floor(z*2);nomi(z)}evid()}
 function nomi(z){gN.clearLayers();const gr=["Crema","Lodi","Pandino","Caravaggio","Rivolta d'Adda","Montodine","Mozzanica"],m=(p,h,c)=>L.marker(ll(p),{icon:L.divIcon({className:"nc "+c,html:h}),keyboard:false,interactive:c!="fi"}).addTo(gN);
@@ -121,8 +129,13 @@ function apri(x){sel=x;const c=comDi(x),F=volto(x),t=testo(x)[0]||"";const B=$("
 function chiudi(){sel=null;$("breve").hidden=true;evid()}
 map.on("click",chiudi);let tm;map.on("moveend zoomend",()=>{clearTimeout(tm);tm=setTimeout(cose,40)});
 const punto=k=>`<i class="pt" style="--c:var(--${k=="comuni"?"comune":k})"></i>`;
-function filtri(){$("filtri").innerHTML=SUMAPPA.map(k=>`<button class="chip" style="--c:var(--${k})" data-k="${k}" aria-pressed="${filtro.has(k)}">${punto(k)}${TEMI[k]}</button>`).join("")+(acceso?`<button class="chip" data-spegni="1" aria-label="Togli ${esc(acceso.n)} dalla mappa"><b>${esc(acceso.n)}</b> ${acceso.ids.length} fontanili ×</button>`:"")+(filtro.size?'<button class="chip" data-k="">Mostra tutto</button>':"")}
-$("filtri").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.spegni){acceso=null;filtri();cose();return}const k=b.dataset.k;if(!k)filtro.clear();else filtro.has(k)?filtro.delete(k):filtro.add(k);const s=$("filtri").scrollLeft;filtri();$("filtri").scrollLeft=s;cose()};
+const pulisci=()=>{filtro.clear();scelti={};aperto=""};
+function filtri(){const n=k=>scelti[k]?.size;$("filtri").innerHTML=SUMAPPA.map(k=>`<button class="chip" style="--c:var(--${k})" data-k="${k}" aria-pressed="${filtro.has(k)}" aria-expanded="${aperto==k}" aria-controls="sotto">${punto(k)}${TEMI[k]}${n(k)?` <b class="nr" aria-label="${n(k)} ${n(k)==1?"tipo scelto":"tipi scelti"}">${n(k)}</b>`:""}</button>`).join("")+(acceso?`<button class="chip" data-spegni="1" aria-label="Togli ${esc(acceso.n)} dalla mappa"><b>${esc(acceso.n)}</b> ${acceso.ids.length} fontanili ×</button>`:"")+(filtro.size?'<button class="chip" data-k="">Mostra tutto</button>':"");
+ const S=$("sotto");S.hidden=!aperto;if(aperto){S.setAttribute("aria-label","Che cosa mostrare in "+TEMI[aperto]);const X=PT.filter(x=>tema(x)==aperto);S.innerHTML=`<button class="chip" data-g="" aria-pressed="${!n(aperto)}">Tutto</button>`+GRUPPI[aperto].map(([g],i)=>{const q=X.filter(x=>gruppo(x)==i).length;return q?`<button class="chip" data-g="${i}" aria-pressed="${!!scelti[aperto]?.has(i)}">${g} <small>${q.toLocaleString("it")}</small></button>`:""}).join("")}}
+const ridisegna=()=>{const a=$("filtri").scrollLeft,b=$("sotto").scrollLeft;filtri();$("filtri").scrollLeft=a;$("sotto").scrollLeft=b;cose()};
+// Primo tocco: accende il tema e apre i suoi tipi. Se il tema è acceso ma un altro è aperto, lo apre. Se è già aperto, lo spegne.
+$("filtri").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(b.dataset.spegni)acceso=null;else if(!k)pulisci();else if(aperto==k){filtro.delete(k);delete scelti[k];aperto=[...filtro].pop()||""}else{filtro.add(k);aperto=k;$("sotto").scrollLeft=0}ridisegna();if(k)$("filtri").querySelector(`[data-k="${k}"]`).focus({preventScroll:true})};
+$("sotto").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g,s=scelti[aperto]??=new Set;if(g==="")s.clear();else s.has(+g)?s.delete(+g):s.add(+g);ridisegna();$("sotto").querySelector(`[data-g="${g}"]`).focus({preventScroll:true})};
 $("qui").onclick=()=>{const no=()=>{$("stato").textContent="Il telefono non mi dà la posizione. Controlla il permesso nel browser."};if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{const q=[p.coords.latitude,p.coords.longitude];io?.remove();io=L.circleMarker(q,{radius:9,color:"#fff",weight:3,fillColor:"#0b0b0b",fillOpacity:1,interactive:false}).addTo(map);if(L.latLngBounds(base.per.map(ll)).pad(.2).contains(q))map.setView(q,15);else $("stato").textContent="Sei fuori dal territorio della mappa."},no,{enableHighAccuracy:true,timeout:9000})};
 // --- ricerca
 let IDX=[],su=-1;function trova(q){const w=pul(q).split(/\s+/).filter(Boolean);if(!w.length)return[];const r=[];for(const [x,n,t] of IDX){if(!w.every(k=>t.includes(k)))continue;const a=pul(q);r.push([x,(n==a?100:n.startsWith(a)?50:n.includes(a)?25:0)+(x.k=="comune"?20:eVoce(x)?15:storia(x)?8:0)-(x.an?40:0)])}return r.sort((a,b)=>b[1]-a[1]).slice(0,12).map(a=>a[0])}
@@ -212,7 +225,7 @@ function pagina(x){const P=$("vPagina"),c=comDi(x),t=testo(x).filter(Boolean),pg
  ${ae?`<div id="aer"><h2>Dall'alto, nel 1954 e oggi</h2>${ae}</div>`:""}
  <div class="inv"><h2>${esc(x.q||(storia(x)?"Hai sentito raccontare altro?":"Che cosa sai di questo posto?"))}</h2><button class="primo rac">Racconta</button></div>${corpo}
  ${"fbcl".includes(x.k)?`<p class="nota" style="margin-top:40px">Molti luoghi sono su terreno privato: resta sulle strade aperte.</p>`:""}</div>`;
- P.scrollTop=0;P.querySelector(".ind").onclick=()=>visti>1?history.back():(location.hash=ultima);const lu=P.querySelector(".luci");if(lu)lu.onclick=()=>{acceso={n:x.n,ids:x.fo};sel=null;$("breve").hidden=true;filtri();location.hash="mappa";setTimeout(()=>{map.fitBounds(L.latLngBounds(x.fo.map(i=>ll(BY[i].p))),{padding:[60,80],animate:false,maxZoom:14});cose()},60)};if(suM)P.querySelector(".mp").onclick=()=>{filtro.clear();filtri();location.hash="mappa";setTimeout(()=>{apri(suM);porta(suM)},60)};P.querySelector(".rac").onclick=()=>racconta(x);
+ P.scrollTop=0;P.querySelector(".ind").onclick=()=>visti>1?history.back():(location.hash=ultima);const lu=P.querySelector(".luci");if(lu)lu.onclick=()=>{acceso={n:x.n,ids:x.fo};sel=null;$("breve").hidden=true;filtri();location.hash="mappa";setTimeout(()=>{map.fitBounds(L.latLngBounds(x.fo.map(i=>ll(BY[i].p))),{padding:[60,80],animate:false,maxZoom:14});cose()},60)};if(suM)P.querySelector(".mp").onclick=()=>{pulisci();filtri();location.hash="mappa";setTimeout(()=>{apri(suM);porta(suM)},60)};P.querySelector(".rac").onclick=()=>racconta(x);
  const A=$("aer");if(A){const im=[...A.querySelectorAll("img")];let ko=0;im.forEach(i=>i.onerror=()=>{i.remove();if(++ko==im.length)A.remove()});const R=A.querySelector("input");R.oninput=()=>A.querySelector(".q").style.setProperty("--t",R.value+"%")}
  guarda(P);frecce(P);P.focus({preventScroll:true})}
 // --- racconta: prepara una proposta, non la spedisce da sola
