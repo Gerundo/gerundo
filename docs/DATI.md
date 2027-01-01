@@ -17,6 +17,8 @@ Boschi: `ha` ettari, `g` poligono, `pr` da guardare per primo. Cascine e luoghi:
 
 **`comuni.json`**, **`voci.json`**, **`calendario.json`**: pagine dei comuni, piatti e leggende, date. Li generano `strumenti/comuni.py` e `strumenti/voci.py`. Nel calendario le sagre hanno luogo, dedica e fonte `f`; `dc:1` vuol dire da confermare.
 
+**`proverbi.json`**: i proverbi del vocabolario di Samarani (1852). `n` il dialetto come nel libro, `i` la traduzione alla lettera, `v` che cosa vuol dire, solo dove la traduzione non basta, `pg` la pagina, `nt` una nota dove serve, `g` il gruppo. Lo genera `strumenti/proverbi.py`.
+
 **`frazioni.json`**: una pagina per frazione, `k:"fraz"`, campi come in `comuni.json`; `c` è il comune. Senza `t` la pagina dice che la storia manca e chiede di raccontarla. Lo genera `strumenti/frazioni_pagine.py`, che segna anche in `calendario.json` la frazione di ogni sagra (`fz`).
 
 **`natura.json`**: piante, animali, pesci, parole, piatti e storie. Lo genera `strumenti/natura.py`. Campi come in `voci.json`, più `lat` nome latino, `d` dialetto, `q` domanda a chi legge, `lg` voci collegate (il legame vale nei due sensi), `m` mesi `[dal, al, che cosa]`, `fo` id dei fontanili dove il censimento ha segnato la pianta. Delle specie rare o protette non si scrive mai il luogo esatto.

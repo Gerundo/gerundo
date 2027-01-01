@@ -1,0 +1,622 @@
+[
+{
+"id": "proverbio-s-agnes-cor-la-luzerta-per-la-ses",
+"g": "Stagioni, terra e bestie",
+"n": "S. Agnes cor la luzerta per la ses",
+"i": "A sant'Agnese la lucertola corre lungo la siepe.",
+"v": "A fine gennaio, nelle giornate tiepide, la lucertola esce già: la primavera comincia ad avvicinarsi.",
+"pg": 14,
+"nt": "Sant'Agnese è il 21 gennaio."
+},
+{
+"id": "proverbio-april-gnaca-n-fil",
+"g": "Stagioni, terra e bestie",
+"n": "April gnaca 'n fil",
+"i": "Aprile, neanche un filo.",
+"v": "Ad aprile non toglierti neanche un filo di vestiti. Il giuggiolo mette le foglie tardi: aspetta lui.",
+"pg": 18
+},
+{
+"id": "proverbio-in-agost-gh-e-la-furia-dei-melu",
+"g": "Stagioni, terra e bestie",
+"n": "In agost gh'è la furia dei melû",
+"i": "In agosto c'è la furia dei meloni.",
+"v": "Agosto è il mese dei meloni: ce ne sono in abbondanza.",
+"pg": 98
+},
+{
+"id": "proverbio-quand-el-sul-el-turna-n-dre-la-matina-l-aqua",
+"g": "Stagioni, terra e bestie",
+"n": "Quand el sûl el tûrna 'n drè, la matina l'aqua ai pe",
+"i": "Quando il sole torna indietro, la mattina l'acqua ai piedi.",
+"v": "È un segno di pioggia per il giorno dopo. Forse si parla del sole che la sera sparisce dietro le nuvole e poi riappare.",
+"pg": 251
+},
+{
+"id": "proverbio-ne-l-fred-ne-l-cald-la-maia-miga-l-luf",
+"g": "Stagioni, terra e bestie",
+"n": "Nè 'l fred, nè 'l cald la maia miga 'l lùf",
+"i": "Né il freddo né il caldo li mangia il lupo.",
+"v": "Il freddo e il caldo, presto o tardi, arrivano sempre.",
+"pg": 127
+},
+{
+"id": "proverbio-tera-negra-fa-bon-froet-tera-bianca-guasta-t",
+"g": "Stagioni, terra e bestie",
+"n": "Tèra negra fa bon frœt, tèra bianca guasta tœt",
+"i": "Terra nera fa buon frutto, terra bianca guasta tutto.",
+"v": "La terra scura rende bene, quella chiara stanca presto le colture.",
+"pg": 262
+},
+{
+"id": "proverbio-aspeta-caal-che-erba-cres",
+"g": "Stagioni, terra e bestie",
+"n": "Aspèta caal che erba crès",
+"i": "Aspetta, cavallo, che l'erba cresce.",
+"v": "Si dice a chi deve aspettare una cosa che chissà quando arriva.",
+"pg": 20
+},
+{
+"id": "proverbio-in-mancansa-de-caai-se-fa-trota-i-azen",
+"g": "Stagioni, terra e bestie",
+"n": "In mancansa de caai se fa trotà i azen",
+"i": "In mancanza di cavalli si fanno trottare gli asini.",
+"v": "Quando manca il meglio, ci si arrangia con quello che c'è.",
+"pg": 21
+},
+{
+"id": "proverbio-mort-el-gat-ga-salta-aturne-i-rat",
+"g": "Stagioni, terra e bestie",
+"n": "Mòrt el gat ga salta atûrne i rat",
+"i": "Morto il gatto, gli saltano intorno i topi.",
+"v": "Quando chi comandava perde la forza, chi lo temeva ne approfitta.",
+"pg": 188
+},
+{
+"id": "proverbio-vea-la-gata-bala-i-rat",
+"g": "Stagioni, terra e bestie",
+"n": "Vea la gata bala i rat",
+"i": "Via la gatta, ballano i topi.",
+"v": "Quando manca chi sorveglia, gli altri fanno quello che vogliono.",
+"pg": 188
+},
+{
+"id": "proverbio-ne-a-taola-ne-n-let-no-sa-ve-mai-vec",
+"g": "A tavola",
+"n": "Nè a taola nè 'n lèt no sa ve mai vèc",
+"i": "Né a tavola né a letto si diventa mai vecchi.",
+"pg": 257
+},
+{
+"id": "proverbio-pa-che-canta-vi-che-salta-e-formai-che-pians",
+"g": "A tavola",
+"n": "Pa che canta, vi che salta e formai che pians",
+"i": "Pane che canta, vino che salta e formaggio che piange.",
+"v": "Il pane buono scrocchia, il vino buono è vivace, il formaggio buono fa la goccia.",
+"pg": 283
+},
+{
+"id": "proverbio-val-puse-n-piat-de-buna-cera-che-toete-le-pi",
+"g": "A tavola",
+"n": "Val pusè 'n piat de bùna cera, che tœte le pitanse del mûnd",
+"i": "Vale più un piatto di buona cera che tutte le pietanze del mondo.",
+"v": "Conta più essere accolti con un viso contento che mangiare bene.",
+"pg": 55
+},
+{
+"id": "proverbio-pansa-piena-no-considera-la-oda",
+"g": "A tavola",
+"n": "Pansa piena no considera la ôda",
+"i": "Pancia piena non considera la vuota.",
+"v": "Chi ha mangiato non capisce chi ha fame.",
+"pg": 162
+},
+{
+"id": "proverbio-ne-pa-ne-pagn-no-fa-mai-dan",
+"g": "A tavola",
+"n": "Nè pa nè pagn no fa mai dan",
+"i": "Né pane né panni fanno mai danno.",
+"v": "Cibo e vestiti non sono mai di troppo, in nessuna stagione.",
+"pg": 161
+},
+{
+"id": "proverbio-o-mangia-sta-menestra-o-salta-sta-fenestra",
+"g": "A tavola",
+"n": "O mangia sta menèstra o salta sta fenèstra",
+"i": "O mangi questa minestra o salti questa finestra.",
+"v": "Non c'è altra scelta: o accetti questo o niente.",
+"pg": 89
+},
+{
+"id": "proverbio-se-no-l-e-soepa-l-e-pa-moi",
+"g": "A tavola",
+"n": "Se no l'è sœpa l'è pa mòi",
+"i": "Se non è zuppa è pane bagnato.",
+"v": "Cambia il nome, ma la cosa è la stessa.",
+"pg": 223
+},
+{
+"id": "proverbio-toet-ve-a-tai-fina-i-unge-de-pela-l-ai",
+"g": "A tavola",
+"n": "Tœt ve a tai fina i ûnge de pelà l'ai",
+"i": "Tutto viene buono, perfino le unghie per pelare l'aglio.",
+"v": "Ogni cosa, anche la più piccola, prima o poi serve.",
+"pg": 275
+},
+{
+"id": "proverbio-coi-sold-sa-fa-toet",
+"g": "Soldi e roba",
+"n": "Coi sòld sa fa tœt",
+"i": "Coi soldi si fa tutto.",
+"pg": 233
+},
+{
+"id": "proverbio-sold-e-amesesia-romp-el-col-a-la-gioestesia",
+"g": "Soldi e roba",
+"n": "Sold e amesesia romp el côl a la giœstesia",
+"i": "Soldi e amicizia rompono il collo alla giustizia.",
+"v": "Chi ha soldi e amici riesce a piegare anche la giustizia.",
+"pg": 15
+},
+{
+"id": "proverbio-chi-poe-spend-men-spend",
+"g": "Soldi e roba",
+"n": "Chi pœ spend men spend",
+"i": "Chi più spende meno spende.",
+"v": "La roba che costa troppo poco spesso non conviene.",
+"pg": 238
+},
+{
+"id": "proverbio-chi-mpresta-perd-la-esta",
+"g": "Soldi e roba",
+"n": "Chi 'mprèsta perd la èsta",
+"i": "Chi presta perde la veste.",
+"v": "Chi presta rischia di non riavere la sua roba.",
+"pg": 111
+},
+{
+"id": "proverbio-chi-fa-sigurta-se-prepara-da-paga",
+"g": "Soldi e roba",
+"n": "Chi fa sigurtà se prepara da pagà",
+"i": "Chi fa da garante si prepara a pagare.",
+"pg": 229
+},
+{
+"id": "proverbio-erur-no-paga-debet",
+"g": "Soldi e roba",
+"n": "Erùr no paga dèbet",
+"i": "Errore non paga debito.",
+"v": "Un conto sbagliato non cancella il debito: si corregge e si paga.",
+"pg": 84
+},
+{
+"id": "proverbio-chi-romp-paga",
+"g": "Soldi e roba",
+"n": "Chi romp paga",
+"i": "Chi rompe paga.",
+"pg": 197
+},
+{
+"id": "proverbio-doe-ghe-n-e-ghen-va",
+"g": "Soldi e roba",
+"n": "Doe ghe n'è ghèn va",
+"i": "Dove ce n'è, ne va.",
+"v": "I soldi vanno da chi ne ha già.",
+"pg": 84
+},
+{
+"id": "proverbio-la-roba-de-i-altre-porta-vea-la-soa",
+"g": "Soldi e roba",
+"n": "La ròba de i altre pòrta vea la sòa",
+"i": "La roba degli altri porta via la propria.",
+"v": "Chi prende la roba degli altri finisce per perdere anche la propria.",
+"pg": 196
+},
+{
+"id": "proverbio-la-farina-del-diaol-la-va-toeta-n-croesca",
+"g": "Soldi e roba",
+"n": "La farina del diaol la va tœta 'n crœsca",
+"i": "La farina del diavolo va tutta in crusca.",
+"v": "Quello che si guadagna in modo disonesto non dura.",
+"pg": 77
+},
+{
+"id": "proverbio-chi-zoga-de-testa-paga-de-borsa",
+"g": "Soldi e roba",
+"n": "Chi zoga de tèsta paga de borsa",
+"i": "Chi gioca di testa paga di borsa.",
+"v": "Il senso non è sicuro. Forse: chi fa di testa sua ne paga le spese.",
+"pg": 291
+},
+{
+"id": "proverbio-val-puse-ighen-che-saighen",
+"g": "Soldi e roba",
+"n": "Val pusè ìghen che saìghen",
+"i": "Vale più averne che saperne.",
+"v": "Serve più avere fortuna e mezzi che avere studiato.",
+"pg": 201
+},
+{
+"id": "proverbio-manch-parole-e-puse-fati",
+"g": "Parole e fatti",
+"n": "Manch parole e pusè fati",
+"i": "Meno parole e più fatti.",
+"pg": 132
+},
+{
+"id": "proverbio-la-bus-gia-ga-le-gambe-curte",
+"g": "Parole e fatti",
+"n": "La bus'gìa ga le gambe curte",
+"i": "La bugia ha le gambe corte.",
+"pg": 41
+},
+{
+"id": "proverbio-na-parola-taca-l-altra",
+"g": "Parole e fatti",
+"n": "Na parola taca l'altra",
+"i": "Una parola attacca l'altra.",
+"pg": 255
+},
+{
+"id": "proverbio-chi-sa-loda-s-ambroda",
+"g": "Parole e fatti",
+"n": "Chi sa loda s'ambroda",
+"i": "Chi si loda s'imbroda.",
+"pg": 127
+},
+{
+"id": "proverbio-chi-ga-tort-baia-poe-tort",
+"g": "Parole e fatti",
+"n": "Chi ga tòrt baia pœ tòrt",
+"i": "Chi ha torto abbaia di più.",
+"v": "Chi ha torto è quello che protesta di più.",
+"pg": 267,
+"nt": "Il libro stampa «tòrt» due volte: la seconda forse doveva essere «fòrt», più forte."
+},
+{
+"id": "proverbio-puse-aparensa-che-sostanza",
+"g": "Parole e fatti",
+"n": "Pusê aparensa che sostanza",
+"i": "Più apparenza che sostanza.",
+"pg": 18
+},
+{
+"id": "proverbio-pari-e-no-es-l-e-come-ordi-e-no-tes",
+"g": "Parole e fatti",
+"n": "Parì e no ès, l'è come ordì e no tès",
+"i": "Parere e non essere è come ordire e non tessere.",
+"pg": 163
+},
+{
+"id": "proverbio-tegn-le-ma-a-caza-e-la-lengua-nei-dent",
+"g": "Parole e fatti",
+"n": "Tègn le ma a caza e la lengua nei dent",
+"i": "Tenere le mani a casa e la lingua fra i denti.",
+"v": "Non toccare quello che non è tuo e non parlare a sproposito.",
+"pg": 259
+},
+{
+"id": "proverbio-toeg-i-cred-de-saighen",
+"g": "Parole e fatti",
+"n": "Tœg i crèd de saìghen",
+"i": "Tutti credono di saperne.",
+"v": "Ognuno è convinto di saperla giusta.",
+"pg": 201
+},
+{
+"id": "proverbio-chi-pol-ioetas-sa-ioete",
+"g": "Stare con gli altri",
+"n": "Chi pol iœtas sa iœte",
+"i": "Chi può aiutarsi si aiuti.",
+"v": "Chi ha i mezzi per cavarsela se la cavi.",
+"pg": 108
+},
+{
+"id": "proverbio-prema-te-e-po-i-to-e-po-i-altre-se-ta-po",
+"g": "Stare con gli altri",
+"n": "Prema te e po i tò, e po i altre se ta pò",
+"i": "Prima te, poi i tuoi, e poi gli altri se puoi.",
+"v": "Prima si pensa a sé e ai propri, poi agli altri.",
+"pg": 265
+},
+{
+"id": "proverbio-tra-carne-e-ungia-bizogna-miga-metes-de-mez",
+"g": "Stare con gli altri",
+"n": "Tra carne e ûngia bizògna miga mètes de mèz",
+"i": "Tra carne e unghia non bisogna mettersi in mezzo.",
+"v": "Non intrometterti nelle liti tra parenti stretti o tra persone molto legate.",
+"pg": 275
+},
+{
+"id": "proverbio-sta-miga-be-a-fa-endeta",
+"g": "Stare con gli altri",
+"n": "Sta miga be a fa endèta",
+"i": "Non sta bene fare vendetta.",
+"v": "Meglio aspettare: chi ha fatto un torto prima o poi lo paga da solo.",
+"pg": 280
+},
+{
+"id": "proverbio-vif-e-lasa-vif",
+"g": "Stare con gli altri",
+"n": "Vif e lasà vif",
+"i": "Vivere e lasciar vivere.",
+"pg": 284
+},
+{
+"id": "proverbio-a-fa-be-a-n-vila-sa-se-troa-cagat-in-ma",
+"g": "Stare con gli altri",
+"n": "A fa be a 'n vilà sa se troa cagat in ma",
+"i": "A far bene a un villano ci si trova merda in mano.",
+"v": "Chi fa del bene a una persona villana viene ripagato male.",
+"pg": 284
+},
+{
+"id": "proverbio-zogh-de-ma-zogh-de-vila",
+"g": "Stare con gli altri",
+"n": "Zogh de ma zogh de vilà",
+"i": "Gioco di mani, gioco da villani.",
+"v": "Scherzare con le mani è da maleducati.",
+"pg": 284
+},
+{
+"id": "proverbio-confida-i-secret-a-le-done",
+"g": "Stare con gli altri",
+"n": "Confidà i secret a le done",
+"i": "Confidare i segreti alle donne.",
+"v": "È come gridarli a tutti. Un pregiudizio di quel tempo.",
+"pg": 79
+},
+{
+"id": "proverbio-toec-i-ga-i-so-difet",
+"g": "Stare con gli altri",
+"n": "Tœc i ga i sò difèt",
+"i": "Tutti hanno i loro difetti.",
+"pg": 232
+},
+{
+"id": "proverbio-i-om-no-i-se-mizura-miga-a-bras",
+"g": "Stare con gli altri",
+"n": "I om no i se mizura miga a bras",
+"i": "Gli uomini non si misurano a braccia.",
+"v": "Una persona non si giudica dalla statura. Il braccio era una misura di lunghezza.",
+"pg": 142
+},
+{
+"id": "proverbio-chi-nas-da-legn-sent-da-soca",
+"g": "Stare con gli altri",
+"n": "Chi nas da lègn sent da sòca",
+"i": "Chi nasce dal legno sa di ceppo.",
+"v": "I figli assomigliano ai genitori.",
+"pg": 233
+},
+{
+"id": "proverbio-come-l-e-l-soch-ve-fora-le-tape",
+"g": "Stare con gli altri",
+"n": "Come l'è 'l sòch ve fora le tape",
+"i": "Com'è il ceppo, così vengono le schegge.",
+"v": "I figli assomigliano ai genitori, come le schegge al ceppo.",
+"pg": 257
+},
+{
+"id": "proverbio-chi-ga-la-tegna-se-la-grate",
+"g": "Stare con gli altri",
+"n": "Chi ga la tègna se la grate",
+"i": "Chi ha la tigna se la gratti.",
+"v": "Chi ha un guaio, o se l'è cercato, ci pensi da solo.",
+"pg": 260
+},
+{
+"id": "proverbio-per-na-olta-la-se-ghe-fa-a-so-padre",
+"g": "Stare con gli altri",
+"n": "Per na olta la se ghe fa a sò padre",
+"i": "Per una volta la si fa anche a proprio padre.",
+"v": "Il senso non è sicuro. Forse: una volta si può ingannare chiunque, perfino il proprio padre, ma la seconda no.",
+"pg": 159
+},
+{
+"id": "proverbio-poereta-se-ma-coi-caei-fora-de-i-oc",
+"g": "Stare con gli altri",
+"n": "Poerèta sé, ma coi caèi fora de i oc",
+"i": "Poveretta sì, ma coi capelli fuori dagli occhi.",
+"v": "Povera, ma a testa alta: chi è onesto può mostrare la faccia.",
+"pg": 175
+},
+{
+"id": "proverbio-l-amor-l-imbenda-i-og",
+"g": "Stare con gli altri",
+"n": "L'amor l'imbenda i og",
+"i": "L'amore benda gli occhi.",
+"pg": 16
+},
+{
+"id": "proverbio-ioetet-che-dio-ta-ioeta",
+"g": "Dio, i santi e il diavolo",
+"n": "Iœtet che Dio ta iœta",
+"i": "Aiutati che Dio ti aiuta.",
+"v": "Datti da fare per primo: chi si muove trova da mangiare, chi sta fermo resta a secco.",
+"pg": 108
+},
+{
+"id": "proverbio-el-signur-dis-joetet-che-ta-joetero",
+"g": "Dio, i santi e il diavolo",
+"n": "El Signûr dis jœtet, che ta jœterò",
+"i": "Il Signore dice: aiutati, che ti aiuterò.",
+"v": "Comincia tu il lavoro, e l'aiuto arriverà.",
+"pg": 229
+},
+{
+"id": "proverbio-el-signur-lasa-fa-ma-mai-strafa",
+"g": "Dio, i santi e il diavolo",
+"n": "El Signûr lasa fa, ma mai strafà",
+"i": "Il Signore lascia fare, ma mai strafare.",
+"v": "Chi fa del male può passarla liscia per un po', ma prima o poi il conto arriva.",
+"pg": 229
+},
+{
+"id": "proverbio-el-signur-el-da-la-tegna-e-l-capel-de-quatal",
+"g": "Dio, i santi e il diavolo",
+"n": "El Signùr el dà la tègna e 'l capèl de quatala",
+"i": "Il Signore dà la tigna e il cappello per coprirla.",
+"v": "A ognuno toccano guai che è in grado di sopportare.",
+"pg": 260
+},
+{
+"id": "proverbio-da-che-a-doma-dio-proedera",
+"g": "Dio, i santi e il diavolo",
+"n": "Da chè a domà Dio proederà",
+"i": "Da qui a domani Dio provvederà.",
+"v": "Oggi ce la caviamo, a domani si penserà domani.",
+"pg": 79,
+"nt": "A pagina 203 c'è anche con «quai sant», qualche santo, al posto di Dio."
+},
+{
+"id": "proverbio-lasa-sta-i-sant",
+"g": "Dio, i santi e il diavolo",
+"n": "Lasa sta i sant",
+"i": "Lascia stare i santi.",
+"v": "Scherza su tutto, ma non sulle cose sacre.",
+"pg": 203
+},
+{
+"id": "proverbio-el-diaol-ioeta-i-so",
+"g": "Dio, i santi e il diavolo",
+"n": "El diaol iœta i sò",
+"i": "Il diavolo aiuta i suoi.",
+"v": "Ai furbi e ai cattivi spesso va bene.",
+"pg": 108
+},
+{
+"id": "proverbio-el-diaol-no-l-e-cose-broet-come-i-la-fa",
+"g": "Dio, i santi e il diavolo",
+"n": "El diaol no l'è cosè brœt come i la fa",
+"i": "Il diavolo non è così brutto come lo fanno.",
+"v": "Le cose che fanno paura, viste da vicino, sono meno terribili.",
+"pg": 78
+},
+{
+"id": "proverbio-sto-mond-l-e-fat-a-scalfaret-chi-sa-i-a-caa",
+"g": "Il mondo e la vita",
+"n": "Sto mond l'è fat a scalfarèt, chi sa i a caa, chi sa i à mèt",
+"i": "Questo mondo è fatto a scarpette: chi se le cava e chi se le mette.",
+"v": "Nella vita c'è chi sale e chi scende, chi perde e chi guadagna.",
+"pg": 210,
+"nt": "Lo scalfarèt era uno stivaletto."
+},
+{
+"id": "proverbio-el-mond-l-e-tond",
+"g": "Il mondo e la vita",
+"n": "El mond l'è tond",
+"i": "Il mondo è tondo.",
+"v": "Le cose girano, e con il tempo tornano al punto di partenza.",
+"pg": 144
+},
+{
+"id": "proverbio-el-mond-l-e-bel-perche-l-e-tond",
+"g": "Il mondo e la vita",
+"n": "El mond l'è bèl perchè l'è tond",
+"i": "Il mondo è bello perché è tondo.",
+"v": "Il mondo è bello perché è vario e cambia sempre.",
+"pg": 144
+},
+{
+"id": "proverbio-ghe-puse-temp-che-eta",
+"g": "Il mondo e la vita",
+"n": "Ghè pusè temp che eta",
+"i": "C'è più tempo che vita.",
+"v": "Non avere fretta: il tempo non finisce, e chi sa aspettare arriva.",
+"pg": 261
+},
+{
+"id": "proverbio-l-e-mei-strada-ecia-che-senter-noel",
+"g": "Il mondo e la vita",
+"n": "L'è mèi strada ècia che senter noèl",
+"i": "È meglio strada vecchia che sentiero nuovo.",
+"v": "Meglio quello che conosci che una novità incerta.",
+"pg": 246
+},
+{
+"id": "proverbio-de-noel-toet-e-bel",
+"g": "Il mondo e la vita",
+"n": "De noèl tœt è bel",
+"i": "Da nuovo tutto è bello.",
+"v": "All'inizio tutto sembra bello, e tutti si impegnano. Poi si vede.",
+"pg": 150
+},
+{
+"id": "proverbio-chi-sta-be-no-se-moe",
+"g": "Il mondo e la vita",
+"n": "Chi stà be no se moe",
+"i": "Chi sta bene non si muova.",
+"pg": 242
+},
+{
+"id": "proverbio-chi-fa-a-se-mod-scampa-dez-an-de-poe",
+"g": "Il mondo e la vita",
+"n": "Chi fa a se mod scampa dez an de pœ",
+"i": "Chi fa a modo suo campa dieci anni di più.",
+"v": "Chi decide da sé vive più contento e più a lungo.",
+"pg": 211
+},
+{
+"id": "proverbio-chi-ben-sara-ben-derv",
+"g": "Il mondo e la vita",
+"n": "Chi ben sara, ben dèrv",
+"i": "Chi ben chiude, bene apre.",
+"v": "Chi chiude bene le sue cose le ritrova: un po' di cura evita i guai.",
+"pg": 204
+},
+{
+"id": "proverbio-la-discresiu-l-e-la-madre-de-la-virtu",
+"g": "Il mondo e la vita",
+"n": "La discresiû l'è la madre de la virtû",
+"i": "La discrezione è la madre della virtù.",
+"v": "La cosa più importante è avere misura.",
+"pg": 78
+},
+{
+"id": "proverbio-ogni-trop-l-e-trop",
+"g": "Il mondo e la vita",
+"n": "Ogni tròp l'è tròp",
+"i": "Ogni troppo è troppo.",
+"pg": 272
+},
+{
+"id": "proverbio-el-zogh-l-e-bel-se-l-dura-poch",
+"g": "Il mondo e la vita",
+"n": "El zogh l'è bèl se 'l dura poch",
+"i": "Il gioco è bello se dura poco.",
+"pg": 291
+},
+{
+"id": "proverbio-quel-che-boeta-boeta",
+"g": "Il mondo e la vita",
+"n": "Quel che bœta bœta",
+"i": "Quel che butta butta.",
+"v": "Quel che viene, viene: si prende come capita.",
+"pg": 31
+},
+{
+"id": "proverbio-da-per-toet-ghe-l-so-os-da-pela",
+"g": "Il mondo e la vita",
+"n": "Da per tœt ghe 'l so òs da pelà",
+"i": "Dappertutto c'è il suo osso da pelare.",
+"v": "Ognuno, dovunque sia, ha il suo problema.",
+"pg": 157
+},
+{
+"id": "proverbio-quel-che-no-va-n-sola-va-n-tomera",
+"g": "Il mondo e la vita",
+"n": "Quèl che no va 'n sola, va 'n tomera",
+"i": "Quel che non va in suola va in tomaia.",
+"v": "Quello che non serve da una parte serve dall'altra: alla fine il conto è lo stesso. La tomaia è la parte alta della scarpa.",
+"pg": 233
+},
+{
+"id": "proverbio-fora-dal-bosch-a-fa-legna",
+"g": "Il mondo e la vita",
+"n": "Fora dal bosch a fa lègna",
+"i": "Fuori dal bosco a far legna.",
+"v": "Il senso non è sicuro. Forse: i guai si vanno a fare lontano da casa propria. Se lo sai meglio, raccontacelo.",
+"pg": 124
+}
+]
