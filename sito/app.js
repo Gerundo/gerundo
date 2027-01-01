@@ -79,34 +79,55 @@ function disegna(cv,x,km){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!base)
 const occhio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const x=BY[e.target.dataset.id];if(x)disegna(e.target,x,+e.target.dataset.km||3);occhio.unobserve(e.target)}},{rootMargin:"300px"});
 const guarda=r=>r.querySelectorAll("canvas[data-id]").forEach(c=>occhio.observe(c));
 // --- mappa
-const map=L.map("mappa",{preferCanvas:true,zoomControl:false,minZoom:10,maxZoom:18,zoomSnap:.5,attributionControl:false});
+const map=L.map("mappa",{preferCanvas:true,zoomControl:false,minZoom:9,maxZoom:18,zoomSnap:.5,attributionControl:false});
 L.control.attribution({position:"bottomleft",prefix:false}).addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Regione Lombardia').addTo(map);L.control.zoom({position:"bottomright",zoomInTitle:"Ingrandisci",zoomOutTitle:"Riduci"}).addTo(map);
 map.createPane("fondo").style.zIndex=300;map.createPane("cose").style.zIndex=420;
 const DITO=matchMedia("(pointer:coarse)").matches?11:5,cF=L.canvas({pane:"fondo"}),cC=L.canvas({pane:"cose",tolerance:DITO}),gF=L.layerGroup().addTo(map),gC=L.layerGroup().addTo(map),gN=L.layerGroup().addTo(map);let gS=L.layerGroup().addTo(map),io=null;
-// Sfondo: la foto aerea regionale del 2021 è quella predefinita, il disegno si sceglie col pulsante e il browser se lo ricorda.
-let sat=1;try{sat=localStorage.getItem("gerundo-sfondo")!="disegno"}catch{}
+// Sfondo: si apre sul disegno. La foto aerea regionale del 2021 si sceglie col pulsante e il browser se lo ricorda.
+let sat=false;try{sat=localStorage.getItem("gerundo-sfondo")=="satellite"}catch{}
 const VIVI={acqua:"#5fc3ff",natura:"#7fe39a",storia:"#ff9c78",percorsi:"#ffb84d",rog:"#5fc3ff",min:"#9fdcff",bosco:"#7fe39a",terra:"#10242b"},K=()=>sat?{...C,...VIVI}:C;
 const Foto=L.GridLayer.extend({createTile(p,fatto){const i=document.createElement("img");i.alt="";i.onload=()=>{foto.arrivate=1;fatto(null,i)};i.onerror=()=>{fatto(Error("foto"),i);if(!foto.arrivate&&++foto.perse>=4&&sat){sfondo(0);$("stato").textContent="La foto aerea della Regione non risponde: ti mostro il disegno."}};i.src=urlAerea(21,p.z,p.x,p.y,devicePixelRatio>1?768:LATO);return i}});
-const foto=new Foto({tileSize:LATO,minZoom:10,maxZoom:18,keepBuffer:1,updateWhenZooming:false,attribution:"Ortofoto 2021"});foto.perse=0;
+const foto=new Foto({tileSize:LATO,minZoom:9,maxZoom:18,keepBuffer:1,updateWhenZooming:false,attribution:"Ortofoto 2021"});foto.perse=0;
 function sfondo(v){sat=v;foto.perse=foto.arrivate=0;$("mappa").classList.toggle("sat",!!v);$("strato").textContent=v?"Disegno":"Satellite";$("strato").title=v?"Passa alla mappa disegnata":"Passa alla foto aerea";if(v)foto.addTo(map);else foto.remove();fondo();if(pronta)cose()}
 $("strato").onclick=()=>{sfondo(sat?0:1);try{localStorage.setItem("gerundo-sfondo",sat?"satellite":"disegno")}catch{}};
 // Il disegno: pochi colori di carta, le acque davanti a tutto. Le misure sono in pixel ai livelli 10, 12, 14 e 16; in mezzo si interpola, zero vuol dire che non c'è.
-const CARTA=()=>C.d?{terra:"#10242b",bosco:"#24493a",com:"#36524f",bordo:"#8fcdf3",fiume:"#2c6f92",can:"#5cb2dc",rog:"#4590b5",min:"#33677e",casse:"#3b535c",str:"#1a3139",percorsi:"#ffab54",storia:C.storia}:{terra:"#f6f2e6",bosco:"#c6d9b7",com:"#c9c6b3",bordo:"#1d6382",fiume:"#80bccc",can:"#277698",rog:"#4e91a9",min:"#79a8b5",casse:"#c3b59d",str:"#fffcf3",percorsi:"#965522",storia:"#924b32"};
+const CARTA=()=>C.d?{terra:"#10242b",bosco:"#24493a",com:"#36524f",bordo:"#8fcdf3",fiume:"#2c6f92",can:"#5cb2dc",rog:"#4590b5",min:"#33677e",casse:"#3b535c",str:"#1a3139",percorsi:"#ffab54",storia:C.storia,prato:"#1b3a35",semina:"#172e33",abitato:"#24373f",via:{sfondo:"#0a171c",campi:"#11242b",bosco:"#142f2b",abitato:"#1a2b33",acqua:"#1d4459"},orlo:"#2c4a4c",casa:"#55656a",filare:"#3f7558"}:{terra:"#f6f2e6",bosco:"#c6d9b7",com:"#c9c6b3",bordo:"#1d6382",fiume:"#80bccc",can:"#277698",rog:"#4e91a9",min:"#79a8b5",casse:"#c3b59d",str:"#fffcf3",percorsi:"#965522",storia:"#924b32",prato:"#e3ebcb",semina:"#f3eacb",abitato:"#e5d7c4",via:{sfondo:"#f8f5ec",campi:"#f7f2e1",bosco:"#e3ead8",abitato:"#eee6da",acqua:"#bcd7dc"},orlo:"#d9d0ae",casa:"#cbb7a2",filare:"#7fa06f"};
 const LARGHI={fiume:[2.8,4,5.6,7],can:[1.35,1.9,2.7,3.8],rog:[0,1.1,1.65,2.3],min:[0,0,1,1.35],casse:[0,1.8,3.2,5.2],str:[0,.8,2,3.8],via:[1.2,1.6,2,2.3]},DAL={rog:11.5,min:13.5,casse:11.5,str:11.5};
 const largo=(k,z)=>{if(z<(DAL[k]||0))return 0;const l=LARGHI[k],i=Math.max(0,Math.min(3,(z-10)/2)),a=Math.floor(i);return l[a]+((l[a+1]??l[a])-l[a])*(i-a)};
 // nei dati non c'è un grado d'importanza delle acque: lo ricaviamo dal nome e da quanto territorio attraversano, perché i km contano anche i rami
 const est=x=>x.es??=km1([x.bb[0],x.bb[1]],[x.bb[2],x.bb[3]])/1000,rango=x=>x.ra??=x.an||x.km<1.5?"min":est(x)>=10?"can":"rog";
-let strati=[];function spessori(){const z=map.getZoom();for(const [l,k,f] of strati)l.setStyle({weight:f(z)})}
-function fondo(){gF.clearLayers();strati=[];const A=CARTA(),z=map._loaded?map.getZoom():11,o=x=>({renderer:cF,interactive:false,...x}),li=(l,x)=>L.polyline(l.map(s=>s.map(ll)),o(x)).addTo(gF);
- if(sat){li(base.comuni,{color:"#fff",opacity:.55,weight:1,dashArray:"4 4"});return}
+// Campi, case e filari veri, a riquadri: si leggono solo col Disegno e da vicino. Stanno sotto confini, strade e acque.
+const DAI=14,CAMPI={};let indice=null,attesa=null,inVista=[],gK=[];
+function riq(l){let x=0,y=0;const o=[];for(let i=0;i<l.length;i+=2)o.push([45+(y+=l[i+1])*5e-6,9+(x+=l[i])*5e-6]);return o}
+async function campi(){if(sat||map.getZoom()<DAI)return mostraCampi();try{indice=await(attesa??=fetch("dati/campi/indice.json").then(r=>r.ok?r.json():[]))}catch{attesa=null;return}
+ const b=map.getBounds().pad(.25),t=(p)=>{const q=map.project(p,13);return[Math.floor(q.x/256),Math.floor(q.y/256)]},[x0,y0]=t(b.getNorthWest()),[x1,y1]=t(b.getSouthEast());
+ inVista=indice.filter(k=>{const[x,y]=k.split("-");return x>=x0&&x<=x1&&y>=y0&&y<=y1});
+ await Promise.all(inVista.filter(k=>!CAMPI[k]).map(async k=>{CAMPI[k]=1;try{const d=await fetch(`dati/campi/${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}),q={};q.y=d.y;for(const c of "psacfd")q[c]=d[c].map(f=>"fd".includes(c)?riq(f):f.map(riq));CAMPI[k]=q}catch{delete CAMPI[k]}}));mostraCampi()}
+function mostraCampi(){const z=map.getZoom(),si=!sat&&z>=DAI,A=CARTA(),T=inVista.filter(k=>CAMPI[k]&&CAMPI[k]!==1),k=si?[C.d,z,...T].join():"";if(k==gK.k)return;for(const l of gK)gF.removeLayer(l);gK=[];gK.k=k;if(!si||!T.length)return fonteCampi(0);
+ const o={renderer:cF,interactive:false},u=c=>T.flatMap(k=>CAMPI[k][c]),pz=(g,x)=>g.length&&gK.push(L.polygon(g,{...o,smoothFactor:.6,fillOpacity:1,...x}).addTo(gF));
+ const or={color:A.orlo,weight:z<15?.7:1};pz(u("p"),{...or,fillColor:A.prato});pz([...u("s"),...u("a")],{...or,fillColor:A.semina});
+ for(const [c,d] of [["f",null],["d","1 7"]]){const g=u(c);if(g.length)gK.push(L.polyline(g,{...o,color:A.filare,weight:z<15?2:z<16?3:4,dashArray:d,lineCap:"round"}).addTo(gF))}
+ pz(u("c"),{stroke:z>=16,color:A.terra,weight:.8,fillColor:A.casa});
+ for(const l of [...gK].reverse())l.bringToBack();for(const l of [...terra].reverse())l.bringToBack();fonteCampi(1)}
+let fonteOra="";function fonteCampi(v){const Y=v?inVista.flatMap(k=>CAMPI[k]?.y||[]):[],a=Math.min(...Y),b=Math.max(...Y),t=Y.length?`Campi e case ${a==b?a:a+"-"+b}, prati e filari 2024: dati <a href="https://www.geoportale.regione.lombardia.it">Regione Lombardia</a> <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, rielaborati`:!sat&&terreno?`Campi e abitato 2024: dati <a href="https://www.geoportale.regione.lombardia.it">Regione Lombardia</a> <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, rielaborati`:"";if(t==fonteOra)return;const q=map.attributionControl;if(fonteOra)q.removeAttribution(fonteOra);if(t)q.addAttribution(t);fonteOra=t}
+// Il fondo: campi tutti uguali, abitato tutto uguale. C'è a ogni distanza, così avvicinandosi i campi veri compaiono senza salti.
+let terreno=null,chiesto=0;async function leggiTerreno(){if(chiesto)return;chiesto=1;const l=async f=>{const d=await fetch(`dati/${f}.json`).then(r=>{if(!r.ok)throw 0;return r.json()});for(const k in d)d[k]=d[k].map(g=>g.map(riq));return d};
+ l("intorno").then(d=>{intorno=d;if(!sat)fondo()}).catch(()=>{});try{terreno=await l("terreno");if(!sat)fondo()}catch{chiesto=0}}
+// Oltre il confine lo stesso territorio, in tinte più leggere e senza nomi. Verso l'esterno sfuma nello sfondo, a cornici.
+let intorno=null;const CORNICI=12,cornice=t=>{const a=44.98+.1*t,b=45.88-.1*t,c=8.68+.3*t,d=10.54-.3*t;return[[[40,0],[40,20],[50,20],[50,0]],[[a,c],[a,d],[b,d],[b,c]]]};map.setMaxBounds([[45.03,8.78],[45.83,10.44]]);
+let terra=[],strati=[];function spessori(){const z=map.getZoom();for(const [l,k,f] of strati)l.setStyle({weight:f(z)})}
+function fondo(){gF.clearLayers();strati=[];terra=[];gK=[];const A=CARTA(),z=map._loaded?map.getZoom():11,o=x=>({renderer:cF,interactive:false,...x}),li=(l,x)=>L.polyline(l.map(s=>s.map(ll)),o(x)).addTo(gF);
+ if(sat){fonteCampi(0);li(base.comuni,{color:"#fff",opacity:.55,weight:1,dashArray:"4 4"});return}
  const st=(l,color,f)=>strati.push([li(l,{color,weight:f(z)}),0,f]);
- L.polygon(base.per.map(ll),o({stroke:false,fillColor:A.terra,fillOpacity:1})).addTo(gF);
- // qui, sotto confini, strade e acque, è il posto di campi e case quando ci saranno i dati
+ const fo=(g,c)=>terra.push(L.polygon(g,o({stroke:false,fillColor:c,fillOpacity:1})).addTo(gF));
+ if(intorno){for(const k of ["campi","bosco","abitato","acqua"])fo(intorno[k],A.via[k]);for(let i=0;i<CORNICI;i++)terra.push(L.polygon(cornice(1-i/(CORNICI-1)),o({stroke:false,fillColor:A.via.sfondo,fillOpacity:i==CORNICI-1?1:.22})).addTo(gF))}
+ fo(base.per.map(ll),A.terra);
+ if(terreno){terra.push(L.polygon(terreno.campi,o({color:A.com,weight:1.5,fillColor:A.semina,fillOpacity:1})).addTo(gF));fo(terreno.altro,A.terra);fo(terreno.abitato,A.abitato)}else leggiTerreno();
  li(base.comuni,{color:A.com,weight:1,dashArray:"4 4"});
  const S=n=>base.strade.filter(s=>s[0]==n).flatMap(s=>s[1]),uno=S(1),due=S(2),d=k=>z=>z<13?0:largo(k,z)*.65;
  st(due,A.casse,d("casse"));st(uno,A.casse,z=>largo("casse",z));st(due,A.str,d("str"));st(uno,A.str,z=>largo("str",z));
  const G=base.fiumi.filter(f=>/^(Adda|Serio)$/.test(f.n)).flatMap(f=>f.l);st(base.fiumi.filter(f=>!/^(Adda|Serio)$/.test(f.n)).flatMap(f=>f.l),A.can,z=>largo("can",z));
- st(G,A.bordo,z=>largo("fiume",z)+1.4);st(G,A.fiume,z=>largo("fiume",z))}
+ st(G,A.bordo,z=>largo("fiume",z)+1.4);st(G,A.fiume,z=>largo("fiume",z));if(pronta)campi()}
 // Sottofiltri: per tema, gruppi di tipi. L'ultimo gruppo senza elenco raccoglie quello che resta. Nessuna scelta = tutto il tema.
 const GRUPPI={acqua:[["Fontanili",x=>x.k=="f"||x.t=="Asta di fontanile"],["Rogge con un nome",x=>x.t=="Roggia"&&!x.an],["Rogge senza nome",x=>x.an],["Canali, cavi e fossi"]],
  natura:[["Robinie",["Robinieto"]],["Salici",["Saliceto"]],["Boschi di riva",["Formazione ripariale"]],["Querce",["Querceto di farnia"]],["Ontani",["Alneto di ontano nero"]],["Rimboschimenti",["Rimboschimento recente"]],["Altri boschi"]],
@@ -145,7 +166,7 @@ let vis=[],ORD=null;function cose(){const z=map.getZoom(),C=sat?K():{...K(),...C
  // prima le cose senza racconto, sopra quelle con un racconto; fra queste i tipi più rari
  for(const [x,R] of SG.sort((a,b)=>storia(a[0])-storia(b[0])||gruppoN(b[0])-gruppoN(a[0])))met(new Segno(ll(x.p),{renderer:cC,radius:R,color:C.terra,weight:5,fillColor:sat||storia(x)?C.storia:C.d?"#b0725c":"#b58570",segno:gruppo(x)}),x,R);
  $("stato").textContent=n<tot&&z<13.5?"Avvicinati per vedere tutti i luoghi":"";
- nomi();evid()}
+ nomi();evid();campi()}
 // Un tocco vicino a due cose diverse: meglio chiedere che indovinare.
 function tocco(q,x){const p=[q.lng,q.lat],m=156543.03*Math.cos(p[1]*R2)/2**map.getZoom(),g=60*m/78000,D=[];
  for(const [y,w] of vis){const b=y.bb;if(b[2]<p[0]-g||b[0]>p[0]+g||b[3]<p[1]-g||b[1]>p[1]+g)continue;const d=y.l?dLinea(p,y.l)/m-w/2:km1(p,y.p)/m-w;if(d<=DITO)D.push([y,Math.max(0,d)])}
@@ -192,7 +213,12 @@ function evid(){gS.clearLayers();if(acceso)for(const i of acceso.ids){const y=BY
  else if(sel.g)su(q=>L.polygon(sel.g.map(r=>r.map(ll)),q),1);
  else{if(tema(sel)=="storia"&&!eVoce(sel)&&!paese(sel)){new Segno(ll(sel.p),{...o,radius:16,weight:16,color:A.terra,fillColor:A.storia,segno:gruppo(sel),aloni:[["#084c65",11],["#fffcf3",7]]}).addTo(gS);return}
  su(q=>L.circleMarker(ll(sel.p),{...q,radius:paese(sel)?26:14}),1);if(!paese(sel)){const q={...o,fill:true,stroke:false,radius:z<13?6:8,fillColor:A[tema(sel)],fillOpacity:1};L.circleMarker(ll(sel.p),q).addTo(gS)}}}
-const tutto=()=>{const b=base.per;map.fitBounds(L.latLngBounds(b.map(ll)),{paddingTopLeft:[10,60],paddingBottomRight:[10,10],animate:false})};
+// Più in là di così non si rimpicciolisce: la zona intera sta appena nella finestra. Il limite si rifà quando la finestra cambia.
+const ZONA=L.latLngBounds([[45.2544,9.4147],[45.5492,9.7697]]), // i 47 comuni
+ inquadra=()=>{const o=map.options,z=map.getMinZoom();o.zoomSnap=0;map.setView(map.unproject(map.project(ZONA.getNorthWest(),z).add(map.project(ZONA.getSouthEast(),z)).divideBy(2).subtract([0,25]),z),z,{animate:false});o.zoomSnap=.5},
+ minimo=()=>{if(!pronta||!map.getSize().y)return;const o=map.options,giu=map._loaded&&map.getZoom()<=map.getMinZoom()+.01;o.minZoom=9;o.zoomSnap=0;let z=map.getBoundsZoom(ZONA,false,L.point(20,70));o.zoomSnap=.5;const k=Math.round(z*2)/2;if(Math.abs(z-k)<.05)z=k; // vicino a uno scatto si prende lo scatto, dove compaiono i nomi
+  o.minZoom=z;map.fire("zoomlevelschange");if(giu)inquadra();else if(map._loaded&&map.getZoom()<z)map.setZoom(z,{animate:false})};
+const tutto=()=>{minimo();inquadra()};
 // lo spazio libero si misura sulla scheda aperta, così quello che hai scelto non ci finisce sotto
 function porta(x){const B=$("breve"),b=B.hidden?null:B.getBoundingClientRect(),m=$("mappa").getBoundingClientRect(),su=aperto?136:82,P=PIC.matches?{paddingTopLeft:[30,su],paddingBottomRight:[30,b?m.bottom-b.top+18:40]}:{paddingTopLeft:[b?b.right-m.left+18:60,su],paddingBottomRight:[60,60]};const an={animate:!matchMedia("(prefers-reduced-motion:reduce)").matches,...P};
  if(x.l||x.g)map.fitBounds(L.latLngBounds((x.l||x.g).flat().map(ll)),{...an,maxZoom:15.5});else map.fitBounds(L.latLngBounds([ll(x.p),ll(x.p)]),{...an,maxZoom:Math.max(map.getZoom(),x.k=="comune"?13:x.k=="fraz"?14:14.5)})}
@@ -255,7 +281,7 @@ function scopri(){const V=$("vScopri"),F=fila(temaS),lim=temaS?12+quanti:16,D=CO
  <div id="arg" class="fascia scorri" role="group" aria-label="Argomenti"><button class="chip" style="--c:var(--ink)" data-t="" aria-pressed="${!temaS}">Per oggi</button>${Object.entries(TEMI).map(([k,n])=>`<button class="chip" style="--c:var(--${k=="comuni"?"comune":k})" data-t="${k}" aria-pressed="${temaS==k}">${punto(k)}${n}</button>${k=="comuni"?`<button class="chip" style="--c:var(--sagre)" data-t="sagre" aria-pressed="${temaS=="sagre"}">${punto("sagre")}Sagre</button>`:k=="parole"?`<button class="chip" style="--c:var(--parole)" data-t="proverbi" aria-pressed="${temaS=="proverbi"}">${punto("parole")}Proverbi</button>`:""}`).join("")}</div>
  ${SEZ[temaS]?SEZ[temaS]():`${temaS?"":adesso(ora())}${temaS?"":`<div class="fascia"><h2>Prossimamente nel calendario</h2><div class="scorri date">${prossimi().map(c=>`<a href="#${esc(c.i||c.id)}">${dataC(c)}<h3>${esc(c.n)}</h3><p>${esc(c.t)}</p></a>`).join("")}</div><p style="margin:14px 0 0"><button class="btn" data-t="sagre">Tutte le sagre</button></p></div>`}
  <div class="fascia"><h2>${temaS?esc(TEMI[temaS]):"Da leggere oggi"}</h2><div class="griglia">${sc.join("")}</div>${temaS&&F.length>lim?`<button id="altre" style="margin-top:26px">Mostra altre ${Math.min(12,F.length-lim)} di ${F.length-lim}</button>`:""}${["piante","animali","pesca","parole"].includes(temaS)?`<div class="az">${elenco("Dalla A alla Z",[...F].sort((a,b)=>a.n.localeCompare(b.n,"it")),y=>y.d||y.lat||y.a)}</div>`:""}</div>
- <div class="fascia fine"><h2>Per oggi basta così</h2><p>Il resto è fuori. Scegli un posto vicino a casa e vai a vedere se c'è ancora.</p><a class="btn" href="#mappa">Apri la mappa</a><details class="nota" style="margin-top:34px"><summary>Da dove vengono i dati</summary><p>Acque, strade, cascine, luoghi e percorsi: © collaboratori di <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) e banche dati della Regione Lombardia. I fontanili vengono dal censimento regionale 2009-2011, di cui non abbiamo trovato la licenza. Le storie dei comuni sono riscritte a partire da Wikipedia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>) e restano sotto la stessa licenza; in ogni pagina trovi le fonti. Le immagini dei luoghi vengono da Wikimedia Commons: autore, licenza e fonte stanno accanto a ognuna.</p><p>È una versione di prova, senza fini commerciali. Se trovi un errore, scrivilo con il pulsante Racconta.</p></details></div>`}`;
+ <div class="fascia fine"><h2>Per oggi basta così</h2><p>Il resto è fuori. Scegli un posto vicino a casa e vai a vedere se c'è ancora.</p><a class="btn" href="#mappa">Apri la mappa</a><details class="nota" style="margin-top:34px"><summary>Da dove vengono i dati</summary><p>Acque, strade, cascine, luoghi e percorsi: © collaboratori di <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) e banche dati della Regione Lombardia. Campi, abitato, case e filari del disegno: Regione Lombardia, Database topografico (rilievi dal 2006 al 2019, secondo la zona) e DUSAF (2024), <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, rielaborati. I fontanili vengono dal censimento regionale 2009-2011, di cui non abbiamo trovato la licenza. Le storie dei comuni sono riscritte a partire da Wikipedia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>) e restano sotto la stessa licenza; in ogni pagina trovi le fonti. Le immagini dei luoghi vengono da Wikimedia Commons: autore, licenza e fonte stanno accanto a ognuna.</p><p>È una versione di prova, senza fini commerciali. Se trovi un errore, scrivilo con il pulsante Racconta.</p></details></div>`}`;
  guarda(V);frecce(V);if(!temaS)lago();const Q=$("sagr");if(Q)Q.onclick=()=>racconta(null,"Una sagra");const W=$("prvr");if(W)W.onclick=()=>racconta(null,"Un proverbio");const A=$("altre");if(A)A.onclick=()=>{const s=V.scrollTop;quanti+=12;scopri();V.scrollTop=s}}
 $("vScopri").addEventListener("click",e=>{const b=e.target.closest("[data-t]"),r=e.target.closest("[data-rac]");if(r)return racconta(BY[r.dataset.rac]);if(!b)return;const giu=$("arg").offsetTop,s=$("arg").scrollLeft;temaS=b.dataset.t;quanti=0;scopri();$("vScopri").scrollTop=temaS?0:giu;$("arg").scrollLeft=s});
 // il disegno d'apertura: le acque vere del territorio, tutte insieme
@@ -328,12 +354,12 @@ function vai(){let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch{}
  const ms=/^mese-([1-9]|1[0-2])$/.exec(h),x=BY[h],sg=/^sagr(e|a-[a-z0-9-]+)$/.test(h)?"sagre":/^proverbi(o-[a-z0-9-]+)?$/.test(h)?"proverbi":"",v=x&&!sg||ms?"vPagina":h=="scopri"||sg?"vScopri":"vMappa";visti++;if(v!="vPagina")ultima=v=="vScopri"?"scopri":"mappa";
  for(const i of["vMappa","vScopri","vPagina"])$(i).hidden=i!=v;document.querySelectorAll("#viste a").forEach(a=>a.getAttribute("href")=="#"+ultima?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  document.title=(x?nome(x)+", ":ms?MESI[ms[1]-1]+", ":sg?(sg=="sagre"?"Sagre e feste, ":"Proverbi, "):"")+"Gerundo, mappa viva";
- if(x&&x.k!="prov")pagina(x);else if(ms)paginaMese(+ms[1]);else if(sg){temaS=sg;quanti=0;scopri();const V=$("vScopri"),c=h!=sg&&$(h);V.scrollTop=0;const A=$("arg"),q=A.querySelector("[aria-pressed=true]");A.scrollLeft=q.offsetLeft-A.clientWidth/2+q.clientWidth/2;if(c){V.scrollTop=c.getBoundingClientRect().top-V.getBoundingClientRect().top-90;c.focus({preventScroll:true})}}else if(v=="vScopri"){if(!$("vScopri").innerHTML)scopri()}else{map.invalidateSize({animate:false});if(!pronta){pronta=1;tutto()}cose()}}
+ if(x&&x.k!="prov")pagina(x);else if(ms)paginaMese(+ms[1]);else if(sg){temaS=sg;quanti=0;scopri();const V=$("vScopri"),c=h!=sg&&$(h);V.scrollTop=0;const A=$("arg"),q=A.querySelector("[aria-pressed=true]");A.scrollLeft=q.offsetLeft-A.clientWidth/2+q.clientWidth/2;if(c){V.scrollTop=c.getBoundingClientRect().top-V.getBoundingClientRect().top-90;c.focus({preventScroll:true})}}else if(v=="vScopri"){if(!$("vScopri").innerHTML)scopri()}else{map.invalidateSize({animate:false});if(pronta)minimo();if(!pronta){pronta=1;tutto()}cose()}}
 const J=u=>fetch("dati/"+u+".json").then(r=>{if(!r.ok)throw Error(u);return r.json()});
 (async()=>{try{const [b,p,r,pc,pg,co,vo,ca,na,fo,fr,pv]=await Promise.all(["base","punti","rogge","percorsi","pagine","comuni","voci","calendario","natura","fontanili2002","frazioni","proverbi"].map(J));base=b;PG=pg;COM=co;VOC=[...vo,...na];FO=fo;CAL=ca;FRA=fr;PROV=pv.map(x=>({...x,k:"prov"}));PT=[...p,...r,...pc.percorsi]}catch{$("stato").textContent="Non riesco a caricare i dati: ricarica la pagina.";return}
  for(const x of PT)x.bb=rett(x);for(const x of[...PT,...COM,...FRA,...VOC,...PROV])BY[x.id]=x;for(const x of[...VOC,...FRA])for(const l of x.lg||[]){(LEG[x.id]??=new Set).add(l);(LEG[l]??=new Set).add(x.id)}IDX=[...COM,...FRA,...VOC,...PROV,...PT].map(x=>[x,pul(nome(x)),pul([nome(x),x.k=="prov"?x.i+" "+(x.v||"")+" proverbio":"",x.n2,x.d,x.lat,x.lo,x.k=="r"?"":x.c,eVoce(x)?TEMI[x.cat]:UNO[x.k]].join(" "))]);
  colori();sfondo(sat);filtri();vai();addEventListener("hashchange",vai);
  const tinta=()=>{colori();fondo();if(!$("vMappa").hidden)cose();scopriRifai();if(!$("vPagina").hidden)$("vPagina").querySelectorAll("canvas[data-id]").forEach(c=>occhio.observe(c))},scopriRifai=()=>{const V=$("vScopri");if(V.hidden)V.innerHTML="";else{const s=V.scrollTop;scopri();V.scrollTop=s}};
  matchMedia("(prefers-color-scheme:dark)").addEventListener("change",tinta);const mT=new MutationObserver(tinta);mT.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
- let lw=innerWidth,tr;addEventListener("resize",()=>{if(innerWidth==lw)return;lw=innerWidth;clearTimeout(tr);tr=setTimeout(()=>{map.invalidateSize();if(!$("vScopri").hidden)scopriRifai()},200)})})();
+ let lw=innerWidth,tr;map.on("resize",minimo);addEventListener("resize",()=>{if(innerWidth==lw)return;lw=innerWidth;clearTimeout(tr);tr=setTimeout(()=>{map.invalidateSize();if(!$("vScopri").hidden)scopriRifai()},200)})})();
 }
