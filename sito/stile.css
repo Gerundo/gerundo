@@ -6,7 +6,7 @@
 @font-face{font-family:Spectral;font-weight:500;font-style:italic;font-display:swap;src:url(caratteri/spectral-latin-500-italic.woff2)}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#fff);--dim:light-dark(#595959,#b0b0b0);--line:light-dark(#d9d9d9,#3a3a3a);--soft:light-dark(#f3f3f3,#1c1c1c);--nero:#0b0b0b;--pieno:light-dark(#0b0b0b,#242424);--rosso:#d3121e;--link:light-dark(#d3121e,#fff);
 --comune:light-dark(#10262e,#e8f1f2);--acqua:light-dark(#0a67a8,#62b7ee);--natura:light-dark(#2b7440,#76c98d);--storia:light-dark(#a63c17,#f0906a);--percorsi:light-dark(#a85a00,#ffab54);--cucina:light-dark(#94274f,#f08bb0);--pesca:light-dark(#0a706c,#5cc8c0);--piante:light-dark(#4f7013,#b5d45e);--animali:light-dark(#6b4aa0,#c3a6f0);--sagre:light-dark(#8a5200,#f2c14e);--parole:light-dark(#6a5a3c,#d9c49a);--omb:0 2px 14px #0004;--alto:64px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:only light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow:hidden}
