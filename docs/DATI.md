@@ -34,3 +34,7 @@ Pagine dei mesi: `#mese-1` … `#mese-12`, composte da `m` e dal calendario. Ord
 Gli script in `strumenti/archivio/` sono quelli con cui i dati sono stati costruiti: leggono fonti scaricate che non stanno nel repository, quindi servono da traccia e non si rilanciano così come sono.
 
 Limiti noti: gli abbinamenti tra la mappa di partenza e il censimento sono per distanza e nome, qualche errore è possibile. "Rogge maggiori" vuol dire con un nome, non con più acqua. Il lato nord del perimetro è una linea provvisoria.
+
+## Il disegno della mappa
+
+I colori sono in `CARTA`, gli spessori in `LARGHI`, i livelli da cui una cosa compare in `DAL`, tutti in `sito/app.js`. I dati non dicono quanto è importante un'acqua: `rango` lo ricava dal nome e da quanto territorio attraversa. I nomi li sistema `disponi`, dal più importante al meno importante: se non c'è posto, il nome non si scrive. Campi, filari e case non ci sono ancora nei dati e quindi non si disegnano. I segni dei tipi di Storia sono in `SEGNI`, nell'ordine dei sottofiltri; `raggio` decide da quale distanza compaiono.

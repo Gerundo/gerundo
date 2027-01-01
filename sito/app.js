@@ -82,7 +82,7 @@ const guarda=r=>r.querySelectorAll("canvas[data-id]").forEach(c=>occhio.observe(
 const map=L.map("mappa",{preferCanvas:true,zoomControl:false,minZoom:10,maxZoom:18,zoomSnap:.5,attributionControl:false});
 L.control.attribution({position:"bottomleft",prefix:false}).addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Regione Lombardia').addTo(map);L.control.zoom({position:"bottomright",zoomInTitle:"Ingrandisci",zoomOutTitle:"Riduci"}).addTo(map);
 map.createPane("fondo").style.zIndex=300;map.createPane("cose").style.zIndex=420;
-const cF=L.canvas({pane:"fondo"}),cC=L.canvas({pane:"cose",tolerance:matchMedia("(pointer:coarse)").matches?14:5}),gF=L.layerGroup().addTo(map),gC=L.layerGroup().addTo(map),gN=L.layerGroup().addTo(map);let gS=L.layerGroup().addTo(map),io=null;
+const DITO=matchMedia("(pointer:coarse)").matches?11:5,cF=L.canvas({pane:"fondo"}),cC=L.canvas({pane:"cose",tolerance:DITO}),gF=L.layerGroup().addTo(map),gC=L.layerGroup().addTo(map),gN=L.layerGroup().addTo(map);let gS=L.layerGroup().addTo(map),io=null;
 // Sfondo: la foto aerea regionale del 2021 è quella predefinita, il disegno si sceglie col pulsante e il browser se lo ricorda.
 let sat=1;try{sat=localStorage.getItem("gerundo-sfondo")!="disegno"}catch{}
 const VIVI={acqua:"#5fc3ff",natura:"#7fe39a",storia:"#ff9c78",percorsi:"#ffb84d",rog:"#5fc3ff",min:"#9fdcff",bosco:"#7fe39a",terra:"#10242b"},K=()=>sat?{...C,...VIVI}:C;
@@ -90,11 +90,23 @@ const Foto=L.GridLayer.extend({createTile(p,fatto){const i=document.createElemen
 const foto=new Foto({tileSize:LATO,minZoom:10,maxZoom:18,keepBuffer:1,updateWhenZooming:false,attribution:"Ortofoto 2021"});foto.perse=0;
 function sfondo(v){sat=v;foto.perse=foto.arrivate=0;$("mappa").classList.toggle("sat",!!v);$("strato").textContent=v?"Disegno":"Satellite";$("strato").title=v?"Passa alla mappa disegnata":"Passa alla foto aerea";if(v)foto.addTo(map);else foto.remove();fondo();if(pronta)cose()}
 $("strato").onclick=()=>{sfondo(sat?0:1);try{localStorage.setItem("gerundo-sfondo",sat?"satellite":"disegno")}catch{}};
-function fondo(){gF.clearLayers();const o=x=>({renderer:cF,interactive:false,...x}),li=(l,x)=>L.polyline(l.map(s=>s.map(ll)),o(x)).addTo(gF);
+// Il disegno: pochi colori di carta, le acque davanti a tutto. Le misure sono in pixel ai livelli 10, 12, 14 e 16; in mezzo si interpola, zero vuol dire che non c'è.
+const CARTA=()=>C.d?{terra:"#10242b",bosco:"#24493a",com:"#36524f",bordo:"#8fcdf3",fiume:"#2c6f92",can:"#5cb2dc",rog:"#4590b5",min:"#33677e",casse:"#3b535c",str:"#1a3139",percorsi:"#ffab54",storia:C.storia}:{terra:"#f6f2e6",bosco:"#c6d9b7",com:"#c9c6b3",bordo:"#1d6382",fiume:"#80bccc",can:"#277698",rog:"#4e91a9",min:"#79a8b5",casse:"#c3b59d",str:"#fffcf3",percorsi:"#965522",storia:"#924b32"};
+const LARGHI={fiume:[2.8,4,5.6,7],can:[1.35,1.9,2.7,3.8],rog:[0,1.1,1.65,2.3],min:[0,0,1,1.35],casse:[0,1.8,3.2,5.2],str:[0,.8,2,3.8],via:[1.2,1.6,2,2.3]},DAL={rog:11.5,min:13.5,casse:11.5,str:11.5};
+const largo=(k,z)=>{if(z<(DAL[k]||0))return 0;const l=LARGHI[k],i=Math.max(0,Math.min(3,(z-10)/2)),a=Math.floor(i);return l[a]+((l[a+1]??l[a])-l[a])*(i-a)};
+// nei dati non c'è un grado d'importanza delle acque: lo ricaviamo dal nome e da quanto territorio attraversano, perché i km contano anche i rami
+const est=x=>x.es??=km1([x.bb[0],x.bb[1]],[x.bb[2],x.bb[3]])/1000,rango=x=>x.ra??=x.an||x.km<1.5?"min":est(x)>=10?"can":"rog";
+let strati=[];function spessori(){const z=map.getZoom();for(const [l,k,f] of strati)l.setStyle({weight:f(z)})}
+function fondo(){gF.clearLayers();strati=[];const A=CARTA(),z=map._loaded?map.getZoom():11,o=x=>({renderer:cF,interactive:false,...x}),li=(l,x)=>L.polyline(l.map(s=>s.map(ll)),o(x)).addTo(gF);
  if(sat){li(base.comuni,{color:"#fff",opacity:.55,weight:1,dashArray:"4 4"});return}
- L.polygon(base.per.map(ll),o({stroke:false,fillColor:C.terra,fillOpacity:1})).addTo(gF);li(base.comuni,{color:C.com,weight:1,dashArray:"4 4"});
- li(base.strade.filter(s=>s[0]==2).flatMap(s=>s[1]),{color:C.str,weight:1.5});li(base.strade.filter(s=>s[0]==1).flatMap(s=>s[1]),{color:C.str,weight:3});
- for(const r of base.fiumi)li(r.l,{color:C.fiume,weight:/^(Adda|Serio)$/.test(r.n)?6:2.4})}
+ const st=(l,color,f)=>strati.push([li(l,{color,weight:f(z)}),0,f]);
+ L.polygon(base.per.map(ll),o({stroke:false,fillColor:A.terra,fillOpacity:1})).addTo(gF);
+ // qui, sotto confini, strade e acque, è il posto di campi e case quando ci saranno i dati
+ li(base.comuni,{color:A.com,weight:1,dashArray:"4 4"});
+ const S=n=>base.strade.filter(s=>s[0]==n).flatMap(s=>s[1]),uno=S(1),due=S(2),d=k=>z=>z<13?0:largo(k,z)*.65;
+ st(due,A.casse,d("casse"));st(uno,A.casse,z=>largo("casse",z));st(due,A.str,d("str"));st(uno,A.str,z=>largo("str",z));
+ const G=base.fiumi.filter(f=>/^(Adda|Serio)$/.test(f.n)).flatMap(f=>f.l);st(base.fiumi.filter(f=>!/^(Adda|Serio)$/.test(f.n)).flatMap(f=>f.l),A.can,z=>largo("can",z));
+ st(G,A.bordo,z=>largo("fiume",z)+1.4);st(G,A.fiume,z=>largo("fiume",z))}
 // Sottofiltri: per tema, gruppi di tipi. L'ultimo gruppo senza elenco raccoglie quello che resta. Nessuna scelta = tutto il tema.
 const GRUPPI={acqua:[["Fontanili",x=>x.k=="f"||x.t=="Asta di fontanile"],["Rogge con un nome",x=>x.t=="Roggia"&&!x.an],["Rogge senza nome",x=>x.an],["Canali, cavi e fossi"]],
  natura:[["Robinie",["Robinieto"]],["Salici",["Saliceto"]],["Boschi di riva",["Formazione ripariale"]],["Querce",["Querceto di farnia"]],["Ontani",["Alneto di ontano nero"]],["Rimboschimenti",["Rimboschimento recente"]],["Altri boschi"]],
@@ -105,34 +117,94 @@ const quantiG={},gruppoN=x=>{const t=tema(x),i=gruppo(x);return quantiG[t+i]??=P
 let aperto="",scelti={};const scelto=x=>scelti[tema(x)]?.has(gruppo(x));
 const accesa=x=>{const t=tema(x);return!filtro.size||filtro.has(t)&&(!scelti[t]?.size||scelto(x))};
 function sceglie(x,z){const t=tema(x);if(!accesa(x))return 0;if(scelto(x))return 1;const solo=filtro.has(t),s=storia(x);
+ if(!sat){if(x.k=="r")return largo(rango(x),z+(solo?1:0))>0&&(rango(x)!="can"||solo||z>=11||est(x)>=13);if(x.k=="b")return solo||z>=11.5||x.ha>=8;if(via(x))return solo||z>=12}
  if(x.k=="r")return x.an?z>=14||solo&&z>=12.5:1;if(x.k=="b")return 1;if(via(x))return solo||z>=13;
  return z>=13.5||s&&(z>=11.5||solo)||solo&&z>=12||solo&&x.k=="f"}
-let zPrima=0;function cose(){const C=K(),z=map.getZoom(),vb=map.getBounds().pad(.3);gC.clearLayers();let n=0,tot=0;const big=z<11.5?3.6:z<13?5:z<15?7:9;
- const met=(l,x)=>l.on("click",e=>{L.DomEvent.stop(e);apri(x)}).addTo(gC);
- for(const x of PT){if(!accesa(x))continue;tot++;if(!sceglie(x,z))continue;n++;const b=x.bb;if(b[2]<vb.getWest()||b[0]>vb.getEast()||b[3]<vb.getSouth()||b[1]>vb.getNorth())continue;
-  if(x.k=="b")met(L.polygon(x.g.map(r=>r.map(ll)),{renderer:cC,stroke:!!sat,color:C.natura,weight:filtro.has("natura")?2.5:1.2,fillColor:filtro.has("natura")?C.natura:C.bosco,fillOpacity:sat?(filtro.has("natura")?.4:.18):filtro.has("natura")?.75:.8}),x);
-  else if(x.l)met(L.polyline(x.l.map(s=>s.map(ll)),{renderer:cC,color:via(x)?C.percorsi:x.an?C.min:filtro.has("acqua")?C.acqua:C.rog,weight:via(x)?4:x.an?1.6:z<12?1.6:3,dashArray:x.k=="s"?"8 7":null}),x)}
- for(const x of PT)if(!x.l&&!x.g&&accesa(x)&&sceglie(x,z)&&vb.contains(ll(x.p)))met(L.circleMarker(ll(x.p),{renderer:cC,radius:Math.max(storia(x)?big*1.15:big*.8,scelto(x)&&gruppoN(x)<160?5.5:0),color:C.terra,weight:storia(x)?2:1,fillColor:C[tema(x)],fillOpacity:sat||storia(x)?1:.6}),x);
+// Un segno per ogni tipo di Storia, nell'ordine dei sottofiltri: lo stesso sul punto e sul pulsante. Disegni su una griglia 24x24.
+const SEGNI=["M2 20V10l4.5-5 4.5 5v10zM11 20h11V10l-4-5H6.5M13.5 20v-4.5a2.7 2.7 0 0 1 5.4 0V20",
+ "M12 1.5v6.5M9.3 4h5.4M4 21.5V14l8-6 8 6v7.5zM9.7 21.5V18a2.3 2.3 0 0 1 4.6 0v3.5",
+ "M12 1.5v5M9.8 3.6h4.4M6.5 21V10.5L12 6.5l5.5 4V21M3.5 21.5h17M9.8 17.5V14a2.2 2.2 0 0 1 4.4 0v3.5z",
+ "M3 21V4h4v3.5h3V4h4v3.5h3V4h4v17zM9 21v-4.5a3 3 0 0 1 6 0V21",
+ "M2 8.5 12 3l10 5.5zM4 8.5V21h16V8.5M8.3 12.5v1.5M12 12.5v1.5M15.7 12.5v1.5M10 21v-3.5h4V21",
+ "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4",
+ "M5 21.5h14M6.5 18.5h11M9 18.5V8M15 18.5v-7M12 18.5V9.5M7 8h5.5l2 2.5"],segno=i=>`<svg class="segno" viewBox="0 0 24 24" aria-hidden="true"><path d="${SEGNI[i]}"/></svg>`;let VIE=null;
+// il segno da solo, senza cerchio: un bordo del colore di fondo lo stacca dalla mappa. Il raggio resta per il tocco.
+const Segno=L.CircleMarker.extend({_updatePath(){const r=this._renderer,q=this._point,c=r._ctx,k=this._radius/12,o=this.options;if(!r._drawing||this._empty())return;VIE??=SEGNI.map(d=>new Path2D(d));const v=VIE[o.segno],w=Math.max(1.5/k,1.7);
+ c.save();c.globalAlpha=1;c.setLineDash([]);c.translate(q.x-12*k,q.y-12*k);c.scale(k,k);c.lineCap=c.lineJoin="round";for(const [col,piu] of[...o.aloni||[],[o.color,2.6]]){c.lineWidth=w+piu/k;c.strokeStyle=col;c.stroke(v)}c.fillStyle=o.color;c.fill(v);c.lineWidth=w;c.strokeStyle=o.fillColor;c.stroke(v);c.restore()}});
+// Da lontano resta il punto colorato. Il segno compare quando c'è spazio: prima se hai scelto quel tipo e sono pochi.
+const raggio=(x,z)=>{const s=storia(x),solo=filtro.has("storia"),n=scelto(x)?gruppoN(x):999;return z>=(n<=40?0:n<160?12.5:solo?s?13:14:s?14:14.5)?z<14?10:z<15?11:12.5:0};
+let vis=[],ORD=null;function cose(){const z=map.getZoom(),C=sat?K():{...K(),...CARTA()},vb=map.getBounds().pad(.3);spessori();gC.clearLayers();vis=[];let n=0,tot=0;const big=z<11.5?3.6:z<13?5:z<15?7:9,acq=filtro.has("acqua"),bos=filtro.has("natura");
+ const met=(l,x,w)=>{l.on("click",e=>{L.DomEvent.stop(e);tocco(e.latlng,x)}).addTo(gC);if(!x.g)vis.push([x,w])};
+ ORD??=PT.filter(x=>x.l||x.g).map(x=>[x,x.g?0:via(x)?4:{min:1,rog:2,can:3}[rango(x)]]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+ for(const x of PT)if(accesa(x)){tot++;if(sceglie(x,z))n++}
+ for(const x of ORD){if(!accesa(x)||!sceglie(x,z))continue;const b=x.bb;if(b[2]<vb.getWest()||b[0]>vb.getEast()||b[3]<vb.getSouth()||b[1]>vb.getNorth())continue;
+  if(x.k=="b")met(L.polygon(x.g.map(r=>r.map(ll)),{renderer:cC,stroke:!!sat,color:C.natura,weight:bos?2.5:1.2,fillColor:bos?C.natura:C.bosco,fillOpacity:sat?(bos?.4:.18):bos?.6:.9}),x);
+  else{const w=sat?(via(x)?4:x.an?1.6:z<12?1.6:3):via(x)?largo("via",z)*(filtro.has("percorsi")?1.5:1):Math.max(largo(rango(x),z+(acq?1:0)),acq?1:0);
+   met(L.polyline(x.l.map(s=>s.map(ll)),{renderer:cC,color:via(x)?C.percorsi:sat?(x.an?C.min:acq?C.acqua:C.rog):C[rango(x)],weight:w,dashArray:via(x)&&!sat?x.k=="s"?"5 4":"11 4":x.k=="s"?"8 7":null,lineCap:via(x)&&!sat?"butt":"round"}),x,w)}}
+ const SG=[];for(const x of PT)if(!x.l&&!x.g&&accesa(x)&&sceglie(x,z)&&vb.contains(ll(x.p))){const i=tema(x)=="storia"?raggio(x,z):0;if(i){SG.push([x,i]);continue}const R=Math.max(storia(x)?big*1.15:big*.8,scelto(x)&&gruppoN(x)<160?5.5:0);met(L.circleMarker(ll(x.p),{renderer:cC,radius:R,color:C.terra,weight:storia(x)?2:1,fillColor:C[tema(x)],fillOpacity:sat||storia(x)?1:.6}),x,R)}
+ // prima le cose senza racconto, sopra quelle con un racconto; fra queste i tipi più rari
+ for(const [x,R] of SG.sort((a,b)=>storia(a[0])-storia(b[0])||gruppoN(b[0])-gruppoN(a[0])))met(new Segno(ll(x.p),{renderer:cC,radius:R,color:C.terra,weight:5,fillColor:sat||storia(x)?C.storia:C.d?"#b0725c":"#b58570",segno:gruppo(x)}),x,R);
  $("stato").textContent=n<tot&&z<13.5?"Avvicinati per vedere tutti i luoghi":"";
- if(Math.floor(z*2)!=zPrima){zPrima=Math.floor(z*2);nomi(z)}evid()}
-function nomi(z){gN.clearLayers();const gr=["Crema","Lodi","Pandino","Caravaggio","Rivolta d'Adda","Montodine","Mozzanica"],m=(p,h,c)=>L.marker(ll(p),{icon:L.divIcon({className:"nc "+c,html:h}),keyboard:false,interactive:c!="fi"}).addTo(gN);
- for(const c of COM){const g=gr.includes(c.n);if(g||z>=(PIC.matches?12:11.5))m(c.p,`<a href="#${esc(c.id)}" data-c="${esc(c.id)}">${esc(c.n)}</a>`,g?"gr":"")}
- for(const [n,p,q] of base.frazioni||[])if(z>=(q==1?12.5:14)){const f=FRA.find(f=>n.startsWith(f.n));m(p,f?`<a href="#${esc(f.id)}" data-c="${esc(f.id)}">${esc(n)}</a>`:`<span>${esc(n)}</span>`,"fr")}
- m([9.462,45.375],"<span>Adda</span>","fi");m([9.726,45.425],"<span>Serio</span>","fi")}
+ nomi();evid()}
+// Un tocco vicino a due cose diverse: meglio chiedere che indovinare.
+function tocco(q,x){const p=[q.lng,q.lat],m=156543.03*Math.cos(p[1]*R2)/2**map.getZoom(),g=60*m/78000,D=[];
+ for(const [y,w] of vis){const b=y.bb;if(b[2]<p[0]-g||b[0]>p[0]+g||b[3]<p[1]-g||b[1]>p[1]+g)continue;const d=y.l?dLinea(p,y.l)/m-w/2:km1(p,y.p)/m-w;if(d<=DITO)D.push([y,Math.max(0,d)])}
+ let V=D.sort((a,b)=>a[1]-b[1]);const punti=V.filter(a=>!a[0].l&&!a[1]);if(punti.length)V=punti;V=V.filter(a=>a[1]<V[0][1]+4);let an=0;V=V.filter(a=>!a[0].an||!an++).slice(0,5).map(a=>a[0]);
+ if(V.length<2)return apri(V[0]||x);
+ sel=null;const B=$("breve");B.style.setProperty("--c","var(--ink)");B.innerHTML=`<button class="chiudi" aria-label="Chiudi">×</button><h2>Quale apro?</h2><ul class="voci">${V.map(y=>`<li>${voce(y)}</li>`).join("")}</ul>`;B.hidden=false;B.scrollTop=0;B.querySelector(".chiudi").onclick=chiudi;B.querySelector("ul").onclick=e=>{const a=e.target.closest("a");if(a){e.preventDefault();apri(BY[a.getAttribute("href").slice(1)])}};nomi();evid()}
+// --- i nomi sulla mappa: dal più importante al meno importante, ognuno entra solo se ha posto. I nomi delle acque seguono la linea.
+const GR=["Crema","Lodi","Pandino","Caravaggio","Rivolta d'Adda","Montodine","Mozzanica"],penna=document.createElement("canvas").getContext("2d"),LUN={};let messi=new Map,piano={k:""};
+document.fonts.load("italic 500 16px Spectral").then(()=>document.fonts.ready).then(()=>{for(const k in LUN)delete LUN[k];piano={k:""};if(base&&pronta&&!$("vMappa").hidden)nomi()});
+const lungo=(t,f)=>LUN[f+t]??=(penna.font=f,penna.measureText(t).width),passo=(a,z,b,c)=>b+(c-b)*Math.max(0,Math.min(1,(z-a)/4));
+// i pezzi che si toccano, uniti in tratti lunghi: ai nomi serve spazio
+const CAT=new WeakMap,catena=l=>{if(CAT.has(l))return CAT.get(l);const S=l.filter(s=>s.length>1).map(s=>[...s]),q=(a,b)=>a[0]==b[0]&&a[1]==b[1];for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j],z=a[a.length-1],y=b[b.length-1];let n=q(z,b[0])?a.concat(b.slice(1)):q(z,y)?a.concat(b.slice(0,-1).reverse()):q(a[0],y)?b.concat(a.slice(1)):q(a[0],b[0])?[...b].reverse().concat(a.slice(1)):null;if(n){S[i]=n;S.splice(j,1);j=i}}CAT.set(l,S);return S};
+// dove una linea è abbastanza dritta per reggere una scritta lunga w
+function dritti(l,w,z,molle){const o=[];for(const s of catena(l)){const P=s.map(p=>map.project(ll(p),z)),c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+P[i].distanceTo(P[i-1]));const T=c[c.length-1];if(T<w*1.05)continue;
+  let i=1,j=1,h=1;const in_=(d,k)=>{while(k<c.length-1&&c[k]<d)k++;const t=(d-c[k-1])/(c[k]-c[k-1]||1),a=P[k-1],b=P[k];return[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,k]};
+  for(let d=0;d<=T-w;d+=Math.max(14,w/5)){const a=in_(d,i),m=in_(d+w/2,h),b=in_(d+w,j);i=a[2];h=m[2];j=b[2];const q=Math.hypot(b[0]-a[0],b[1]-a[1]);if(q<w*(molle?.88:.975))continue;const f=Math.abs((b[0]-a[0])*(a[1]-m[1])-(a[0]-m[0])*(b[1]-a[1]))/q;if(f>(molle?9:4))continue;
+   let g=Math.atan2(b[1]-a[1],b[0]-a[0]);if(g>Math.PI/2)g-=Math.PI;if(g<=-Math.PI/2)g+=Math.PI;o.push([(a[0]+b[0])/2,(a[1]+b[1])/2,g,Math.abs(d+w/2-T/2)+f*40])}}
+ return o.sort((a,b)=>a[3]-b[3])}
+function disponi(z){const N=[],solo=k=>filtro.has(k),sc="Overpass, sans-serif",it=n=>`italic 500 ${n.toFixed(1)}px Spectral, serif`,ov=(n,w=600)=>`${w} ${n.toFixed(1)}px ${sc}`,piede=PIC.matches;
+ const pt=(x,n,p,pr,n1,cl,w,dy=0)=>N.push({x,n,p,pr,cl,h:n1*1.15,f:ov(n1,w),dy}),ln=(x,n,l,pr,n1,cl,su)=>N.push({x,n,l,pr,cl,h:n1*1.1,f:it(n1),su});
+ if(sel?.l&&!sel.an)ln(sel,sel.n,sel.l,0,16,via(sel)?"vi":"fi",7);else if(sel?.p)pt(sel,sel.n,sel.p,0,paese(sel)?17:15,paese(sel)?"gr":"",800,paese(sel)?0:-27);
+ for(const c of COM)if(c!=sel){const g=GR.includes(c.n);if(g||z>=(piede?12:11.5))pt(c,c.n,c.p,g?1:4,g?passo(10,z,16,18):passo(11.5,z,13,15),g?"gr":"",g?800:600)}
+ for(const f of base.fiumi)if(f.n){const g=/^(Adda|Serio)$/.test(f.n);if(g||f.n!="Tormo"&&z>=13)ln(null,f.n,f.l,g?2:4.5,g?passo(10,z,17,20):14,"fi",largo(g?"fiume":"can",z)/2)}
+ for(const [n,p,q] of base.frazioni||[])if(z>=(q==1?12.5:14)){const f=FRA.find(f=>n.startsWith(f.n));if(!f||f!=sel)pt(f,n,p,q==1?5:5.5,13,"fr",600)}
+ for(const x of PT){if(x==sel||x.an||!accesa(x))continue;if(x.l){if(!sceglie(x,z))continue;const v=via(x),r=v?"via":rango(x);if(!v&&!solo("acqua")&&z<(r=="can"?11.5:x.km>=5?12.5:x.km>=2?13.5:14.5)||v&&!solo("percorsi")&&z<13.5)continue;ln(x,x.n,x.l,(solo(tema(x))?3:r=="can"?4.2:5.2)-Math.min(x.km,40)/100,r=="can"?passo(11,z,14,16):14,v?"vi":"fi",largo(r,z)/2)}
+  else if(x.p&&!x.g&&x.n!=x.t&&x.n!=UNO[x.k]&&(z>=15.5||z>=14.5&&(solo(tema(x))||storia(x)))&&sceglie(x,z))pt(x,x.n,x.p,solo(tema(x))?3.5:storia(x)?6:6.5,13,"lu "+tema(x),600,-(tema(x)=="storia"&&raggio(x,z)||(z<15?7:9))-11)}
+ const M=new Map,libero=(x,y,w,h,g,segna)=>{const r=h/2+3,n=Math.max(1,Math.ceil((w-h)/(h*.8))),c=Math.cos(g),s=Math.sin(g),o=[];for(let i=0;i<=n;i++){const t=(i/n-.5)*Math.max(0,w-h),a=x+t*c,b=y+t*s;o.push([a,b,r]);const u=Math.floor(a/40),v=Math.floor(b/40);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const q of M.get((u+i)*1e6+v+j)||[])if((q[0]-a)**2+(q[1]-b)**2<(q[2]+r)**2)return 0}
+  if(segna)for(const q of o){const k=Math.floor(q[0]/40)*1e6+Math.floor(q[1]/40);M.has(k)?M.get(k).push(q):M.set(k,[q])}return 1};
+ // un nome di luogo non copre il segno di un altro: se sopra non c'è posto prova sotto
+ const SI=z>=14||Object.values(scelti).some(a=>a.size)?PT.filter(x=>x.p&&!x.l&&!x.g&&accesa(x)&&tema(x)=="storia"&&raggio(x,z)).map(x=>{const q=map.project(ll(x.p),z);return[q.x,q.y,raggio(x,z)-2,x]}):[],copre=(e,x,y,w)=>SI.some(q=>q[3]!=e.x&&Math.abs(q[0]-x)<w/2+q[2]&&Math.abs(q[1]-y)<e.h/2+q[2]);
+ const fuori=[];N.sort((a,b)=>a.pr-b.pr);for(const e of N){const w=lungo(e.n,e.f)+4;
+  if(e.p){const q=map.project(ll(e.p),z);const lu=e.cl.startsWith("lu"),v=e.h/2+10;for(const [d,forza] of lu?[[e.dy],[-e.dy]]:e.pr?[[0],[-v],[v],[0,1]]:[[e.dy,1]])if((forza||!copre(e,q.x,q.y+d,w))&&libero(q.x,q.y+d,w,e.h,0,1)||!e.pr){fuori.push([e,q.x,q.y+d,0]);break}}
+  else{const gia=[];for(const [x,y,g] of dritti(e.l,w,z,e.pr==2)){const d=e.su+e.h*(e.pr==2?.85:.55),X=x+Math.sin(g)*d,Y=y-Math.cos(g)*d;if(gia.some(q=>Math.hypot(q[0]-X,q[1]-Y)<Math.max(450,w*2))||!libero(X,Y,w,e.h,g,1))continue;gia.push([X,Y]);fuori.push([e,X,Y,g]);if(gia.length>60)break}
+   if(!gia.length&&e.pr==2){const q=map.project(ll(e.n=="Adda"?[9.462,45.375]:[9.726,45.425]),z);if(libero(q.x,q.y,w,e.h,0,1))fuori.push([e,q.x,q.y,0])}}}
+ return fuori.map(([e,x,y,g])=>{const q=map.unproject([x,y],z),id=e.x?.id;return{q,k:e.n+Math.round(x)+","+Math.round(y)+e.f+e.cl+e.pr,c:"nc "+e.cl,h:`<${e.p&&id?`a href="#${esc(id)}"`:"span"}${id?` data-c="${esc(id)}"`:""} style="font:${esc(e.f)};transform:translate(-50%,-50%)${g?` rotate(${g.toFixed(3)}rad)`:""}">${esc(e.n)}</${e.p&&id?"a":"span"}>`}})}
+function nomi(){const z=map.getZoom(),k=[z,sat?1:0,sel?.id,[...filtro],Object.entries(scelti).map(([a,b])=>a+[...b])].join("|");if(k!=piano.k)piano={k,l:disponi(z)};
+ const vb=map.getBounds().pad(.25),ora=new Map;for(const e of piano.l)if(vb.contains(e.q))ora.set(e.k,e);
+ for(const [q,m] of messi)if(!ora.has(q)){gN.removeLayer(m);messi.delete(q)}
+ for(const [q,e] of ora)if(!messi.has(q))messi.set(q,L.marker(e.q,{icon:L.divIcon({className:e.c,html:e.h}),keyboard:false,interactive:false}).addTo(gN))}
 $("mappa").addEventListener("click",e=>{const a=e.target.closest("[data-c]");if(a){e.preventDefault();e.stopPropagation();apri(BY[a.dataset.c])}},true);
-function evid(){gS.clearLayers();if(acceso)for(const i of acceso.ids){const y=BY[i];if(y)for(const [color,weight] of[["#0b0b0b",7],["#ffe14d",3.5]])L.circleMarker(ll(y.p),{renderer:cC,color,weight,radius:10,fill:false,interactive:false}).addTo(gS)}if(!sel||!sel.p&&!sel.l)return;for(const [color,piu] of[["#0b0b0b",4],["#fff",0]]){const o={renderer:cC,interactive:false,color,weight:5+piu,fill:false};if(sel.l){L.polyline(sel.l.map(s=>s.map(ll)),{...o,weight:10+piu}).addTo(gS);if(!piu)L.polyline(sel.l.map(s=>s.map(ll)),{...o,color:K()[tema(sel)],weight:4,dashArray:sel.k=="s"?"8 7":null}).addTo(gS)}else if(sel.g)L.polygon(sel.g.map(r=>r.map(ll)),o).addTo(gS);else L.circleMarker(ll(sel.p),{...o,radius:paese(sel)?26:14}).addTo(gS)}}
+function evid(){gS.clearLayers();if(acceso)for(const i of acceso.ids){const y=BY[i];if(y)for(const [color,weight] of[["#0b0b0b",7],["#ffe14d",3.5]])L.circleMarker(ll(y.p),{renderer:cC,color,weight,radius:10,fill:false,interactive:false}).addTo(gS)}if(!sel||!sel.p&&!sel.l)return;
+ const z=map.getZoom(),A=sat?K():{...K(),...CARTA()},o={renderer:cC,interactive:false,fill:false},su=(f,w)=>{for(const [color,piu,opacity] of[["#084c65",7,.8],["#fffcf3",4,1]])f({...o,color,opacity,weight:w+piu}).addTo(gS)};
+ if(sel.l){const l=sel.l.map(s=>s.map(ll)),v=via(sel),w=Math.max(v?largo("via",z):largo(rango(sel),z),3.5);su(q=>L.polyline(l,q),w);L.polyline(l,{...o,color:v?"#965522":"#277698",weight:w,dashArray:sel.k=="s"?"8 6":null,lineCap:sel.k=="s"?"butt":"round"}).addTo(gS)}
+ else if(sel.g)su(q=>L.polygon(sel.g.map(r=>r.map(ll)),q),1);
+ else{if(tema(sel)=="storia"&&!eVoce(sel)&&!paese(sel)){new Segno(ll(sel.p),{...o,radius:16,weight:16,color:A.terra,fillColor:A.storia,segno:gruppo(sel),aloni:[["#084c65",11],["#fffcf3",7]]}).addTo(gS);return}
+ su(q=>L.circleMarker(ll(sel.p),{...q,radius:paese(sel)?26:14}),1);if(!paese(sel)){const q={...o,fill:true,stroke:false,radius:z<13?6:8,fillColor:A[tema(sel)],fillOpacity:1};L.circleMarker(ll(sel.p),q).addTo(gS)}}}
 const tutto=()=>{const b=base.per;map.fitBounds(L.latLngBounds(b.map(ll)),{paddingTopLeft:[10,60],paddingBottomRight:[10,10],animate:false})};
-function porta(x){const P=PIC.matches?{paddingTopLeft:[30,70],paddingBottomRight:[30,300]}:{paddingTopLeft:[430,80],paddingBottomRight:[60,60]};const an={animate:!matchMedia("(prefers-reduced-motion:reduce)").matches,...P};
+// lo spazio libero si misura sulla scheda aperta, così quello che hai scelto non ci finisce sotto
+function porta(x){const B=$("breve"),b=B.hidden?null:B.getBoundingClientRect(),m=$("mappa").getBoundingClientRect(),su=aperto?136:82,P=PIC.matches?{paddingTopLeft:[30,su],paddingBottomRight:[30,b?m.bottom-b.top+18:40]}:{paddingTopLeft:[b?b.right-m.left+18:60,su],paddingBottomRight:[60,60]};const an={animate:!matchMedia("(prefers-reduced-motion:reduce)").matches,...P};
  if(x.l||x.g)map.fitBounds(L.latLngBounds((x.l||x.g).flat().map(ll)),{...an,maxZoom:15.5});else map.fitBounds(L.latLngBounds([ll(x.p),ll(x.p)]),{...an,maxZoom:Math.max(map.getZoom(),x.k=="comune"?13:x.k=="fraz"?14:14.5)})}
 function apri(x){sel=x;const c=comDi(x),F=volto(x),t=testo(x)[0]||"";const B=$("breve");B.style.setProperty("--c",col(x));
  B.innerHTML=`<button class="chiudi" aria-label="Chiudi">×</button><p class="tipo" style="font:600 15px Overpass,sans-serif">${esc(tipoDi(x))}${c&&x.k!="comune"?`, <a href="#${esc(c.id)}">${esc(c.n)}</a>`:x.c?`, ${esc(x.c)}`:""}</p><h2>${esc(nome(x))}</h2>${x.d?`<div class="dia">${esc(x.d)}</div>`:""}${F?`<div class="mini">${fig(F.i,0)}<p class="cr">${F.y!=x?esc(nome(F.y)):""}</p></div>`:""}<p style="margin-top:8px">${esc(breveT(t,220))}</p><div class="riga"><a class="btn primo" href="#${esc(x.id)}">Apri la pagina</a><button class="rac">Aggiungi qualcosa</button></div>`;
- B.hidden=false;B.scrollTop=0;B.querySelector(".chiudi").onclick=chiudi;B.querySelector(".rac").onclick=()=>racconta(x);evid()}
-function chiudi(){sel=null;$("breve").hidden=true;evid()}
+ B.hidden=false;B.scrollTop=0;B.querySelector(".chiudi").onclick=chiudi;B.querySelector(".rac").onclick=()=>racconta(x);nomi();evid()}
+function chiudi(){sel=null;$("breve").hidden=true;nomi();evid()}
 map.on("click",chiudi);let tm;map.on("moveend zoomend",()=>{clearTimeout(tm);tm=setTimeout(cose,40)});
 const punto=k=>`<i class="pt" style="--c:var(--${k=="comuni"?"comune":k})"></i>`;
 const pulisci=()=>{filtro.clear();scelti={};aperto=""};
 function filtri(){const n=k=>scelti[k]?.size;$("filtri").innerHTML=SUMAPPA.map(k=>`<button class="chip" style="--c:var(--${k})" data-k="${k}" aria-pressed="${filtro.has(k)}" aria-expanded="${aperto==k}" aria-controls="sotto">${punto(k)}${TEMI[k]}${n(k)?` <b class="nr" aria-label="${n(k)} ${n(k)==1?"tipo scelto":"tipi scelti"}">${n(k)}</b>`:""}</button>`).join("")+(acceso?`<button class="chip" data-spegni="1" aria-label="Togli ${esc(acceso.n)} dalla mappa"><b>${esc(acceso.n)}</b> ${acceso.ids.length} fontanili ×</button>`:"")+(filtro.size?'<button class="chip" data-k="">Mostra tutto</button>':"");
- const S=$("sotto");S.hidden=!aperto;if(aperto){S.setAttribute("aria-label","Che cosa mostrare in "+TEMI[aperto]);const X=PT.filter(x=>tema(x)==aperto);S.innerHTML=`<button class="chip" data-g="" aria-pressed="${!n(aperto)}">Tutto</button>`+GRUPPI[aperto].map(([g],i)=>{const q=X.filter(x=>gruppo(x)==i).length;return q?`<button class="chip" data-g="${i}" aria-pressed="${!!scelti[aperto]?.has(i)}">${g} <small>${q.toLocaleString("it")}</small></button>`:""}).join("")}}
+ const S=$("sotto");S.hidden=!aperto;if(aperto){S.setAttribute("aria-label","Che cosa mostrare in "+TEMI[aperto]);const X=PT.filter(x=>tema(x)==aperto);S.innerHTML=`<button class="chip" data-g="" aria-pressed="${!n(aperto)}">Tutto</button>`+GRUPPI[aperto].map(([g],i)=>{const q=X.filter(x=>gruppo(x)==i).length;return q?`<button class="chip" data-g="${i}" aria-pressed="${!!scelti[aperto]?.has(i)}">${aperto=="storia"?segno(i):""}${g} <small>${q.toLocaleString("it")}</small></button>`:""}).join("")}}
 const ridisegna=()=>{const a=$("filtri").scrollLeft,b=$("sotto").scrollLeft;filtri();$("filtri").scrollLeft=a;$("sotto").scrollLeft=b;cose()};
 // Primo tocco: accende il tema e apre i suoi tipi. Se il tema è acceso ma un altro è aperto, lo apre. Se è già aperto, lo spegne.
 $("filtri").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(b.dataset.spegni)acceso=null;else if(!k)pulisci();else if(aperto==k){filtro.delete(k);delete scelti[k];aperto=[...filtro].pop()||""}else{filtro.add(k);aperto=k;$("sotto").scrollLeft=0}ridisegna();if(k)$("filtri").querySelector(`[data-k="${k}"]`).focus({preventScroll:true})};
