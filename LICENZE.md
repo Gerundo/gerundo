@@ -1,5 +1,5 @@
 # Licenze
-- Codice: MIT (`LICENSE`). Leaflet: BSD-2. Caratteri Overpass e Spectral: OFL.
+- Codice: MIT (`LICENSE`). Leaflet: BSD-2. Caratteri Cardo, Alegreya Sans e Spectral: OFL, con le licenze in `sito/caratteri/`.
 - Dati OpenStreetMap: ODbL, © collaboratori di OpenStreetMap. Dati della Regione Lombardia: secondo le singole banche dati.
 - Campi, case, filari, abitato e territorio intorno nel disegno (`sito/dati/campi/`, `terreno.json`, `intorno.json`): Regione Lombardia, Database topografico (rilievi 2006-2019) e DUSAF 8.0 (2024), CC BY 4.0, rielaborati. Le modifiche sono descritte in `docs/DATI.md`.
 - Strade, chiese, frazioni e parte delle acque dei 16 comuni oltre il Serio: OpenStreetMap, ODbL, attraverso Overture Maps.
