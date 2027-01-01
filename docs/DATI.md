@@ -17,13 +17,15 @@ Boschi: `ha` ettari, `g` poligono, `pr` da guardare per primo. Cascine e luoghi:
 
 **`comuni.json`**, **`voci.json`**, **`calendario.json`**: pagine dei comuni, piatti e leggende, date. Li generano `strumenti/comuni.py` e `strumenti/voci.py`. Nel calendario le sagre hanno luogo, dedica e fonte `f`; `dc:1` vuol dire da confermare.
 
+**`frazioni.json`**: una pagina per frazione, `k:"fraz"`, campi come in `comuni.json`; `c` è il comune. Senza `t` la pagina dice che la storia manca e chiede di raccontarla. Lo genera `strumenti/frazioni_pagine.py`, che segna anche in `calendario.json` la frazione di ogni sagra (`fz`).
+
 **`natura.json`**: piante, animali, pesci, parole, piatti e storie. Lo genera `strumenti/natura.py`. Campi come in `voci.json`, più `lat` nome latino, `d` dialetto, `q` domanda a chi legge, `lg` voci collegate (il legame vale nei due sensi), `m` mesi `[dal, al, che cosa]`, `fo` id dei fontanili dove il censimento ha segnato la pianta. Delle specie rare o protette non si scrive mai il luogo esatto.
 
 **`natura_immagini.json`**: un'immagine per voce, `s t a u d` come in `pagine.json`; `ill:1` vuol dire illustrazione. Sono tavole antiche, con autore e fonte in `strumenti/tavole.json`; le prepara `strumenti/illustrazioni.py`.
 
 **`fontanili2002.json`**: misure e piante comuni di 117 fontanili, rilevate tra il 1998 e il 2004 e pubblicate nel 2005, per id. Lo genera `strumenti/fontanili2002.py`. Abbinati per distanza e nome: sette hanno un nome diverso.
 
-Pagine dei mesi: `#mese-1` … `#mese-12`, composte da `m` e dal calendario. Ordine per rigenerare: `fontanili2002.py`, `illustrazioni.py`, `comuni.py`, `voci.py`, `natura.py`.
+Pagine dei mesi: `#mese-1` … `#mese-12`, composte da `m` e dal calendario. Ordine per rigenerare: `fontanili2002.py`, `illustrazioni.py`, `comuni.py`, `voci.py`, `natura.py`, `frazioni_pagine.py`.
 
 **`sito/54/`**: il 1954 a colori, solo per il confronto nelle pagine dei luoghi e dei comuni. Tessere webp da 512 px, `livello/colonna/riga`, livelli 13, 15 e 17. Le prepara `strumenti/tessere_1954.py`.
 

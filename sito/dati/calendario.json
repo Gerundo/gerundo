@@ -163,7 +163,8 @@
 "u": "https://crema-news.it/appuntamenti/cremasco-le-tre-fiere-di-primavera"
 },
 "i": "sagra-la-fiera-di-santa-maria",
-"z": "Santa Maria della Croce, Crema"
+"z": "Santa Maria della Croce, Crema",
+"fz": "frazione-santa-maria-della-croce"
 },
 {
 "m": 4,
@@ -329,7 +330,8 @@
 },
 "i": "sagra-san-lorenzo-ai-sabbioni",
 "z": "Sabbioni, Crema",
-"s": "San Lorenzo"
+"s": "San Lorenzo",
+"fz": "frazione-sabbioni"
 },
 {
 "m": 8,
@@ -361,7 +363,8 @@
 },
 "i": "sagra-san-rocco-a-vergonzana",
 "z": "Vergonzana, Crema",
-"s": "San Rocco"
+"s": "San Rocco",
+"fz": "frazione-vergonzana"
 },
 {
 "m": 8,
@@ -377,7 +380,8 @@
 },
 "i": "sagra-san-pantaleone-a-nosadello",
 "z": "Nosadello, Pandino",
-"s": "San Pantaleone"
+"s": "San Pantaleone",
+"fz": "frazione-nosadello"
 },
 {
 "m": 9,
@@ -392,7 +396,8 @@
 "u": "https://cremasco-news.com/appuntamenti/crema-le-tre-sagre"
 },
 "i": "sagra-la-sagra-di-castelnuovo",
-"z": "Castelnuovo, Crema"
+"z": "Castelnuovo, Crema",
+"fz": "frazione-castelnuovo"
 },
 {
 "m": 9,
@@ -454,7 +459,8 @@
 "u": "https://cremasco-news.com/appuntamenti/crema-le-tre-sagre"
 },
 "i": "sagra-la-sagra-di-san-bernardino",
-"z": "San Bernardino, Crema"
+"z": "San Bernardino, Crema",
+"fz": "frazione-san-bernardino"
 },
 {
 "m": 9,
@@ -470,7 +476,8 @@
 },
 "i": "sagra-la-sagra-di-tormo",
 "z": "Tormo, Crespiatica",
-"s": "Beata Vergine Addolorata"
+"s": "Beata Vergine Addolorata",
+"fz": "frazione-tormo"
 },
 {
 "m": 9,
@@ -569,7 +576,8 @@
 },
 "i": "sagra-la-madonna-del-rosario-a-gradella",
 "z": "Gradella, Pandino",
-"s": "Madonna del Rosario"
+"s": "Madonna del Rosario",
+"fz": "frazione-gradella"
 },
 {
 "m": 10,
@@ -590,7 +598,8 @@
 "f2": {
 "t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Naborre e San Felice a Postino»",
 "u": "http://www.demologia.it/cremona/calendario/locale/41cal.htm"
-}
+},
+"fz": "frazione-postino"
 },
 {
 "m": 10,
@@ -765,7 +774,8 @@
 },
 "i": "sagra-la-madonna-del-carmelo-a-scannabue",
 "z": "Scannabue, Palazzo Pignano",
-"s": "Madonna del Carmelo"
+"s": "Madonna del Carmelo",
+"fz": "frazione-scannabue"
 },
 {
 "m": 7,
@@ -781,7 +791,8 @@
 },
 "i": "sagra-la-maddalena-a-rubbiano",
 "z": "Rubbiano, Credera Rubbiano",
-"s": "Santa Maria Maddalena"
+"s": "Santa Maria Maddalena",
+"fz": "frazione-rubbiano"
 },
 {
 "m": 7,
@@ -796,7 +807,8 @@
 "u": "https://ilnuovotorrazzo.it/2026/07/25/sergnano-e-festa-nella-frazione/"
 },
 "i": "sagra-la-festa-di-trezzolasco",
-"z": "Trezzolasco, Sergnano"
+"z": "Trezzolasco, Sergnano",
+"fz": "frazione-trezzolasco"
 },
 {
 "m": 7,
@@ -876,7 +888,8 @@
 },
 "i": "sagra-san-rocco-a-dovera",
 "z": "Santuario di San Rocco, Dovera",
-"s": "San Rocco"
+"s": "San Rocco",
+"fz": "frazione-san-rocco"
 },
 {
 "m": 8,
@@ -940,7 +953,8 @@
 },
 "i": "sagra-san-giovanni-battista-a-scannabue",
 "z": "Scannabue, Palazzo Pignano",
-"s": "San Giovanni Battista"
+"s": "San Giovanni Battista",
+"fz": "frazione-scannabue"
 },
 {
 "m": 9,
@@ -956,7 +970,8 @@
 },
 "i": "sagra-san-faustino-e-san-giovita-a-rovereto",
 "z": "Rovereto, Credera Rubbiano",
-"s": "Santi Faustino e Giovita"
+"s": "Santi Faustino e Giovita",
+"fz": "frazione-rovereto"
 },
 {
 "m": 9,
@@ -971,7 +986,8 @@
 "u": "https://cremasco-news.com/appuntamenti/giornata-di-sagre-e-feste"
 },
 "i": "sagra-la-sagra-di-farinate",
-"z": "Farinate, Capralba"
+"z": "Farinate, Capralba",
+"fz": "frazione-farinate"
 },
 {
 "m": 9,
@@ -986,7 +1002,8 @@
 "u": "https://cremasco-news.com/appuntamenti/giornata-di-sagre-e-feste"
 },
 "i": "sagra-la-sagra-dei-mosi",
-"z": "Mosi, Crema"
+"z": "Mosi, Crema",
+"fz": "frazione-mosi"
 },
 {
 "m": 9,
@@ -1048,7 +1065,8 @@
 },
 "i": "sagra-la-sagra-di-credera",
 "z": "Credera, Credera Rubbiano",
-"s": "San Donnino"
+"s": "San Donnino",
+"fz": "frazione-credera"
 },
 {
 "m": 1,
@@ -1200,7 +1218,8 @@
 },
 "i": "sagra-la-sagra-da-le-pumpogne",
 "z": "Gattolino, Bagnolo Cremasco",
-"dc": 1
+"dc": 1,
+"fz": "frazione-gattolino"
 },
 {
 "m": 5,
@@ -1269,7 +1288,8 @@
 "i": "sagra-la-madonna-del-carmine-a-bottaiano",
 "z": "Bottaiano, Ricengo",
 "dc": 1,
-"s": "Madonna del Carmine"
+"s": "Madonna del Carmine",
+"fz": "frazione-bottaiano"
 },
 {
 "m": 7,
@@ -1303,7 +1323,8 @@
 "i": "sagra-la-sagra-d-i-curnai",
 "z": "Gaeta, Bagnolo Cremasco",
 "dc": 1,
-"s": "Sant'Anna"
+"s": "Sant'Anna",
+"fz": "frazione-gaeta"
 },
 {
 "m": 7,
@@ -1439,7 +1460,8 @@
 "i": "sagra-l-assunta-a-ombriano",
 "z": "Ombriano, Crema",
 "dc": 1,
-"s": "Assunta"
+"s": "Assunta",
+"fz": "frazione-ombriano"
 },
 {
 "m": 8,
@@ -1456,7 +1478,8 @@
 "i": "sagra-l-assunta-a-roncadello",
 "z": "Roncadello, Dovera",
 "dc": 1,
-"s": "Assunta"
+"s": "Assunta",
+"fz": "frazione-roncadello"
 },
 {
 "m": 8,
@@ -1489,7 +1512,8 @@
 },
 "i": "sagra-la-festa-di-zappello",
 "z": "Zappello, Ripalta Cremasca",
-"dc": 1
+"dc": 1,
+"fz": "frazione-zappello"
 },
 {
 "m": 8,
@@ -1506,7 +1530,8 @@
 "i": "sagra-san-bartolomeo-dei-morti",
 "z": "San Bartolomeo dei Morti, Crema",
 "dc": 1,
-"s": "San Bartolomeo"
+"s": "San Bartolomeo",
+"fz": "frazione-san-bartolomeo-dei-morti"
 },
 {
 "m": 9,
@@ -1573,7 +1598,8 @@
 "i": "sagra-santo-stefano-in-vairano",
 "z": "Santo Stefano in Vairano, Crema",
 "dc": 1,
-"s": "Santo Stefano"
+"s": "Santo Stefano",
+"fz": "frazione-santo-stefano-in-vairano"
 },
 {
 "m": 9,
@@ -1590,7 +1616,8 @@
 "i": "sagra-maria-bambina-alle-cascine-gandini",
 "z": "Cascine Gandini, Palazzo Pignano",
 "dc": 1,
-"s": "Maria Bambina"
+"s": "Maria Bambina",
+"fz": "frazione-cascine-gandini"
 },
 {
 "m": 9,
@@ -1656,7 +1683,8 @@
 "i": "sagra-il-palio-di-san-carlo",
 "z": "San Carlo, Crema",
 "dc": 1,
-"s": "San Carlo"
+"s": "San Carlo",
+"fz": "frazione-san-carlo"
 },
 {
 "m": 10,
@@ -1690,7 +1718,8 @@
 "i": "sagra-san-girolamo-a-passarera",
 "z": "Passarera, Capergnanica",
 "dc": 1,
-"s": "San Girolamo"
+"s": "San Girolamo",
+"fz": "frazione-passarera"
 },
 {
 "m": 10,
@@ -1756,7 +1785,8 @@
 },
 "i": "sagra-il-ringraziamento-a-san-michele",
 "z": "San Michele, Ripalta Cremasca",
-"dc": 1
+"dc": 1,
+"fz": "frazione-san-michele"
 },
 {
 "m": 11,
