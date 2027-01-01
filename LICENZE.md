@@ -6,4 +6,8 @@
 - Sfondo satellitare e foto del 2021 nel confronto (ortofoto 2021): immagini lette dal vivo dal servizio regionale, mai copiate.
 - Foto del 1954 nel confronto (`sito/54/`): elaborazione a colori, fatta con l'intelligenza artificiale, di una foto aerea storica in bianco e nero che la Regione offre in sola consultazione. I colori sono un'interpretazione. Le licenze di questo repository non valgono per queste immagini: non si possono riusare. Ai bordi della carta la foto originale è letta dal vivo dal servizio regionale.
 - Racconti dei luoghi (`sito/dati/pagine.json`): CC BY-SA 4.0, alcuni partono da Wikipedia; fonti in ogni pagina.
-- Immagini dei luoghi (`sito/i/`): Wikimedia Commons, ridotte di dimensione. Autore, licenza e fonte sono indicati una per una in `pagine.json` e sotto ogni immagine grande; le anteprime portano alla pagina dove si leggono. La licenza MIT non vale per immagini, racconti e dati.
+- Fontanili, rilievi 1998-2004 (`sito/dati/fontanili2002.json`): misure e piante comuni riprese dal volume di S. D'Auria e F. Zavagno, *I fontanili della provincia di Cremona*, 2005. Fonte, pagina e anno del rilievo sono in ogni scheda. Le licenze di questo repository non valgono per questi dati.
+- Piante, animali, pesci, parole (`natura.json`): testi riscritti, con libro e pagina in ogni scheda.
+- Tavole antiche (`sito/i/ill-*.webp`): da Wikimedia Commons, indicate lì come di pubblico dominio o senza restrizioni note. Autore, anno e fonte sono in `strumenti/tavole.json` e sotto ogni immagine.
+- Immagini dei luoghi (le altre in `sito/i/`): Wikimedia Commons, ridotte di dimensione. Autore, licenza e fonte sono indicati una per una in `pagine.json` e sotto ogni immagine grande; le anteprime portano alla pagina dove si leggono.
+- La licenza MIT non vale per immagini, racconti e dati.

@@ -7,11 +7,18 @@
 "a": "Il lago che forse non c'è mai stato",
 "t": [
 "La tradizione racconta un grande lago tra Adda e Serio, con un'isola in mezzo, l'isola Fulcheria, dove nacque Crema. Su quel lago si sarebbero legate le barche, e nelle sue acque sarebbe vissuto un drago.",
-"I documenti sono molto più avari. Finora se ne conosce uno solo che nomini il «mare Gerundo»: è del 28 settembre 1204, e parla della riva a proposito di un terreno donato a una chiesa di Lodi. La geologia lo ammette in età preistorica; in tempi storici qui ci furono piene, paludi e soprattutto ghiaia.",
-"Forse il nome dice proprio questo. Molti lo fanno venire da géra, la ghiaia, la stessa della Gera d'Adda. Altri pensano al greco gyrus, la curva dei fiumi. C'è anche chi lo lega ad Acheronte, il fiume dei morti."
+"I documenti sono pochissimi. Il più citato è un atto del 28 settembre 1204: parla di un terreno donato a una chiesa di Lodi e nomina la riva del «mare Gerundo». L'originale non si conosce. Il testo ci arriva da una copia del Seicento, di Defendente Lodi, lo stesso che cita un secondo atto, del 1207.",
+"Per molti quell'atto basta. Valerio Ferrari, che nel 2022 ha riletto le carte una per una, non si fida più: sospetta che il nome sia stato aggiunto dopo, per dare un passato al miracolo di san Cristoforo e del drago. Altri atti degli stessi anni descrivono l'Adda come un fiume qualsiasi. Per lui il lago è un'invenzione, probabilmente del Cinquecento. È la sua tesi, e ammette che qualche incertezza resta.",
+"A stampa il mare Gerundo compare nel 1571, in margine alla seconda edizione della Historia di Crema di Alemanio Fino. Nella prima, del 1566, non c'era.",
+"Anche la terra, per Ferrari, dice di no. La pianura scende verso il Po e un lago così non ci starebbe fermo; già nel 1844 lo notava l'ingegner Lombardini. E ad Arzago, Rivolta e Spino si sono trovate cose dei Galli e dei Romani proprio dove avrebbe dovuto esserci l'acqua.",
+"Resta il nome. Molti lo fanno venire da géra, la ghiaia. Ferrari pensa piuttosto alla curva dei fiumi, in latino gyrus, e ai loro rami abbandonati, che nel Medioevo si chiamavano proprio lacus: laghi ce n'erano, insomma, ma piccoli e tanti. La mappa del grande lago che si vede in giro la disegnò Giuseppe Cugini nel Novecento."
 ],
 "q": "Da bambino ti hanno mai raccontato del lago?",
 "f": [
+{
+"t": "V. Ferrari, Mare Gerundo, Provincia di Cremona, 2022 (gli atti del 1204 e del 1207 a pp. 65-72, le conclusioni a pp. 97-99)",
+"u": "https://bibliotecadigitale.provincia.cremona.it/monografie/download/monografia-12.pdf"
+},
 {
 "t": "Wikipedia, Lago Gerundo (CC BY-SA)",
 "u": "https://it.wikipedia.org/wiki/Lago_Gerundo"
@@ -22,7 +29,10 @@
 "Lodi",
 "Chieve",
 "Bagnolo Cremasco",
-"Moscazzano"
+"Moscazzano",
+"Arzago d'Adda",
+"Rivolta d'Adda",
+"Spino d'Adda"
 ]
 },
 {
@@ -33,10 +43,15 @@
 "t": [
 "Viveva nel lago, mangiava i bambini e avvelenava l'aria con il fiato. Una spiegazione c'è: dai fondi melmosi salgono gas che puzzano davvero.",
 "Su chi l'abbia ucciso le versioni litigano. Per alcuni san Cristoforo, per altri il Barbarossa, per altri ancora il primo dei Visconti, che per questo avrebbe messo il biscione nello stemma.",
-"A Lodi, nella chiesa di San Cristoforo, una tavola del 1563 ricordava il miracolo e si conservavano le ossa del drago. Sono scomparse tutte e due."
+"A Lodi, nella chiesa di San Cristoforo, una tavola del 1563 ricordava il miracolo e si conservavano le ossa del drago. Sono scomparse tutte e due.",
+"Di una costola resta la descrizione, in un atto del 15 novembre 1669: era lunga sette piedi. Il naturalista Brocchi la riconobbe per quello che era, l'osso di un cetaceo."
 ],
 "q": "Nella tua famiglia il drago aveva un altro nome?",
 "f": [
+{
+"t": "V. Ferrari, Mare Gerundo, Provincia di Cremona, 2022 (gli atti del 1204 e del 1207 a pp. 65-72, le conclusioni a pp. 97-99)",
+"u": "https://bibliotecadigitale.provincia.cremona.it/monografie/download/monografia-12.pdf"
+},
 {
 "t": "Wikipedia, Tarantasio (CC BY-SA)",
 "u": "https://it.wikipedia.org/wiki/Tarantasio"
@@ -58,7 +73,8 @@
 "a": "La palude che difendeva Crema",
 "t": [
 "A nord-ovest di Crema il terreno scende fino a quattro metri sotto la pianura. Lì l'acqua delle risorgive ristagnava, e per secoli è rimasta una palude. Il nome viene da una parola germanica, mos, che vuol dire proprio questo.",
-"I monaci bonificarono tutto attorno, ma non il Moso. Poi fu Venezia a non volerlo asciugare: una palude davanti alle mura valeva quanto un esercito.",
+"I monaci bonificarono tutto attorno, ma non il Moso. Poi fu Venezia a non volerlo asciugare: una palude davanti alle mura valeva quanto un esercito. E nel 1628 proibì di ararlo, riservando i suoi alberi alle navi dell'Arsenale.",
+"Nel 1584 ci si contavano circa cinquemila campi, tremila dei quali di tutti. D'inverno, quando gelava, si andava sul ghiaccio a tagliare le canne per il letto delle bestie.",
 "Nell'Ottocento se ne cavò la torba. Lo prosciugò davvero solo il canale Vacchelli, dopo il 1887."
 ],
 "q": "Chi ricorda la torba del Moso, o qualcuno che la cavava?",
@@ -66,6 +82,10 @@
 {
 "t": "Wikipedia, Moso (Crema) (CC BY-SA)",
 "u": "https://it.wikipedia.org/wiki/Moso_(Crema)"
+},
+{
+"t": "Natura e ambiente nella provincia di Cremona dall'VIII al XIX secolo, 1988",
+"u": "https://bibliotecadigitale.provincia.cremona.it/quadernicda/download/natura_e_ambiente4.pdf"
 }
 ],
 "c": [
@@ -105,6 +125,19 @@
 "Vaiano Cremasco",
 "Trescore Cremasco",
 "Crema"
+],
+"im": [
+{
+"s": "i/ill-pesci-vacchelli.webp",
+"t": "Cavedano",
+"a": "A.F. Lydon, 1879",
+"u": "https://commons.wikimedia.org/wiki/File:Squalius_cephalus.jpg",
+"d": [
+1100,
+652
+],
+"ill": 1
+}
 ]
 },
 {

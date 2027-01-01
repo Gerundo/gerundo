@@ -1,11 +1,43 @@
 [
 {
-"m": 2,
+"m": 1,
+"g": 2,
+"n": "San Defendente",
+"t": "Nel Cremasco lo si pregava contro i lupi. Ne erano stati consegnati a Crema più di cento in mezzo secolo.",
+"id": "voce-lupo",
+"q": ""
+},
+{
+"m": 6,
+"g": 22,
+"n": "Le tre notti di San Rocco",
+"t": "Dal 22 al 24 giugno 1524, a Dovera, il santo apparve a un mugnaio addormentato sotto un corniolo.",
+"id": "voce-san-rocco",
+"q": ""
+},
+{
+"m": 6,
+"g": 23,
+"n": "La notte delle streghe",
+"t": "Tra il 23 e il 24 giugno, la notte di San Giovanni, si colgono le noci ancora verdi.",
+"id": "voce-nocino",
+"q": ""
+},
+{
+"m": 7,
+"g": 30,
+"n": "Sette lupi in piazza",
+"t": "Il 30 luglio 1487 Gasparino ne consegnò sette in una volta sola, e fu pagato.",
+"id": "voce-lupo",
+"q": ""
+},
+{
+"m": 9,
 "g": 0,
-"n": "La fiera di Sant'Apollonia",
-"t": "A Rivolta, la seconda domenica di febbraio e il lunedì dopo: bestiame, merci, artigianato.",
-"id": "comune-rivolta-d-adda",
-"q": "seconda domenica"
+"n": "Arrivano i malghesi",
+"t": "Alla fine di settembre scendevano dalle valli bergamasche con le vacche.",
+"id": "voce-malghesi",
+"q": "fine settembre"
 },
 {
 "m": 4,
@@ -51,9 +83,17 @@
 "m": 8,
 "g": 0,
 "n": "I tortelli in piazza",
-"t": "Ad agosto Crema festeggia il suo piatto.",
+"t": "A Ferragosto Crema festeggia il suo piatto: è la Tortellata.",
 "id": "voce-tortelli",
-"q": "ad agosto"
+"q": "nei giorni di Ferragosto",
+"k": 13,
+"f": {
+"t": "CremaOnline, 2026, per «I tortelli in piazza»",
+"u": "https://www.cremaonline.it/economia/28-12-2025_Crema,+tutte+le+fiere+e+le+sagre+del+2026/"
+},
+"i": "sagra-i-tortelli-in-piazza",
+"co": "comune-crema",
+"z": "Crema"
 },
 {
 "m": 8,
@@ -67,15 +107,23 @@
 "m": 9,
 "g": 0,
 "n": "La sagra della bertolina",
-"t": "A settembre, in piazza Duomo a Crema, la torta con l'uva fragola.",
+"t": "A settembre Crema festeggia la sua torta.",
 "id": "voce-bertolina",
-"q": "a settembre"
+"q": "secondo fine settimana",
+"k": 12,
+"f": {
+"t": "CremaOnline, 2026, per «La sagra della bertolina»",
+"u": "https://www.cremaonline.it/economia/28-12-2025_Crema,+tutte+le+fiere+e+le+sagre+del+2026/"
+},
+"i": "sagra-la-sagra-della-bertolina",
+"co": "comune-crema",
+"z": "Crema"
 },
 {
 "m": 9,
 "g": 28,
 "n": "Il mare Gerundo",
-"t": "Il 28 settembre 1204 un atto di donazione nomina il lago. È l'unico documento conosciuto.",
+"t": "Un atto del 28 settembre 1204 nomina la riva del mare Gerundo. L'originale non si conosce, e c'è chi pensa a un'aggiunta più tarda.",
 "id": "voce-lago-gerundo",
 "q": ""
 },
@@ -83,9 +131,16 @@
 "m": 11,
 "g": 11,
 "n": "San Martino a Palazzo Pignano",
-"t": "È il patrono del paese che, prima di Crema, contava più di tutti.",
+"t": "La sagra del patrono si fa la domenica più vicina.",
 "id": "comune-palazzo-pignano",
-"q": ""
+"q": "",
+"f": {
+"t": "Il Nuovo Torrazzo, 2022, per «San Martino a Palazzo Pignano»",
+"u": "https://ilnuovotorrazzo.it/2022/11/13/palazzo-pignano-sagra-san-martino-speciale-taglio-del-nastro/"
+},
+"i": "sagra-san-martino-a-palazzo-pignano",
+"z": "Palazzo Pignano",
+"s": "San Martino"
 },
 {
 "m": 11,
@@ -94,5 +149,1646 @@
 "t": "Il 19 novembre 1681 don Crotti tornava da Quintano. Qualcuno lo aspettava.",
 "id": "comune-casaletto-vaprio",
 "q": ""
+},
+{
+"m": 3,
+"g": 0,
+"n": "La fiera di Santa Maria",
+"t": "Dal 1665, a Santa Maria della Croce. Si mangiano frittelle e bombi.",
+"id": "comune-crema",
+"q": "fine settimana vicino al 25",
+"k": 25,
+"f": {
+"t": "Crema News, 2026, per «La fiera di Santa Maria»",
+"u": "https://crema-news.it/appuntamenti/cremasco-le-tre-fiere-di-primavera"
+},
+"i": "sagra-la-fiera-di-santa-maria",
+"z": "Santa Maria della Croce, Crema"
+},
+{
+"m": 4,
+"g": 0,
+"n": "San Giorgio a Chieve",
+"t": "La processione, poi il pranzo insieme: Salva con le tighe e tortelli.",
+"id": "comune-chieve",
+"q": "domenica vicina al 23",
+"k": 23,
+"f": {
+"t": "Crema News, 2026, per «San Giorgio a Chieve»",
+"u": "https://crema-news.it/cremasco/chieve-in-80-al-pranzo-della-sagra"
+},
+"i": "sagra-san-giorgio-a-chieve",
+"z": "Chieve",
+"s": "San Giorgio"
+},
+{
+"m": 4,
+"g": 0,
+"n": "San Giorgio a Casaletto Vaprio",
+"t": "La festa del patrono.",
+"id": "comune-casaletto-vaprio",
+"q": "nei giorni vicini al 23",
+"k": 23,
+"f": {
+"t": "Il Nuovo Torrazzo, 2022, per «San Giorgio a Casaletto Vaprio»",
+"u": "https://ilnuovotorrazzo.it/2022/04/24/casaletto-vaprio-due-anni-sagra-san-giorgio/"
+},
+"i": "sagra-san-giorgio-a-casaletto-vaprio",
+"z": "Casaletto Vaprio",
+"s": "San Giorgio"
+},
+{
+"m": 5,
+"g": 0,
+"n": "San Gottardo a Ripalta Guerina",
+"t": "La festa del paese, con la cuccagna.",
+"id": "comune-ripalta-guerina",
+"q": "intorno al 4",
+"k": 4,
+"f": {
+"t": "Il Nuovo Torrazzo, 2026, per «San Gottardo a Ripalta Guerina»",
+"u": "https://ilnuovotorrazzo.it/2026/05/08/ripalta-guerina-festa-con-cuccagna-e-aiuto-alle-famiglie-colpite-dallincendio/"
+},
+"i": "sagra-san-gottardo-a-ripalta-guerina",
+"z": "Ripalta Guerina",
+"s": "San Gottardo"
+},
+{
+"m": 5,
+"g": 26,
+"n": "L'apparizione di Caravaggio",
+"t": "Il santuario ricorda l'apparizione del 1432, dopo nove giorni di preghiera. Alle cinque del pomeriggio c'è la supplica.",
+"id": "comune-caravaggio",
+"q": "",
+"k": 26,
+"f": {
+"t": "Diocesi di Cremona, 2024, per «L'apparizione di Caravaggio»",
+"u": "https://www.diocesidicremona.it/caravaggio-il-26-maggio-il-ricordo-dellapparizione-e-dal-17-maggio-al-via-la-novena-06-05-2024.html"
+},
+"i": "sagra-l-apparizione-di-caravaggio",
+"z": "Caravaggio, al santuario",
+"s": "Madonna di Caravaggio"
+},
+{
+"m": 6,
+"g": 10,
+"n": "San Pantaleone, patrono di Crema",
+"t": "La messa in Duomo, la processione in piazza, la benedizione con la reliquia.",
+"id": "comune-crema",
+"q": "",
+"k": 10,
+"f": {
+"t": "Vittoriano Zanolli, 2024, per «San Pantaleone, patrono di Crema»",
+"u": "https://vittorianozanolli.it/crema-culto-di-san-pantaleone-dalle-origini-ai-giorni-nostri/"
+},
+"i": "sagra-san-pantaleone-patrono-di-crema",
+"co": "comune-crema",
+"z": "Crema",
+"s": "San Pantaleone"
+},
+{
+"m": 7,
+"g": 0,
+"n": "San Materno a Comazzo",
+"t": "La processione con la banda, e il Comazzino d'oro.",
+"id": "comune-comazzo",
+"q": "fine settimana a metà mese",
+"k": 15,
+"f": {
+"t": "Il Cittadino, 2026, per «San Materno a Comazzo»",
+"u": "https://www.ilcittadino.it/eventi/agenda-degli-appuntamenti/dettaglio/incontri/comazzo/il-programma-della-sagra_1075/"
+},
+"i": "sagra-san-materno-a-comazzo",
+"z": "Comazzo",
+"s": "San Materno"
+},
+{
+"m": 7,
+"g": 22,
+"n": "La Maddalena a Montodine",
+"t": "Il 22 luglio e la domenica vicina, con la statua in processione. Alla Festa della Torta i dolci si regalano in piazza.",
+"id": "comune-montodine",
+"q": "",
+"k": 22,
+"f": {
+"t": "Il Nuovo Torrazzo, 2023, per «La Maddalena a Montodine»",
+"u": "https://ilnuovotorrazzo.it/2023/07/16/montodine-programma-della-sagra-tanti-gli-eventi/"
+},
+"i": "sagra-la-maddalena-a-montodine",
+"z": "Montodine",
+"s": "Santa Maria Maddalena"
+},
+{
+"m": 7,
+"g": 0,
+"n": "San Nazario e San Celso a Monte",
+"t": "Le statue dei due santi escono in processione, poi la festa in piazza.",
+"id": "comune-monte-cremasco",
+"q": "ultima domenica",
+"k": 28,
+"f": {
+"t": "CremaOnline, 2026, per «San Nazario e San Celso a Monte»",
+"u": "https://www.cremaonline.it/cultura/25-07-2026_Monte+Cremasco:+sagra+ricca+di+eventi+per+tutti/"
+},
+"i": "sagra-san-nazario-e-san-celso-a-monte",
+"z": "Monte Cremasco",
+"s": "Santi Nazario e Celso"
+},
+{
+"m": 8,
+"g": 0,
+"n": "Santo Stefano a Bagnolo",
+"t": "La sagra d'agosto. Il 3 si ricorda il ritrovamento delle reliquie del santo.",
+"id": "comune-bagnolo-cremasco",
+"q": "prima domenica",
+"k": 3,
+"f": {
+"t": "ViviCrema, 2026, per «Santo Stefano a Bagnolo»",
+"u": "https://vivicrema.cremaonline.it/Evento/10912/2026-08-03/Bagnolo_Cremasco/Centro/SAGRA_2026.html"
+},
+"i": "sagra-santo-stefano-a-bagnolo",
+"z": "Bagnolo Cremasco",
+"s": "Santo Stefano",
+"v": "Un tempo si invitavano i parenti a mangiare i tortelli dolci. In piazza c'era la cuccagna.",
+"f2": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Santo Stefano a Bagnolo»",
+"u": "http://www.demologia.it/cremona/calendario/locale/5cal.htm"
+}
+},
+{
+"m": 8,
+"g": 10,
+"n": "San Lorenzo ai Sabbioni",
+"t": "Una settimana di festa nel quartiere di Crema, con la processione. In tavola tortelli e Salva con le tighe.",
+"id": "comune-crema",
+"q": "",
+"k": 10,
+"f": {
+"t": "Il Nuovo Torrazzo, 2024, per «San Lorenzo ai Sabbioni»",
+"u": "https://ilnuovotorrazzo.it/2024/08/02/sabbioni-la-festa-patronale-san-lorenzo-un-ricco-programma/"
+},
+"i": "sagra-san-lorenzo-ai-sabbioni",
+"z": "Sabbioni, Crema",
+"s": "San Lorenzo"
+},
+{
+"m": 8,
+"g": 16,
+"n": "San Rocco a Fornovo",
+"t": "Botti di giorno, case addobbate e fuochi.",
+"id": "comune-fornovo-san-giovanni",
+"q": "",
+"k": 16,
+"f": {
+"t": "Prima Treviglio, 2026, per «San Rocco a Fornovo»",
+"u": "https://primatreviglio.it/cronaca/sei-serate-allarea-feste-e-i-fuochi-dartificio-per-san-rocco/"
+},
+"i": "sagra-san-rocco-a-fornovo",
+"z": "Fornovo San Giovanni",
+"s": "San Rocco"
+},
+{
+"m": 8,
+"g": 0,
+"n": "San Rocco a Vergonzana",
+"t": "Nella frazione di Crema si benedicono i michì e si gioca la tombolata.",
+"id": "comune-crema",
+"q": "ultima domenica",
+"k": 28,
+"f": {
+"t": "Cremasco News, 2025, per «San Rocco a Vergonzana»",
+"u": "https://cremasco-news.com/appuntamenti/crema-le-tre-sagre"
+},
+"i": "sagra-san-rocco-a-vergonzana",
+"z": "Vergonzana, Crema",
+"s": "San Rocco"
+},
+{
+"m": 8,
+"g": 0,
+"n": "San Pantaleone a Nosadello",
+"t": "Nove giorni di sagra nella frazione di Pandino, con la processione e la cuccagna.",
+"id": "comune-pandino",
+"q": "da fine mese ai primi di settembre",
+"k": 30,
+"f": {
+"t": "Crema News, 2026, per «San Pantaleone a Nosadello»",
+"u": "https://crema-news.it/appuntamenti/nosadello-nove-giorni-di-sagra"
+},
+"i": "sagra-san-pantaleone-a-nosadello",
+"z": "Nosadello, Pandino",
+"s": "San Pantaleone"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La sagra di Castelnuovo",
+"t": "La festa del quartiere di Crema.",
+"id": "comune-crema",
+"q": "prima settimana",
+"k": 4,
+"f": {
+"t": "Cremasco News, 2025, per «La sagra di Castelnuovo»",
+"u": "https://cremasco-news.com/appuntamenti/crema-le-tre-sagre"
+},
+"i": "sagra-la-sagra-di-castelnuovo",
+"z": "Castelnuovo, Crema"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La Madonna di Boffalora",
+"t": "La festa patronale del paese.",
+"id": "comune-boffalora-d-adda",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "Eventi Italiani, 2025, per «La Madonna di Boffalora»",
+"u": "https://eventi-italiani.it/eventi/feste-e-sagre/festa-patronale-nativita-di-maria-a-boffalora-dadda/"
+},
+"i": "sagra-la-madonna-di-boffalora",
+"z": "Boffalora d'Adda",
+"s": "Natività di Maria"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La sagra di Pieranica",
+"t": "La messa, poi la processione con la statua della Madonna.",
+"id": "comune-pieranica",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "Cremasco News, 2026, per «La sagra di Pieranica»",
+"u": "https://cremasco-news.com/appuntamenti/giornata-di-sagre-e-feste"
+},
+"i": "sagra-la-sagra-di-pieranica",
+"z": "Pieranica"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La Madonna delle Fontane",
+"t": "A Casaletto Ceredano la statua resta ospite di una famiglia, poi torna al santuario in processione. Con tortelli e bertolina.",
+"id": "comune-casaletto-ceredano",
+"q": "intorno all'8",
+"k": 8,
+"f": {
+"t": "Il Nuovo Torrazzo, 2024, per «La Madonna delle Fontane»",
+"u": "https://ilnuovotorrazzo.it/2024/08/31/casaletto-ceredano-pronti-per-la-festa-della-madonna-delle-fontane/"
+},
+"i": "sagra-la-madonna-delle-fontane",
+"z": "Casaletto Ceredano",
+"s": "Madonna delle Fontane"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La sagra di San Bernardino",
+"t": "La festa del quartiere di Crema, con la cucina aperta.",
+"id": "comune-crema",
+"q": "verso metà mese",
+"k": 12,
+"f": {
+"t": "Cremasco News, 2025, per «La sagra di San Bernardino»",
+"u": "https://cremasco-news.com/appuntamenti/crema-le-tre-sagre"
+},
+"i": "sagra-la-sagra-di-san-bernardino",
+"z": "San Bernardino, Crema"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La sagra di Tormo",
+"t": "Nella frazione di Crespiatica, per la Madonna Addolorata: una camminata nel Parco e il fritto.",
+"id": "comune-crespiatica",
+"q": "verso metà mese",
+"k": 15,
+"f": {
+"t": "Eventi e Sagre, 2022, per «La sagra di Tormo»",
+"u": "https://www.eventiesagre.it/Eventi_Feste/21053384_La+Sagra+del+Tormo.html"
+},
+"i": "sagra-la-sagra-di-tormo",
+"z": "Tormo, Crespiatica",
+"s": "Beata Vergine Addolorata"
+},
+{
+"m": 9,
+"g": 0,
+"n": "San Cornelio e San Cipriano a Vaiano",
+"t": "La sagra del paese, per i due patroni.",
+"id": "comune-vaiano-cremasco",
+"q": "terza domenica",
+"k": 18,
+"f": {
+"t": "CremaOnline, 2022, per «San Cornelio e San Cipriano a Vaiano»",
+"u": "https://www.cremaonline.it/economia/19-09-2022_Vaiano+Cremasco,+giovani,+musica+e+drink+per+la+sagra+/"
+},
+"i": "sagra-san-cornelio-e-san-cipriano-a-vaiano",
+"z": "Vaiano Cremasco",
+"s": "Santi Cornelio e Cipriano",
+"v": "Un tempo le statue dei due santi uscivano in processione, poi c'era la cuccagna, con polli e salumi in palio. In casa si mangiavano i tortelli dolci, le lipe.",
+"f2": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Cornelio e San Cipriano a Vaiano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/111cal.htm"
+}
+},
+{
+"m": 9,
+"g": 0,
+"n": "La sagra di Mozzanica",
+"t": "Con la cuccagna. Il lunedì dopo c'è la Sagretta.",
+"id": "comune-mozzanica",
+"q": "quarta domenica",
+"k": 25,
+"f": {
+"t": "Prima Treviglio, 2024, per «La sagra di Mozzanica»",
+"u": "https://primatreviglio.it/tempo-libero/sagre-e-feste/si-festeggia-la-sagra-tutti-gli-eventi-sino-alla-sagretta-e-oltre/"
+},
+"i": "sagra-la-sagra-di-mozzanica",
+"z": "Mozzanica"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La Madonna del Rosario ad Agnadello",
+"t": "Le contrade si sfidano. Poi il corteo, la cuccagna e i fuochi.",
+"id": "comune-agnadello",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "CremaOggi, 2025, per «La Madonna del Rosario ad Agnadello»",
+"u": "https://www.cremaoggi.it/2025/10/09/agnadello-si-chiude-con-successo-la-sagra-della-madonna-del-rosario/"
+},
+"i": "sagra-la-madonna-del-rosario-ad-agnadello",
+"z": "Agnadello",
+"s": "Madonna del Rosario"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La Madonna in barca a Montodine",
+"t": "La processione del Rosario si fa in barca sul Serio, tra i lumini.",
+"id": "comune-montodine",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "Cremasco News, 2026, per «La Madonna in barca a Montodine»",
+"u": "https://cremasco-news.com/appuntamenti/gli-appuntamenti-nel-cremasco-4"
+},
+"i": "sagra-la-madonna-in-barca-a-montodine",
+"z": "Montodine",
+"s": "Madonna del Rosario"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La sagra di Pianengo",
+"t": "Tortelli, tombola e bocce.",
+"id": "comune-pianengo",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "Cremasco News, 2025, per «La sagra di Pianengo»",
+"u": "https://cremasco-news.com/cremasco/pianengo-tempo-di-sagra"
+},
+"i": "sagra-la-sagra-di-pianengo",
+"z": "Pianengo"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La Madonna del Rosario a Gradella",
+"t": "Caldarroste, torte e cuccagna nel borgo di Pandino. Il lunedì è per i defunti.",
+"id": "comune-pandino",
+"q": "seconda domenica",
+"k": 11,
+"f": {
+"t": "Crema News, 2026, per «La Madonna del Rosario a Gradella»",
+"u": "https://crema-news.it/cronaca/gradella-sagra-nel-borgo-pi-bello"
+},
+"i": "sagra-la-madonna-del-rosario-a-gradella",
+"z": "Gradella, Pandino",
+"s": "Madonna del Rosario"
+},
+{
+"m": 10,
+"g": 0,
+"n": "San Naborre e San Felice a Postino",
+"t": "Nella frazione di Dovera: processione, cuccagna e fuochi.",
+"id": "comune-dovera",
+"q": "seconda domenica",
+"k": 11,
+"f": {
+"t": "Crema News, 2026, per «San Naborre e San Felice a Postino»",
+"u": "https://crema-news.it/cremasco/postino-e-qui-la-sagra"
+},
+"i": "sagra-san-naborre-e-san-felice-a-postino",
+"z": "Postino, Dovera",
+"s": "Santi Naborre e Felice",
+"v": "Verso il 2002 c'era anche una gara di torte.",
+"f2": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Naborre e San Felice a Postino»",
+"u": "http://www.demologia.it/cremona/calendario/locale/41cal.htm"
+}
+},
+{
+"m": 10,
+"g": 0,
+"n": "La Sagra d'Utobre",
+"t": "A Ripalta Arpina si fa la castagnata e si visita il museo etnografico.",
+"id": "comune-ripalta-arpina",
+"q": "quarta domenica",
+"k": 25,
+"f": {
+"t": "Crema News, 2026, per «La Sagra d'Utobre»",
+"u": "https://crema-news.it/cremasco/ripalta-arpina-sagra-d-utobre"
+},
+"i": "sagra-la-sagra-d-utobre",
+"z": "Ripalta Arpina"
+},
+{
+"m": 10,
+"g": 0,
+"n": "Sant'Orsola a Casaletto Ceredano",
+"t": "Tortelli, foiolo, brasato con la polenta, caldarroste. E la cuccagna.",
+"id": "comune-casaletto-ceredano",
+"q": "quarta domenica",
+"k": 25,
+"f": {
+"t": "Crema News, 2026, per «Sant'Orsola a Casaletto Ceredano»",
+"u": "https://crema-news.it/cremasco/casaletto-ceredano-sagra-di-sant-orsola"
+},
+"i": "sagra-sant-orsola-a-casaletto-ceredano",
+"z": "Casaletto Ceredano",
+"s": "Sant'Orsola"
+},
+{
+"m": 11,
+"g": 0,
+"n": "San Martino a Capergnanica",
+"t": "La lanternata, la processione, la cuccagna, le castagne.",
+"id": "comune-capergnanica",
+"q": "domenica vicina all'11",
+"k": 11,
+"f": {
+"t": "ViviCrema, 2026, per «San Martino a Capergnanica»",
+"u": "https://vivicrema.cremaonline.it/Evento/7132/2026-11-15/Capergnanica/piazza_della_Chiesa/SAGRA_di_SAN_MARTINO_2026.html"
+},
+"i": "sagra-san-martino-a-capergnanica",
+"z": "Capergnanica",
+"s": "San Martino"
+},
+{
+"m": 12,
+"g": 0,
+"n": "Santa Lucia a Crema",
+"t": "Le bancarelle in piazza Duomo.",
+"id": "comune-crema",
+"q": "11 e 12",
+"k": 12,
+"f": {
+"t": "CremaOnline, 2026, per «Santa Lucia a Crema»",
+"u": "https://www.cremaonline.it/economia/28-12-2025_Crema,+tutte+le+fiere+e+le+sagre+del+2026/"
+},
+"i": "sagra-santa-lucia-a-crema",
+"z": "Crema, piazza Duomo",
+"s": "Santa Lucia"
+},
+{
+"m": 1,
+"g": 19,
+"n": "San Bassiano a Lodi",
+"t": "Trippa sotto il Broletto e ceri al vescovo. Sulle bancarelle raspadura, tortionata e filsón di castagne.",
+"id": "comune-lodi",
+"q": "",
+"k": 19,
+"f": {
+"t": "Il Giorno, 2024, per «San Bassiano a Lodi»",
+"u": "https://www.ilgiorno.it/lodi/cosa-fare/lodi-san-bassiano-patrono-eventi-tradizioni-cibi-bancarelle-pimy2cup"
+},
+"i": "sagra-san-bassiano-a-lodi",
+"z": "Lodi",
+"s": "San Bassiano"
+},
+{
+"m": 4,
+"g": 0,
+"n": "Il pellegrinaggio di Vailate",
+"t": "Il paese va a piedi al santuario di Caravaggio e torna nel pomeriggio.",
+"id": "comune-vailate",
+"q": "un lunedì, otto giorni dopo Pasqua",
+"k": 12,
+"f": {
+"t": "Crema News, 2025, per «Il pellegrinaggio di Vailate»",
+"u": "https://crema-news.it/cremasco/vailate-il-paese-in-pellegrinaggio"
+},
+"i": "sagra-il-pellegrinaggio-di-vailate",
+"z": "Vailate",
+"s": "Madonna di Caravaggio"
+},
+{
+"m": 5,
+"g": 0,
+"n": "Pröma de Macc a Calvenzano",
+"t": "Cibo in strada, giochi e funzioni in chiesa.",
+"id": "comune-calvenzano",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "Prima Treviglio, 2025, per «Pröma de Macc a Calvenzano»",
+"u": "https://primatreviglio.it/tempo-libero/sagre-e-feste/sagra-proma-de-macc-gli-eventi-si-moltiplicano/"
+},
+"i": "sagra-proma-de-macc-a-calvenzano",
+"z": "Calvenzano",
+"s": "Madonna del Rosario"
+},
+{
+"m": 5,
+"g": 0,
+"n": "San Pancrazio a Campagnola",
+"t": "La festa del patrono.",
+"id": "comune-campagnola-cremasca",
+"q": "intorno al 12",
+"k": 12,
+"f": {
+"t": "ViviCrema, 2025, per «San Pancrazio a Campagnola»",
+"u": "https://vivicrema.cremaonline.it/Evento/12540/2025-05-11/Campagnola_Cremasca/Oratorio/SAGRA_DI_SAN_PANCRAZIO.html"
+},
+"i": "sagra-san-pancrazio-a-campagnola",
+"z": "Campagnola Cremasca",
+"s": "San Pancrazio"
+},
+{
+"m": 6,
+"g": 0,
+"n": "San Pietro e San Paolo a Quintano",
+"t": "Musica e tortelli.",
+"id": "comune-quintano",
+"q": "a fine mese",
+"k": 28,
+"f": {
+"t": "Cremasco News, 2025, per «San Pietro e San Paolo a Quintano»",
+"u": "https://cremasco-news.com/cronaca/cremasco-gran-tortellate"
+},
+"i": "sagra-san-pietro-e-san-paolo-a-quintano",
+"z": "Quintano",
+"s": "Santi Pietro e Paolo"
+},
+{
+"m": 7,
+"g": 0,
+"n": "La Madonna dei Prati a Moscazzano",
+"t": "Vicino al santuario si mangiano tortelli fatti a mano, e fritti.",
+"id": "comune-moscazzano",
+"q": "verso il 20",
+"k": 20,
+"f": {
+"t": "Cremasco News, 2025, per «La Madonna dei Prati a Moscazzano»",
+"u": "https://cremasco-news.com/cronaca/cremasco-gran-tortellate"
+},
+"i": "sagra-la-madonna-dei-prati-a-moscazzano",
+"z": "Moscazzano",
+"s": "Madonna dei Prati"
+},
+{
+"m": 7,
+"g": 0,
+"n": "La Madonna del Carmelo a Scannabue",
+"t": "La sagra della frazione.",
+"id": "comune-palazzo-pignano",
+"q": "terza domenica",
+"k": 18,
+"f": {
+"t": "ViviCrema, 2024, per «La Madonna del Carmelo a Scannabue»",
+"u": "https://vivicrema.cremaonline.it/Evento/10868/2024-07-21/Scannabue/Oratorio/SAGRA_MADONNA_DEL_CARMELO.html"
+},
+"i": "sagra-la-madonna-del-carmelo-a-scannabue",
+"z": "Scannabue, Palazzo Pignano",
+"s": "Madonna del Carmelo"
+},
+{
+"m": 7,
+"g": 0,
+"n": "La Maddalena a Rubbiano",
+"t": "Si porta la reliquia in processione. Il lunedì c'è la messa al cimitero, poi la tombola.",
+"id": "comune-credera-rubbiano",
+"q": "domenica vicina al 22",
+"k": 22,
+"f": {
+"t": "Il Nuovo Torrazzo, 2026, per «La Maddalena a Rubbiano»",
+"u": "https://ilnuovotorrazzo.it/2026/07/21/rubbiano-un-ricco-programma-per-la-festa-patronale/"
+},
+"i": "sagra-la-maddalena-a-rubbiano",
+"z": "Rubbiano, Credera Rubbiano",
+"s": "Santa Maria Maddalena"
+},
+{
+"m": 7,
+"g": 0,
+"n": "La festa di Trezzolasco",
+"t": "Cucina, tortelli e musica.",
+"id": "comune-sergnano",
+"q": "ultimo fine settimana",
+"k": 27,
+"f": {
+"t": "Il Nuovo Torrazzo, 2026, per «La festa di Trezzolasco»",
+"u": "https://ilnuovotorrazzo.it/2026/07/25/sergnano-e-festa-nella-frazione/"
+},
+"i": "sagra-la-festa-di-trezzolasco",
+"z": "Trezzolasco, Sergnano"
+},
+{
+"m": 7,
+"g": 0,
+"n": "Santa Marta a Pandino",
+"t": "Si mangia in strada.",
+"id": "comune-pandino",
+"q": "a fine mese",
+"k": 28,
+"f": {
+"t": "Crema News, 2026, per «Santa Marta a Pandino»",
+"u": "https://crema-news.it/appuntamenti/weekend-di-eventi-tra-musica-sport-e-sagre"
+},
+"i": "sagra-santa-marta-a-pandino",
+"z": "Pandino",
+"s": "Santa Marta"
+},
+{
+"m": 8,
+"g": 0,
+"n": "Santo Stefano a Casale Cremasco",
+"t": "Tortelli, spiedo e stracotto d'asino con la polenta.",
+"id": "comune-casale-cremasco-vidolasco",
+"q": "primi del mese",
+"k": 3,
+"f": {
+"t": "Crema News, 2025, per «Santo Stefano a Casale Cremasco»",
+"u": "https://crema-news.it/cremasco/casale-cremasco-nonsolotortelli"
+},
+"i": "sagra-santo-stefano-a-casale-cremasco",
+"z": "Casale Cremasco",
+"s": "Santo Stefano"
+},
+{
+"m": 8,
+"g": 10,
+"n": "Pane e ceci ad Arzago",
+"t": "Per San Lorenzo si distribuiscono pane e ceci. L'usanza viene da un lascito del 1677.",
+"id": "comune-arzago-d-adda",
+"q": "",
+"k": 10,
+"f": {
+"t": "Prima Treviglio, 2026, per «Pane e ceci ad Arzago»",
+"u": "https://primatreviglio.it/attualita/immancabile-il-rito-di-pane-e-ceci-per-il-patrono-san-lorenzo/"
+},
+"i": "sagra-pane-e-ceci-ad-arzago",
+"z": "Arzago d'Adda",
+"s": "San Lorenzo"
+},
+{
+"m": 8,
+"g": 15,
+"n": "L'Assunta a Capralba",
+"t": "La processione, poi anguria per tutti.",
+"id": "comune-capralba",
+"q": "",
+"k": 15,
+"f": {
+"t": "Crema News, 2024, per «L'Assunta a Capralba»",
+"u": "https://crema-news.it/appuntamenti/gli-appuntamenti-della-settimana-19"
+},
+"i": "sagra-l-assunta-a-capralba",
+"z": "Capralba",
+"s": "Assunta"
+},
+{
+"m": 8,
+"g": 16,
+"n": "San Rocco a Dovera",
+"t": "Gli ex voto, la processione e i michì.",
+"id": "comune-dovera",
+"q": "",
+"k": 16,
+"f": {
+"t": "Crema News, 2026, per «San Rocco a Dovera»",
+"u": "https://crema-news.it/appuntamenti/crema-feste-per-san-rocco"
+},
+"i": "sagra-san-rocco-a-dovera",
+"z": "Santuario di San Rocco, Dovera",
+"s": "San Rocco"
+},
+{
+"m": 8,
+"g": 16,
+"n": "San Rocco a Montodine",
+"t": "La messa nella chiesetta a otto lati, e i michì.",
+"id": "comune-montodine",
+"q": "",
+"k": 16,
+"f": {
+"t": "Crema News, 2026, per «San Rocco a Montodine»",
+"u": "https://crema-news.it/appuntamenti/crema-feste-per-san-rocco"
+},
+"i": "sagra-san-rocco-a-montodine",
+"z": "Montodine",
+"s": "San Rocco"
+},
+{
+"m": 8,
+"g": 16,
+"n": "San Rocco a Sergnano",
+"t": "La processione e i michì.",
+"id": "comune-sergnano",
+"q": "",
+"k": 16,
+"f": {
+"t": "Crema News, 2026, per «San Rocco a Sergnano»",
+"u": "https://crema-news.it/appuntamenti/crema-feste-per-san-rocco"
+},
+"i": "sagra-san-rocco-a-sergnano",
+"z": "Sergnano",
+"s": "San Rocco"
+},
+{
+"m": 8,
+"g": 16,
+"n": "San Rocco a Palazzo Pignano",
+"t": "Si benedicono i mezzi agricoli.",
+"id": "comune-palazzo-pignano",
+"q": "",
+"k": 16,
+"f": {
+"t": "Crema News, 2026, per «San Rocco a Palazzo Pignano»",
+"u": "https://crema-news.it/appuntamenti/crema-feste-per-san-rocco"
+},
+"i": "sagra-san-rocco-a-palazzo-pignano",
+"z": "Palazzo Pignano",
+"s": "San Rocco"
+},
+{
+"m": 8,
+"g": 0,
+"n": "San Giovanni Battista a Scannabue",
+"t": "La sagra del patrono.",
+"id": "comune-palazzo-pignano",
+"q": "a fine mese",
+"k": 29,
+"f": {
+"t": "ViviCrema, 2025, per «San Giovanni Battista a Scannabue»",
+"u": "https://vivicrema.cremaonline.it/Evento/11939/2025-08-31/Scannabue/Oratorio/SAGRA_DEL_PATRONO_SAN_GIOVANNI_BATTISTA.html"
+},
+"i": "sagra-san-giovanni-battista-a-scannabue",
+"z": "Scannabue, Palazzo Pignano",
+"s": "San Giovanni Battista"
+},
+{
+"m": 9,
+"g": 0,
+"n": "San Faustino e San Giovita a Rovereto",
+"t": "La messa dei patroni, poi tortelli, trippa e ballo.",
+"id": "comune-credera-rubbiano",
+"q": "primi del mese",
+"k": 5,
+"f": {
+"t": "Cremasco News, 2026, per «San Faustino e San Giovita a Rovereto»",
+"u": "https://cremasco-news.com/appuntamenti/giornata-di-sagre-e-feste"
+},
+"i": "sagra-san-faustino-e-san-giovita-a-rovereto",
+"z": "Rovereto, Credera Rubbiano",
+"s": "Santi Faustino e Giovita"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La sagra di Farinate",
+"t": "Cena e musica.",
+"id": "comune-capralba",
+"q": "primi del mese",
+"k": 5,
+"f": {
+"t": "Cremasco News, 2026, per «La sagra di Farinate»",
+"u": "https://cremasco-news.com/appuntamenti/giornata-di-sagre-e-feste"
+},
+"i": "sagra-la-sagra-di-farinate",
+"z": "Farinate, Capralba"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La sagra dei Mosi",
+"t": "La festa del quartiere di Crema, con la cucina aperta.",
+"id": "comune-crema",
+"q": "primi del mese",
+"k": 5,
+"f": {
+"t": "Cremasco News, 2026, per «La sagra dei Mosi»",
+"u": "https://cremasco-news.com/appuntamenti/giornata-di-sagre-e-feste"
+},
+"i": "sagra-la-sagra-dei-mosi",
+"z": "Mosi, Crema"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La Madonna del Binengo a Sergnano",
+"t": "Le messe, il rosario e la tombola.",
+"id": "comune-sergnano",
+"q": "fine settimana vicino all'8",
+"k": 8,
+"f": {
+"t": "Cremasco News, 2026, per «La Madonna del Binengo a Sergnano»",
+"u": "https://cremasco-news.com/appuntamenti/giornata-di-sagre-e-feste"
+},
+"i": "sagra-la-madonna-del-binengo-a-sergnano",
+"z": "Sergnano",
+"s": "Madonna del Binengo"
+},
+{
+"m": 9,
+"g": 0,
+"n": "I tortelli quadrati di Torlino",
+"t": "Qui il tortello si fa quadrato. C'è anche la pesca di beneficenza.",
+"id": "comune-torlino-vimercati",
+"q": "verso metà mese",
+"k": 15,
+"f": {
+"t": "Crema News, 2025, per «I tortelli quadrati di Torlino»",
+"u": "https://crema-news.it/cremasco/torlino-sagra-dei-tortelli-quadrati"
+},
+"i": "sagra-i-tortelli-quadrati-di-torlino",
+"z": "Torlino Vimercati"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La sagra di Vailate",
+"t": "C'è il concorso per il portone più bello.",
+"id": "comune-vailate",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "Crema News, 2026, per «La sagra di Vailate»",
+"u": "https://crema-news.it/appuntamenti/vailate-e-tempo-di-sagra"
+},
+"i": "sagra-la-sagra-di-vailate",
+"z": "Vailate"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La sagra di Credera",
+"t": "La festa del paese.",
+"id": "comune-credera-rubbiano",
+"q": "seconda domenica",
+"k": 11,
+"f": {
+"t": "ViviCrema, 2025, per «La sagra di Credera»",
+"u": "https://vivicrema.cremaonline.it/Evento/12959/2025-10-12/Credera_Rubbiano/Piazza_Europa/CREDERA_IN_FESTA_2025.html"
+},
+"i": "sagra-la-sagra-di-credera",
+"z": "Credera, Credera Rubbiano",
+"s": "San Donnino"
+},
+{
+"m": 1,
+"g": 15,
+"n": "San Mauro alle Assi",
+"t": "La festa al santuario della Madonna delle Assi.",
+"id": "comune-crema",
+"q": "",
+"k": 15,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Mauro alle Assi»",
+"u": "http://www.demologia.it/cremona/calendario/locale/35cal.htm"
+},
+"i": "sagra-san-mauro-alle-assi",
+"z": "Madonna delle Assi, Crema",
+"dc": 1,
+"s": "San Mauro"
+},
+{
+"m": 2,
+"g": 5,
+"n": "Sant'Agata a Trescore",
+"t": "La messa e la processione.",
+"id": "comune-trescore-cremasco",
+"q": "",
+"k": 5,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Sant'Agata a Trescore»",
+"u": "http://www.demologia.it/cremona/calendario/locale/109cal.htm"
+},
+"i": "sagra-sant-agata-a-trescore",
+"z": "Trescore Cremasco",
+"dc": 1,
+"s": "Sant'Agata"
+},
+{
+"m": 2,
+"g": 0,
+"n": "La fiera di Sant'Apollonia",
+"t": "La seconda domenica di febbraio e il lunedì dopo: bancarelle, bestiame e trippa.",
+"id": "comune-rivolta-d-adda",
+"q": "seconda domenica",
+"k": 11,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La fiera di Sant'Apollonia»",
+"u": "http://www.demologia.it/cremona/calendario/locale/84cal.htm"
+},
+"i": "sagra-la-fiera-di-sant-apollonia",
+"z": "Rivolta d'Adda",
+"dc": 1,
+"s": "Sant'Apollonia"
+},
+{
+"m": 3,
+"g": 0,
+"n": "San Giuseppe a Pandino",
+"t": "Una festa con il mercato.",
+"id": "comune-pandino",
+"q": "intorno al 19",
+"k": 19,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Giuseppe a Pandino»",
+"u": "http://www.demologia.it/cremona/calendario/locale/67cal.htm"
+},
+"i": "sagra-san-giuseppe-a-pandino",
+"z": "Pandino",
+"dc": 1,
+"s": "San Giuseppe"
+},
+{
+"m": 3,
+"g": 19,
+"n": "San Giuseppe a Vailate",
+"t": "Dolci e uova.",
+"id": "comune-vailate",
+"q": "",
+"k": 19,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Giuseppe a Vailate»",
+"u": "http://www.demologia.it/cremona/calendario/locale/112cal.htm"
+},
+"i": "sagra-san-giuseppe-a-vailate",
+"z": "Vailate",
+"dc": 1,
+"s": "San Giuseppe"
+},
+{
+"m": 3,
+"g": 0,
+"n": "La Madonna del Bosco a Spino",
+"t": "Ci si lega la leggenda di un prigioniero. C'era anche una gara di salami.",
+"id": "comune-spino-d-adda",
+"q": "verso il 24",
+"k": 24,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Madonna del Bosco a Spino»",
+"u": "http://www.demologia.it/cremona/calendario/locale/102cal.htm"
+},
+"i": "sagra-la-madonna-del-bosco-a-spino",
+"z": "Spino d'Adda",
+"dc": 1,
+"s": "Madonna del Bosco"
+},
+{
+"m": 4,
+"g": 25,
+"n": "La Madonna delle Viti a Bagnolo",
+"t": "Una festa per la Madonna.",
+"id": "comune-bagnolo-cremasco",
+"q": "",
+"k": 25,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Madonna delle Viti a Bagnolo»",
+"u": "http://www.demologia.it/cremona/calendario/locale/5cal.htm"
+},
+"i": "sagra-la-madonna-delle-viti-a-bagnolo",
+"z": "Bagnolo Cremasco",
+"dc": 1,
+"s": "Madonna delle Viti"
+},
+{
+"m": 4,
+"g": 0,
+"n": "La Madonna del Riposo a Pandino",
+"t": "La messa e un concerto.",
+"id": "comune-pandino",
+"q": "verso il 26",
+"k": 26,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Madonna del Riposo a Pandino»",
+"u": "http://www.demologia.it/cremona/calendario/locale/67cal.htm"
+},
+"i": "sagra-la-madonna-del-riposo-a-pandino",
+"z": "Pandino",
+"dc": 1,
+"s": "Madonna del Riposo"
+},
+{
+"m": 5,
+"g": 1,
+"n": "La Sagra da le pumpogne",
+"t": "A Gattolino la processione passava tra le tovaglie della dote, stese alle finestre.",
+"id": "comune-bagnolo-cremasco",
+"q": "",
+"k": 1,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Sagra da le pumpogne»",
+"u": "http://www.demologia.it/cremona/calendario/locale/5cal.htm"
+},
+"i": "sagra-la-sagra-da-le-pumpogne",
+"z": "Gattolino, Bagnolo Cremasco",
+"dc": 1
+},
+{
+"m": 5,
+"g": 22,
+"n": "Santa Rita a Crema",
+"t": "A Sant'Antonio si benedicono le rose.",
+"id": "comune-crema",
+"q": "",
+"k": 22,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Santa Rita a Crema»",
+"u": "http://www.demologia.it/cremona/calendario/locale/35cal.htm"
+},
+"i": "sagra-santa-rita-a-crema",
+"co": "comune-crema",
+"z": "Crema",
+"dc": 1,
+"s": "Santa Rita"
+},
+{
+"m": 6,
+"g": 0,
+"n": "La Madonna delle Assi a Monte",
+"t": "Le funzioni in chiesa e la festa.",
+"id": "comune-monte-cremasco",
+"q": "verso l'8",
+"k": 8,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Madonna delle Assi a Monte»",
+"u": "http://www.demologia.it/cremona/calendario/locale/58cal.htm"
+},
+"i": "sagra-la-madonna-delle-assi-a-monte",
+"z": "Monte Cremasco",
+"dc": 1,
+"s": "Madonna delle Assi"
+},
+{
+"m": 7,
+"g": 0,
+"n": "Sant'Alberto a Rivolta",
+"t": "La reliquia del patrono in processione.",
+"id": "comune-rivolta-d-adda",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "Diocesi di Cremona, 2019, per «Sant'Alberto a Rivolta»",
+"u": "https://www.diocesidicremona.it/il-vescovo-a-rivolta-dadda-per-celebrare-il-patrono-s-alberto-07-07-2019.html?print=pdf"
+},
+"i": "sagra-sant-alberto-a-rivolta",
+"z": "Rivolta d'Adda",
+"dc": 1,
+"s": "Sant'Alberto Quadrelli"
+},
+{
+"m": 7,
+"g": 0,
+"n": "La Madonna del Carmine a Bottaiano",
+"t": "Una sagra con la banda.",
+"id": "comune-ricengo",
+"q": "verso il 20",
+"k": 20,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Madonna del Carmine a Bottaiano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/35cal.htm"
+},
+"i": "sagra-la-madonna-del-carmine-a-bottaiano",
+"z": "Bottaiano, Ricengo",
+"dc": 1,
+"s": "Madonna del Carmine"
+},
+{
+"m": 7,
+"g": 0,
+"n": "La Maddalena a Cremosano",
+"t": "La festa della patrona. La fonte dice il 16, ma la santa si ricorda il 22.",
+"id": "comune-cremosano",
+"q": "tra il 16 e il 22",
+"k": 19,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Maddalena a Cremosano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/37cal.htm"
+},
+"i": "sagra-la-maddalena-a-cremosano",
+"z": "Cremosano",
+"dc": 1,
+"s": "Santa Maria Maddalena"
+},
+{
+"m": 7,
+"g": 0,
+"n": "La Sagra d'i curnai",
+"t": "A Gaeta, per Sant'Anna. Si mangiano i taadèi cui fasòi.",
+"id": "comune-bagnolo-cremasco",
+"q": "ultima domenica",
+"k": 27,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Sagra d'i curnai»",
+"u": "http://www.demologia.it/cremona/calendario/locale/5cal.htm"
+},
+"i": "sagra-la-sagra-d-i-curnai",
+"z": "Gaeta, Bagnolo Cremasco",
+"dc": 1,
+"s": "Sant'Anna"
+},
+{
+"m": 7,
+"g": 28,
+"n": "San Nazario e San Celso a Pagazzano",
+"t": "La festa dei patroni.",
+"id": "comune-pagazzano",
+"q": "",
+"k": 28,
+"f": {
+"t": "Prima Treviglio, 2017, per «San Nazario e San Celso a Pagazzano»",
+"u": "https://primatreviglio.it/cronaca/loratorio-festa-ferie-elogi-polemiche/"
+},
+"i": "sagra-san-nazario-e-san-celso-a-pagazzano",
+"z": "Pagazzano",
+"dc": 1,
+"s": "Santi Nazario e Celso"
+},
+{
+"m": 7,
+"g": 29,
+"n": "Santa Marta a Vailate",
+"t": "Una festa di rione, con le torte.",
+"id": "comune-vailate",
+"q": "",
+"k": 29,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Santa Marta a Vailate»",
+"u": "http://www.demologia.it/cremona/calendario/locale/112cal.htm"
+},
+"i": "sagra-santa-marta-a-vailate",
+"z": "Vailate",
+"dc": 1,
+"s": "Santa Marta"
+},
+{
+"m": 7,
+"g": 0,
+"n": "Sant'Antonio ad Agnadello",
+"t": "La processione per il santo di Padova.",
+"id": "comune-agnadello",
+"q": "ultimo lunedì",
+"k": 28,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Sant'Antonio ad Agnadello»",
+"u": "http://www.demologia.it/cremona/calendario/locale/2cal.htm"
+},
+"i": "sagra-sant-antonio-ad-agnadello",
+"z": "Agnadello",
+"dc": 1,
+"s": "Sant'Antonio da Padova"
+},
+{
+"m": 8,
+"g": 5,
+"n": "La Madonna della Vittoria ad Agnadello",
+"t": "Una festa legata alla battaglia del 1509.",
+"id": "comune-agnadello",
+"q": "",
+"k": 5,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Madonna della Vittoria ad Agnadello»",
+"u": "http://www.demologia.it/cremona/calendario/locale/2cal.htm"
+},
+"i": "sagra-la-madonna-della-vittoria-ad-agnadello",
+"z": "Agnadello",
+"dc": 1,
+"s": "Madonna della Vittoria"
+},
+{
+"m": 8,
+"g": 10,
+"n": "San Lorenzo a Misano",
+"t": "Il braciere sul sagrato, e ognuno porta la sua cena.",
+"id": "comune-misano-di-gera-d-adda",
+"q": "",
+"k": 10,
+"f": {
+"t": "BergamoNews, senza anno, per «San Lorenzo a Misano»",
+"u": "https://www.bergamonews.it/evento/sagra-di-san-lorenzo-a-misano-gera-dadda"
+},
+"i": "sagra-san-lorenzo-a-misano",
+"z": "Misano di Gera d'Adda",
+"dc": 1,
+"s": "San Lorenzo"
+},
+{
+"m": 8,
+"g": 11,
+"n": "San Fermo al Paladino",
+"t": "Una festa religiosa.",
+"id": "comune-rivolta-d-adda",
+"q": "",
+"k": 11,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Fermo al Paladino»",
+"u": "http://www.demologia.it/cremona/calendario/locale/84cal.htm"
+},
+"i": "sagra-san-fermo-al-paladino",
+"z": "Paladino, Rivolta d'Adda",
+"dc": 1,
+"s": "San Fermo"
+},
+{
+"m": 8,
+"g": 0,
+"n": "Sant'Ippolito a Quintano",
+"t": "Cinque giorni di festa.",
+"id": "comune-quintano",
+"q": "nei giorni di Ferragosto",
+"k": 13,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Sant'Ippolito a Quintano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/78cal.htm"
+},
+"i": "sagra-sant-ippolito-a-quintano",
+"z": "Quintano",
+"dc": 1,
+"s": "Sant'Ippolito"
+},
+{
+"m": 8,
+"g": 0,
+"n": "L'Assunta a Ombriano",
+"t": "La sagra del quartiere.",
+"id": "comune-crema",
+"q": "14 e 15",
+"k": 14,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «L'Assunta a Ombriano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/35cal.htm"
+},
+"i": "sagra-l-assunta-a-ombriano",
+"z": "Ombriano, Crema",
+"dc": 1,
+"s": "Assunta"
+},
+{
+"m": 8,
+"g": 15,
+"n": "L'Assunta a Roncadello",
+"t": "La sagra della frazione.",
+"id": "comune-dovera",
+"q": "",
+"k": 15,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «L'Assunta a Roncadello»",
+"u": "http://www.demologia.it/cremona/calendario/locale/41cal.htm"
+},
+"i": "sagra-l-assunta-a-roncadello",
+"z": "Roncadello, Dovera",
+"dc": 1,
+"s": "Assunta"
+},
+{
+"m": 8,
+"g": 15,
+"n": "L'Assunta a Ripalta Arpina",
+"t": "Tortelli e coniglio arrosto.",
+"id": "comune-ripalta-arpina",
+"q": "",
+"k": 15,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «L'Assunta a Ripalta Arpina»",
+"u": "http://www.demologia.it/cremona/calendario/locale/80cal.htm"
+},
+"i": "sagra-l-assunta-a-ripalta-arpina",
+"z": "Ripalta Arpina",
+"dc": 1,
+"s": "Assunta"
+},
+{
+"m": 8,
+"g": 0,
+"n": "La festa di Zappello",
+"t": "Musica, ballo e tortelli.",
+"id": "comune-ripalta-cremasca",
+"q": "verso il 23",
+"k": 23,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La festa di Zappello»",
+"u": "http://www.demologia.it/cremona/calendario/locale/81cal.htm"
+},
+"i": "sagra-la-festa-di-zappello",
+"z": "Zappello, Ripalta Cremasca",
+"dc": 1
+},
+{
+"m": 8,
+"g": 23,
+"n": "San Bartolomeo dei Morti",
+"t": "La festa della parrocchia.",
+"id": "comune-crema",
+"q": "",
+"k": 23,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Bartolomeo dei Morti»",
+"u": "http://www.demologia.it/cremona/calendario/locale/35cal.htm"
+},
+"i": "sagra-san-bartolomeo-dei-morti",
+"z": "San Bartolomeo dei Morti, Crema",
+"dc": 1,
+"s": "San Bartolomeo"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La festa di Abbadia Cerreto",
+"t": "La festa patronale.",
+"id": "comune-abbadia-cerreto",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "Elenco dei patroni, mpasceri.it, senza anno, per «La festa di Abbadia Cerreto»",
+"u": "https://www.mpasceri.it/sito/patroni/za_patroni.asp"
+},
+"i": "sagra-la-festa-di-abbadia-cerreto",
+"z": "Abbadia Cerreto",
+"dc": 1,
+"s": "Assunta"
+},
+{
+"m": 9,
+"g": 0,
+"n": "San Martì lù sura",
+"t": "La festa del quartiere di sopra.",
+"id": "comune-capergnanica",
+"q": "verso il 6",
+"k": 6,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Martì lù sura»",
+"u": "http://www.demologia.it/cremona/calendario/locale/12cal.htm"
+},
+"i": "sagra-san-marti-lu-sura",
+"z": "Capergnanica",
+"dc": 1,
+"s": "San Martino"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La festa del pane",
+"t": "Il paese festeggia il pane.",
+"id": "comune-ripalta-arpina",
+"q": "primo fine settimana",
+"k": 5,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La festa del pane»",
+"u": "http://www.demologia.it/cremona/calendario/locale/80cal.htm"
+},
+"i": "sagra-la-festa-del-pane",
+"z": "Ripalta Arpina",
+"dc": 1
+},
+{
+"m": 9,
+"g": 0,
+"n": "Santo Stefano in Vairano",
+"t": "La festa del quartiere.",
+"id": "comune-crema",
+"q": "verso il 13",
+"k": 13,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Santo Stefano in Vairano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/35cal.htm"
+},
+"i": "sagra-santo-stefano-in-vairano",
+"z": "Santo Stefano in Vairano, Crema",
+"dc": 1,
+"s": "Santo Stefano"
+},
+{
+"m": 9,
+"g": 0,
+"n": "Maria Bambina alle Cascine Gandini",
+"t": "La festa è insieme a Cascine Capri, con la cuccagna.",
+"id": "comune-palazzo-pignano",
+"q": "verso il 14",
+"k": 14,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Maria Bambina alle Cascine Gandini»",
+"u": "http://www.demologia.it/cremona/calendario/locale/35cal.htm"
+},
+"i": "sagra-maria-bambina-alle-cascine-gandini",
+"z": "Cascine Gandini, Palazzo Pignano",
+"dc": 1,
+"s": "Maria Bambina"
+},
+{
+"m": 9,
+"g": 0,
+"n": "Il palio di Sergnano",
+"t": "I rioni si sfidano, e fanno a gara con gli addobbi.",
+"id": "comune-sergnano",
+"q": "verso metà mese",
+"k": 15,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Il palio di Sergnano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/94cal.htm"
+},
+"i": "sagra-il-palio-di-sergnano",
+"z": "Sergnano",
+"dc": 1
+},
+{
+"m": 9,
+"g": 0,
+"n": "Il palio di Rivolta",
+"t": "La corsa degli asini.",
+"id": "comune-rivolta-d-adda",
+"q": "verso il 20",
+"k": 20,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Il palio di Rivolta»",
+"u": "http://www.demologia.it/cremona/calendario/locale/84cal.htm"
+},
+"i": "sagra-il-palio-di-rivolta",
+"z": "Rivolta d'Adda",
+"dc": 1
+},
+{
+"m": 9,
+"g": 0,
+"n": "La Madonna della Crocetta a Casale",
+"t": "Una festa per la Madonna.",
+"id": "comune-casale-cremasco-vidolasco",
+"q": "verso il 21",
+"k": 21,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Madonna della Crocetta a Casale»",
+"u": "http://www.demologia.it/cremona/calendario/locale/17cal.htm"
+},
+"i": "sagra-la-madonna-della-crocetta-a-casale",
+"z": "Casale Cremasco",
+"dc": 1,
+"s": "Madonna della Crocetta"
+},
+{
+"m": 9,
+"g": 0,
+"n": "Il palio di San Carlo",
+"t": "Cucina e musica nel quartiere di Crema.",
+"id": "comune-crema",
+"q": "da fine mese ai primi di ottobre",
+"k": 29,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Il palio di San Carlo»",
+"u": "http://www.demologia.it/cremona/calendario/locale/35cal.htm"
+},
+"i": "sagra-il-palio-di-san-carlo",
+"z": "San Carlo, Crema",
+"dc": 1,
+"s": "San Carlo"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La sagra di Dovera",
+"t": "Il patrono cade ad agosto, ma la sagra si fa in autunno.",
+"id": "comune-dovera",
+"q": "primi del mese",
+"k": 4,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La sagra di Dovera»",
+"u": "http://www.demologia.it/cremona/calendario/locale/41cal.htm"
+},
+"i": "sagra-la-sagra-di-dovera",
+"z": "Dovera",
+"dc": 1,
+"s": "San Lorenzo"
+},
+{
+"m": 10,
+"g": 0,
+"n": "San Girolamo a Passarera",
+"t": "La messa e la sagra.",
+"id": "comune-capergnanica",
+"q": "verso il 5",
+"k": 5,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Girolamo a Passarera»",
+"u": "http://www.demologia.it/cremona/calendario/locale/35cal.htm"
+},
+"i": "sagra-san-girolamo-a-passarera",
+"z": "Passarera, Capergnanica",
+"dc": 1,
+"s": "San Girolamo"
+},
+{
+"m": 10,
+"g": 0,
+"n": "San Giorgio a Corte Palasio",
+"t": "La festa del patrono.",
+"id": "comune-corte-palasio",
+"q": "prima domenica",
+"k": 4,
+"f": {
+"t": "Santo del giorno, senza anno, per «San Giorgio a Corte Palasio»",
+"u": "https://www.santodelgiorno.it/patroni/corte-palasio/"
+},
+"i": "sagra-san-giorgio-a-corte-palasio",
+"z": "Corte Palasio",
+"dc": 1,
+"s": "San Giorgio"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La Madonna del Rosario a Bariano",
+"t": "La statua la portano i trentacinquenni. I rioni fanno la fiaccolata.",
+"id": "comune-bariano",
+"q": "nel mese",
+"k": 15,
+"f": {
+"t": "Parrocchia di Bariano, 2016, per «La Madonna del Rosario a Bariano»",
+"u": "https://www.parrocchiabariano.it/wp/festa-della-madonna-del-rosario-2016/"
+},
+"i": "sagra-la-madonna-del-rosario-a-bariano",
+"z": "Bariano",
+"dc": 1,
+"s": "Madonna del Rosario"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La festa delle castagne a Capralba",
+"t": "Una festa d'autunno.",
+"id": "comune-capralba",
+"q": "verso il 19",
+"k": 19,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La festa delle castagne a Capralba»",
+"u": "http://www.demologia.it/cremona/calendario/locale/15cal.htm"
+},
+"i": "sagra-la-festa-delle-castagne-a-capralba",
+"z": "Capralba",
+"dc": 1
+},
+{
+"m": 11,
+"g": 0,
+"n": "Il ringraziamento a San Michele",
+"t": "La festa del ringraziamento.",
+"id": "comune-ripalta-cremasca",
+"q": "verso il 9",
+"k": 9,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Il ringraziamento a San Michele»",
+"u": "http://www.demologia.it/cremona/calendario/locale/81cal.htm"
+},
+"i": "sagra-il-ringraziamento-a-san-michele",
+"z": "San Michele, Ripalta Cremasca",
+"dc": 1
+},
+{
+"m": 11,
+"g": 0,
+"n": "La festa di Ripalta Cremasca",
+"t": "La processione e la pesca.",
+"id": "comune-ripalta-cremasca",
+"q": "a fine mese",
+"k": 29,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La festa di Ripalta Cremasca»",
+"u": "http://www.demologia.it/cremona/calendario/locale/81cal.htm"
+},
+"i": "sagra-la-festa-di-ripalta-cremasca",
+"z": "Ripalta Cremasca",
+"dc": 1
+},
+{
+"m": 11,
+"g": 30,
+"n": "Sant'Andrea a Capralba",
+"t": "La festa del patrono.",
+"id": "comune-capralba",
+"q": "",
+"k": 30,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Sant'Andrea a Capralba»",
+"u": "http://www.demologia.it/cremona/calendario/locale/15cal.htm"
+},
+"i": "sagra-sant-andrea-a-capralba",
+"z": "Capralba",
+"dc": 1,
+"s": "Sant'Andrea"
 }
 ]
