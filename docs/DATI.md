@@ -17,7 +17,7 @@ Boschi: `ha` ettari, `g` poligono, `pr` da guardare per primo. Cascine e luoghi:
 
 **`comuni.json`**, **`voci.json`**, **`calendario.json`**: pagine dei comuni, piatti e leggende, date. Li generano `strumenti/comuni.py` e `strumenti/voci.py`.
 
-**`sito/54/`**: il 1954 a colori, solo per il confronto nelle pagine dei luoghi. Tessere webp da 512 px, `livello/colonna/riga`, livelli 13, 15 e 17. Le prepara `strumenti/tessere_1954.py`.
+**`sito/54/`**: il 1954 a colori, solo per il confronto nelle pagine dei luoghi e dei comuni. Tessere webp da 512 px, `livello/colonna/riga`, livelli 13, 15 e 17. Le prepara `strumenti/tessere_1954.py`.
 
 Gli script in `strumenti/archivio/` sono quelli con cui i dati sono stati costruiti: leggono fonti scaricate che non stanno nel repository, quindi servono da traccia e non si rilanciano così come sono.
 
