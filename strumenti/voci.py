@@ -107,7 +107,7 @@ C=[
 (12,0,'Santa Lucia a Crema','Le bancarelle in piazza Duomo.','comune-crema','11 e 12',12,'CO28'),
 ]
 CO28=('https://www.cremaonline.it/economia/28-12-2025_Crema,+tutte+le+fiere+e+le+sagre+del+2026/',2026)
-GIORNALI={'www.bergamonews.it':'BergamoNews','www.mpasceri.it':'Elenco dei patroni, mpasceri.it','www.santodelgiorno.it':'Santo del giorno','www.parrocchiabariano.it':'Parrocchia di Bariano','www.ilgiorno.it':'Il Giorno','crema-news.it':'Crema News','ilnuovotorrazzo.it':'Il Nuovo Torrazzo','www.diocesidicremona.it':'Diocesi di Cremona','vittorianozanolli.it':'Vittoriano Zanolli','www.ilcittadino.it':'Il Cittadino','www.cremaonline.it':'CremaOnline','vivicrema.cremaonline.it':'ViviCrema','primatreviglio.it':'Prima Treviglio','cremasco-news.com':'Cremasco News','eventi-italiani.it':'Eventi Italiani','www.eventiesagre.it':'Eventi e Sagre','www.cremaoggi.it':'CremaOggi'}
+GIORNALI={'www.cremonaoggi.it':'CremonaOggi','www.cremaoggi.it':'CremaOggi','www.mentelocale.it':'Mentelocale','www.ilturista.info':'Il Turista','it.wikipedia.org':'Wikipedia','www.inprimapagina.com':'InPrimaPagina','www.bergamonews.it':'BergamoNews','www.mpasceri.it':'Elenco dei patroni, mpasceri.it','www.santodelgiorno.it':'Santo del giorno','www.parrocchiabariano.it':'Parrocchia di Bariano','www.ilgiorno.it':'Il Giorno','crema-news.it':'Crema News','ilnuovotorrazzo.it':'Il Nuovo Torrazzo','www.diocesidicremona.it':'Diocesi di Cremona','vittorianozanolli.it':'Vittoriano Zanolli','www.ilcittadino.it':'Il Cittadino','www.cremaonline.it':'CremaOnline','vivicrema.cremaonline.it':'ViviCrema','primatreviglio.it':'Prima Treviglio','cremasco-news.com':'Cremasco News','eventi-italiani.it':'Eventi Italiani','www.eventiesagre.it':'Eventi e Sagre','www.cremaoggi.it':'CremaOggi'}
 import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.dont_write_bytecode=True
 from sagre_altre import ALTRE,DA
 C+=[a[:4]+('comune-'+a[4],)+a[5:8] for a in ALTRE+DA]
@@ -151,6 +151,10 @@ S={
 'Santa Lucia a Crema':('Crema, piazza Duomo','Santa Lucia'),
 }
 S.update({a[2]:(a[8],a[9]) for a in ALTRE+DA})
+# come si faceva una volta, dall'Atlante
+S['San Biagio a Izano']+=("Un tempo si baciava la reliquia, e sul viale della chiesa c'erano le bancarelle con i dolci e le castagne secche.",54)
+S['La sagra di Salvirola']+=("Verso il 2002 si correva un palio a dorso d'asino, rione contro rione.",87)
+S['Il falò di Castelleone']+=("Se ne trova traccia già nel 1435. Da come cadeva il palo in mezzo al fuoco si indovinava il raccolto.",25)
 def sagra(n):
     s=S.get(n)
     if not s:return {}

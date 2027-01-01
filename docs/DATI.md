@@ -35,6 +35,8 @@ Gli script in `strumenti/archivio/` sono quelli con cui i dati sono stati costru
 
 Limiti noti: gli abbinamenti tra la mappa di partenza e il censimento sono per distanza e nome, qualche errore è possibile. "Rogge maggiori" vuol dire con un nome, non con più acqua. Il lato nord del perimetro è una linea provvisoria.
 
+**I 16 comuni cremaschi oltre il Serio** sono entrati nel gennaio 2027. `strumenti/archivio/cremasco_costruisci.py` prepara le aggiunte, `strumenti/cremasco.py` le unisce ai dati. Fontanili, rogge, boschi, parchi e cascine vengono dai servizi della Regione Lombardia; strade, chiese, frazioni e altre acque da OpenStreetMap, letto attraverso Overture Maps (edizione 2026-12-16). Coprono anche la parte dei comuni già presenti che sta a est del Serio e che prima era senza acque. Mancano: percorsi, santelle, mulini fuori dal catalogo, sagre, immagini, il 1954 a colori (qui il confronto usa la foto originale). Le rogge senza nome sotto i 250 metri non ci sono. `per` in `base.json` resta il contorno tra Adda e Serio. Un comune senza `t` ha la pagina da scrivere.
+
 ## Il disegno della mappa
 
 I colori sono in `CARTA`, gli spessori in `LARGHI`, i livelli da cui una cosa compare in `DAL`, tutti in `sito/app.js`. I dati non dicono quanto è importante un'acqua: `rango` lo ricava dal nome e da quanto territorio attraversa. I nomi li sistema `disponi`, dal più importante al meno importante: se non c'è posto, il nome non si scrive. I segni dei tipi di Storia sono in `SEGNI`, nell'ordine dei sottofiltri; `raggio` decide da quale distanza compaiono.

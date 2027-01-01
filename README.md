@@ -1,5 +1,5 @@
 # Gerundo, beta
-Mappa viva del territorio tra Adda e Serio: mappa con filtri, Scopri, pagine dei 47 comuni. Sito statico, nessuna compilazione: basta servire `sito/`.
+Mappa viva del territorio dall'Adda all'Oglio, con il Serio in mezzo: mappa con filtri, Scopri, pagine dei 63 comuni. Sito statico, nessuna compilazione: basta servire `sito/`.
 - `sito/app.js`: tutto il codice. `sito/dati/`: i dati. `sito/config.js`: indirizzo per le proposte (vuoto: il testo si copia).
 - `strumenti/comuni.py` e `strumenti/voci.py` generano `comuni.json`, `voci.json` e `calendario.json`: i testi si correggono lì. `strumenti/natura.py` fa lo stesso per piante, animali, pesci e parole.
 - `sito/i/`: le immagini dei luoghi, da Wikimedia Commons. `docs/DATI.md` spiega i dati, `strumenti/archivio/` come sono stati costruiti.

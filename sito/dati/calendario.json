@@ -1070,6 +1070,207 @@
 },
 {
 "m": 1,
+"g": 0,
+"n": "La Merla a Trigolo",
+"t": "Canti e falò in piazza Europa, con il vin brulé. Un tempo serviva a chiedere un buon anno, anche per i bachi da seta.",
+"id": "comune-trigolo",
+"q": "a fine mese",
+"k": 26,
+"f": {
+"t": "CremonaOggi, 2025, per «La Merla a Trigolo»",
+"u": "https://www.cremonaoggi.it/2025/01/20/i-canti-della-merla-a-trigolo-domenica-26-gennaio/"
+},
+"i": "sagra-la-merla-a-trigolo",
+"z": "Trigolo"
+},
+{
+"m": 1,
+"g": 0,
+"n": "La Merla a Romanengo",
+"t": "Si canta in piazza, di pomeriggio.",
+"id": "comune-romanengo",
+"q": "a fine mese",
+"k": 25,
+"f": {
+"t": "ViviCrema, 2026, per «La Merla a Romanengo»",
+"u": "https://vivicrema.cremaonline.it/Evento/13176/2026-01-25/Romanengo/Piazza_Antonio_Gramsci/CANTI_DELLA_MERLA.html"
+},
+"i": "sagra-la-merla-a-romanengo",
+"z": "Romanengo"
+},
+{
+"m": 1,
+"g": 0,
+"n": "La Merla a Gombito",
+"t": "Si canta intorno al falò. Il fantoccio in cima lo fanno i bambini dell'asilo.",
+"id": "comune-gombito",
+"q": "a fine gennaio o il primo febbraio",
+"k": 31,
+"f": {
+"t": "CremaOnline, 2025, per «La Merla a Gombito»",
+"u": "https://www.cremaonline.it/cultura/31-01-2025_Gombito,+sabato+sera+i+''Canti+della+Merla''/"
+},
+"i": "sagra-la-merla-a-gombito",
+"z": "Gombito"
+},
+{
+"m": 2,
+"g": 3,
+"n": "San Biagio a Izano",
+"t": "La festa del patrono.",
+"id": "comune-izano",
+"q": "",
+"k": 3,
+"f": {
+"t": "Il Nuovo Torrazzo, 2026, per «San Biagio a Izano»",
+"u": "https://ilnuovotorrazzo.it/2026/02/01/izano-un-ricco-programma-per-la-festa-del-patrono-san-biagio/"
+},
+"i": "sagra-san-biagio-a-izano",
+"z": "Izano",
+"s": "San Biagio",
+"v": "Un tempo si baciava la reliquia, e sul viale della chiesa c'erano le bancarelle con i dolci e le castagne secche.",
+"f2": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Biagio a Izano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/54cal.htm"
+}
+},
+{
+"m": 3,
+"g": 19,
+"n": "Il falò di Castelleone",
+"t": "La statua di San Giuseppe va in processione, e davanti alla torre Isso brucia una catasta di fascine con un fantoccio in cima: è l'inverno.",
+"id": "comune-castelleone",
+"q": "",
+"k": 19,
+"f": {
+"t": "Crema News, 2025, per «Il falò di Castelleone»",
+"u": "https://crema-news.it/cremasco/castelleone-tutti-matti-per-il-fal-"
+},
+"i": "sagra-il-falo-di-castelleone",
+"z": "Castelleone",
+"s": "San Giuseppe",
+"v": "Se ne trova traccia già nel 1435. Da come cadeva il palo in mezzo al fuoco si indovinava il raccolto.",
+"f2": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Il falò di Castelleone»",
+"u": "http://www.demologia.it/cremona/calendario/locale/25cal.htm"
+}
+},
+{
+"m": 4,
+"g": 0,
+"n": "La fiera della Pallavicina",
+"t": "Bancarelle e giostre lungo il viale del santuario di Izano, e un concorso di poesia in dialetto.",
+"id": "comune-izano",
+"q": "a Pasqua e Pasquetta",
+"k": 5,
+"f": {
+"t": "CremaOnline, 2026, per «La fiera della Pallavicina»",
+"u": "https://www.cremaonline.it/cultura/31-03-2026_Izano:+domenica+5+e+luned%C3%AC+6+aprile+la+fiera+della+Pallavicina/"
+},
+"i": "sagra-la-fiera-della-pallavicina",
+"z": "Izano",
+"s": "Madonna della Pallavicina"
+},
+{
+"m": 4,
+"g": 0,
+"n": "La fiera del Marzale",
+"t": "Si fa nel cortile del santuario di Ripalta Vecchia. Nel 1934 la spostarono alla prima domenica dopo Pasqua.",
+"id": "comune-madignano",
+"q": "una domenica dopo Pasqua",
+"k": 12,
+"f": {
+"t": "Il Giorno, 2024, per «La fiera del Marzale»",
+"u": "https://www.ilgiorno.it/cremona/cosa-fare/fiere-primavera-9e22f030"
+},
+"i": "sagra-la-fiera-del-marzale",
+"z": "Ripalta Vecchia, Madignano",
+"s": "Madonna del Marzale",
+"fz": "frazione-ripalta-vecchia"
+},
+{
+"m": 9,
+"g": 0,
+"n": "San Giovanni Decollato a Camisano",
+"t": "La messa, la processione con la banda, i tortelli.",
+"id": "comune-camisano",
+"q": "prima domenica",
+"k": 6,
+"f": {
+"t": "Crema News, 2026, per «San Giovanni Decollato a Camisano»",
+"u": "https://crema-news.it/cremasco/camisano-ancora-dagra"
+},
+"i": "sagra-san-giovanni-decollato-a-camisano",
+"z": "Camisano",
+"s": "San Giovanni Battista"
+},
+{
+"m": 9,
+"g": 0,
+"n": "Il Settembre offanenghese",
+"t": "Un mese di musica, sport, spettacoli e poesia: nel 2026 è arrivato a 58 edizioni.",
+"id": "comune-offanengo",
+"q": "tutto il mese",
+"k": 1,
+"f": {
+"t": "CremaOggi, 2026, per «Il Settembre offanenghese»",
+"u": "https://www.cremaoggi.it/2026/10/06/offanengo-si-chiude-la-58a-edizione-del-settembre-ora-guardiamo-al-futuro/"
+},
+"i": "sagra-il-settembre-offanenghese",
+"z": "Offanengo"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La sagra di Salvirola",
+"t": "Mercatini, giri in carrozza, giochi di una volta.",
+"id": "comune-salvirola",
+"q": "ultima domenica",
+"k": 28,
+"f": {
+"t": "Mentelocale, 2025, per «La sagra di Salvirola»",
+"u": "https://www.mentelocale.it/cremona/92184-sagra-di-salvirola-2025-street-food-mercatini-giostre-e-giri-in-carrozza-gratuiti.htm"
+},
+"i": "sagra-la-sagra-di-salvirola",
+"z": "Salvirola",
+"v": "Verso il 2002 si correva un palio a dorso d'asino, rione contro rione.",
+"f2": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La sagra di Salvirola»",
+"u": "http://www.demologia.it/cremona/calendario/locale/87cal.htm"
+}
+},
+{
+"m": 10,
+"g": 0,
+"n": "La sagra di Fiesco",
+"t": "Le giostre in piazza, la pesca e l'albero della cuccagna, a squadre.",
+"id": "comune-fiesco",
+"q": "ai primi del mese",
+"k": 4,
+"f": {
+"t": "InPrimaPagina, 2026, per «La sagra di Fiesco»",
+"u": "https://www.inprimapagina.com/torna-la-sagra-di-fiesco"
+},
+"i": "sagra-la-sagra-di-fiesco",
+"z": "Fiesco"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La Sagra delle Radici",
+"t": "Si mangia la radice amara di Soncino, con le salamelle.",
+"id": "comune-soncino",
+"q": "quarta domenica",
+"k": 25,
+"f": {
+"t": "Il Turista, 2024, per «La Sagra delle Radici»",
+"u": "https://www.ilturista.info/blog/sagra-radici-soncino/"
+},
+"i": "sagra-la-sagra-delle-radici",
+"z": "Soncino"
+},
+{
+"m": 1,
 "g": 15,
 "n": "San Mauro alle Assi",
 "t": "La festa al santuario della Madonna delle Assi.",
@@ -1818,6 +2019,410 @@
 },
 "i": "sagra-sant-andrea-a-capralba",
 "z": "Capralba",
+"dc": 1,
+"s": "Sant'Andrea"
+},
+{
+"m": 1,
+"g": 0,
+"n": "La gara del cotechino alle Valli",
+"t": "Chi lo fa più buono.",
+"id": "comune-castelleone",
+"q": "verso il 22",
+"k": 22,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La gara del cotechino alle Valli»",
+"u": "http://www.demologia.it/cremona/calendario/locale/25cal.htm"
+},
+"i": "sagra-la-gara-del-cotechino-alle-valli",
+"z": "Le Valli, Castelleone",
+"dc": 1,
+"fz": "frazione-le-valli"
+},
+{
+"m": 1,
+"g": 0,
+"n": "La Merla a Genivolta",
+"t": "I canti, poi un rinfresco per tutti.",
+"id": "comune-genivolta",
+"q": "verso il 30",
+"k": 30,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Merla a Genivolta»",
+"u": "http://www.demologia.it/cremona/calendario/locale/47cal.htm"
+},
+"i": "sagra-la-merla-a-genivolta",
+"z": "Genivolta",
+"dc": 1
+},
+{
+"m": 4,
+"g": 23,
+"n": "San Giorgio a Cumignano",
+"t": "La festa del patrono.",
+"id": "comune-cumignano-sul-naviglio",
+"q": "",
+"k": 23,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Giorgio a Cumignano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/39cal.htm"
+},
+"i": "sagra-san-giorgio-a-cumignano",
+"z": "Cumignano sul Naviglio",
+"dc": 1,
+"s": "San Giorgio"
+},
+{
+"m": 4,
+"g": 0,
+"n": "La sagra di San Vittore",
+"t": "La organizzano i residenti della frazione, con cibo e canti.",
+"id": "comune-castelleone",
+"q": "a fine mese",
+"k": 29,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La sagra di San Vittore»",
+"u": "http://www.demologia.it/cremona/calendario/locale/25cal.htm"
+},
+"i": "sagra-la-sagra-di-san-vittore",
+"z": "San Vittore, Castelleone",
+"dc": 1,
+"s": "San Vittore"
+},
+{
+"m": 5,
+"g": 0,
+"n": "San Gottardo a Villacampagna",
+"t": "Una gara di biciclette e piatti di casoncelli con burro e grana.",
+"id": "comune-soncino",
+"q": "verso il 4",
+"k": 4,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Gottardo a Villacampagna»",
+"u": "http://www.demologia.it/cremona/calendario/locale/97cal.htm"
+},
+"i": "sagra-san-gottardo-a-villacampagna",
+"z": "Villacampagna, Soncino",
+"dc": 1,
+"s": "San Gottardo",
+"fz": "frazione-villacampagna"
+},
+{
+"m": 5,
+"g": 11,
+"n": "Le apparizioni di Castelleone",
+"t": "Il paese va in processione al santuario della Misericordia. Si ricorda il maggio del 1511, quando la Madonna apparve quattro volte a Domenica Zanenga.",
+"id": "comune-castelleone",
+"q": "",
+"k": 11,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Le apparizioni di Castelleone»",
+"u": "http://www.demologia.it/cremona/calendario/locale/25cal.htm"
+},
+"i": "sagra-le-apparizioni-di-castelleone",
+"z": "Castelleone, al santuario",
+"dc": 1,
+"s": "Madonna della Misericordia"
+},
+{
+"m": 6,
+"g": 0,
+"n": "La festa del fiume a Soncino",
+"t": "Cucina e balli all'aperto, in riva all'Oglio.",
+"id": "comune-soncino",
+"q": "a metà mese",
+"k": 14,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La festa del fiume a Soncino»",
+"u": "http://www.demologia.it/cremona/calendario/locale/97cal.htm"
+},
+"i": "sagra-la-festa-del-fiume-a-soncino",
+"z": "Soncino",
+"dc": 1
+},
+{
+"m": 7,
+"g": 11,
+"n": "San Benedetto a Trigolo",
+"t": "Il comune dona un cero alla chiesa, e una croce d'oro premia chi ha fatto qualcosa per il paese. Poi i fuochi.",
+"id": "comune-trigolo",
+"q": "",
+"k": 11,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Benedetto a Trigolo»",
+"u": "http://www.demologia.it/cremona/calendario/locale/110cal.htm"
+},
+"i": "sagra-san-benedetto-a-trigolo",
+"z": "Trigolo",
+"dc": 1,
+"s": "San Benedetto"
+},
+{
+"m": 7,
+"g": 0,
+"n": "Sant'Anna al Roggione",
+"t": "Una festa tutta religiosa, al santuario della Madonna del Roggione.",
+"id": "comune-castelleone",
+"q": "il 26, o la domenica dopo",
+"k": 26,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Sant'Anna al Roggione»",
+"u": "http://www.demologia.it/cremona/calendario/locale/25cal.htm"
+},
+"i": "sagra-sant-anna-al-roggione",
+"z": "Castelleone, al Roggione",
+"dc": 1,
+"s": "Sant'Anna"
+},
+{
+"m": 8,
+"g": 0,
+"n": "La Madonna della Neve al Tinazzo",
+"t": "Il santuario è privato e si apre solo in poche occasioni: questa è una.",
+"id": "comune-soncino",
+"q": "verso l'8",
+"k": 8,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Madonna della Neve al Tinazzo»",
+"u": "http://www.demologia.it/cremona/calendario/locale/97cal.htm"
+},
+"i": "sagra-la-madonna-della-neve-al-tinazzo",
+"z": "Tinazzo, Soncino",
+"dc": 1,
+"s": "Madonna della Neve"
+},
+{
+"m": 8,
+"g": 10,
+"n": "San Lorenzo a Offanengo",
+"t": "Tortelli e giostre.",
+"id": "comune-offanengo",
+"q": "",
+"k": 10,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Lorenzo a Offanengo»",
+"u": "http://www.demologia.it/cremona/calendario/locale/62cal.htm"
+},
+"i": "sagra-san-lorenzo-a-offanengo",
+"z": "Offanengo",
+"dc": 1,
+"s": "San Lorenzo"
+},
+{
+"m": 8,
+"g": 10,
+"n": "Gli gnocchi di San Lorenzo",
+"t": "La sera del patrono, a Genivolta, si regalano gnocchi.",
+"id": "comune-genivolta",
+"q": "",
+"k": 10,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Gli gnocchi di San Lorenzo»",
+"u": "http://www.demologia.it/cremona/calendario/locale/47cal.htm"
+},
+"i": "sagra-gli-gnocchi-di-san-lorenzo",
+"z": "Genivolta",
+"dc": 1,
+"s": "San Lorenzo"
+},
+{
+"m": 8,
+"g": 0,
+"n": "La sagra delle Valli",
+"t": "La gara del salame, le filastrocche, i balli, e alla fine i fuochi.",
+"id": "comune-castelleone",
+"q": "verso il 24",
+"k": 24,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La sagra delle Valli»",
+"u": "http://www.demologia.it/cremona/calendario/locale/25cal.htm"
+},
+"i": "sagra-la-sagra-delle-valli",
+"z": "Le Valli, Castelleone",
+"dc": 1,
+"fz": "frazione-le-valli"
+},
+{
+"m": 8,
+"g": 0,
+"n": "San Bernardo alla Melotta",
+"t": "Ravioli melottesi e costine nel cortile dell'oratorio.",
+"id": "comune-casaletto-di-sopra",
+"q": "verso il 24",
+"k": 24,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Bernardo alla Melotta»",
+"u": "http://www.demologia.it/cremona/calendario/locale/19cal.htm"
+},
+"i": "sagra-san-bernardo-alla-melotta",
+"z": "Melotta, Casaletto di Sopra",
+"dc": 1,
+"s": "San Bernardo",
+"fz": "frazione-melotta"
+},
+{
+"m": 8,
+"g": 0,
+"n": "San Pietro in Vincoli a Madignano",
+"t": "La statua in processione, la benedizione delle case, i tortelli, la cuccagna e il palio tra i cantoni.",
+"id": "comune-madignano",
+"q": "a fine mese",
+"k": 30,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «San Pietro in Vincoli a Madignano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/55cal.htm"
+},
+"i": "sagra-san-pietro-in-vincoli-a-madignano",
+"z": "Madignano",
+"dc": 1,
+"s": "San Pietro in Vincoli"
+},
+{
+"m": 8,
+"g": 0,
+"n": "Sant'Alessandro a Castel Gabbiano",
+"t": "La festa del patrono, con qualcosa da mangiare.",
+"id": "comune-castel-gabbiano",
+"q": "a fine mese",
+"k": 31,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Sant'Alessandro a Castel Gabbiano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/24cal.htm"
+},
+"i": "sagra-sant-alessandro-a-castel-gabbiano",
+"z": "Castel Gabbiano",
+"dc": 1,
+"s": "Sant'Alessandro"
+},
+{
+"m": 9,
+"g": 0,
+"n": "Il palio dei quater cantù",
+"t": "I rioni di Romanengo si sfidano per una settimana.",
+"id": "comune-romanengo",
+"q": "ai primi del mese",
+"k": 3,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Il palio dei quater cantù»",
+"u": "http://www.demologia.it/cremona/calendario/locale/86cal.htm"
+},
+"i": "sagra-il-palio-dei-quater-cantu",
+"z": "Romanengo",
+"dc": 1
+},
+{
+"m": 9,
+"g": 0,
+"n": "La Madonna del Pozzo a Offanengo",
+"t": "La fiera e la processione. Nacquero da un voto, quando una peste colpì le vacche, all'inizio del Settecento.",
+"id": "comune-offanengo",
+"q": "intorno all'8",
+"k": 8,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La Madonna del Pozzo a Offanengo»",
+"u": "http://www.demologia.it/cremona/calendario/locale/62cal.htm"
+},
+"i": "sagra-la-madonna-del-pozzo-a-offanengo",
+"z": "Offanengo",
+"dc": 1,
+"s": "Madonna del Pozzo"
+},
+{
+"m": 9,
+"g": 0,
+"n": "La corsa delle lumache",
+"t": "Ognuno porta la sua, trovata in un fosso o nell'orto.",
+"id": "comune-gombito",
+"q": "verso il 19",
+"k": 19,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La corsa delle lumache»",
+"u": "http://www.demologia.it/cremona/calendario/locale/49cal.htm"
+},
+"i": "sagra-la-corsa-delle-lumache",
+"z": "Gombito",
+"dc": 1
+},
+{
+"m": 9,
+"g": 0,
+"n": "Santa Croce a Camisano",
+"t": "Il villaggio di Santa Croce festeggia la sua nascita, nel 1975.",
+"id": "comune-camisano",
+"q": "ultima domenica",
+"k": 27,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Santa Croce a Camisano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/10cal.htm"
+},
+"i": "sagra-santa-croce-a-camisano",
+"z": "Santa Croce, Camisano",
+"dc": 1
+},
+{
+"m": 9,
+"g": 0,
+"n": "La sagra di Corte Madama",
+"t": "Si indovina quanto pesa il maiale.",
+"id": "comune-castelleone",
+"q": "a fine mese",
+"k": 28,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La sagra di Corte Madama»",
+"u": "http://www.demologia.it/cremona/calendario/locale/25cal.htm"
+},
+"i": "sagra-la-sagra-di-corte-madama",
+"z": "Corte Madama, Castelleone",
+"dc": 1,
+"fz": "frazione-corte-madama"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La sagra di Gallignano",
+"t": "La messa, qualcosa da mangiare e il luna park.",
+"id": "comune-soncino",
+"q": "verso il 19",
+"k": 19,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La sagra di Gallignano»",
+"u": "http://www.demologia.it/cremona/calendario/locale/97cal.htm"
+},
+"i": "sagra-la-sagra-di-gallignano",
+"z": "Gallignano, Soncino",
+"dc": 1,
+"fz": "frazione-gallignano"
+},
+{
+"m": 10,
+"g": 0,
+"n": "La sagra d'autunno di Genivolta",
+"t": "Bancarelle, giostre e quadri in mostra.",
+"id": "comune-genivolta",
+"q": "quarta domenica",
+"k": 25,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «La sagra d'autunno di Genivolta»",
+"u": "http://www.demologia.it/cremona/calendario/locale/47cal.htm"
+},
+"i": "sagra-la-sagra-d-autunno-di-genivolta",
+"z": "Genivolta",
+"dc": 1
+},
+{
+"m": 11,
+"g": 30,
+"n": "Sant'Andrea a Ticengo",
+"t": "La festa del patrono.",
+"id": "comune-ticengo",
+"q": "",
+"k": 30,
+"f": {
+"t": "Atlante Demologico Lombardo, rilevato verso il 2002, per «Sant'Andrea a Ticengo»",
+"u": "http://www.demologia.it/cremona/calendario/locale/104cal.htm"
+},
+"i": "sagra-sant-andrea-a-ticengo",
+"z": "Ticengo",
 "dc": 1,
 "s": "Sant'Andrea"
 }

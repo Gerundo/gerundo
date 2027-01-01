@@ -15,6 +15,7 @@ CHI=lambda v:dict(t='V. Ferrari, Toponomastica di Chieve, 1999, '+v,u=B+'toponom
 MAD=dict(t='V. Ferrari, Toponomastica di Madignano e Ripalta Vecchia, 1994, p. 6')
 TOR=dict(t='Parco del Tormo, opuscolo sui Comuni del parco')
 ROC=dict(t='San Rocco di Dovera, Ecomuseo della provincia di Cremona, 2006, pp. 4 e 22-24',u='https://ecomuseo.provincia.cremona.it/quaderni/pdf/quaderno3.pdf')
+SAG=dict(t='Atlante Demologico Lombardo, calendario di Soncino, rilevato verso il 2002',u='http://www.demologia.it/cremona/calendario/locale/97cal.htm')
 F=[]
 def z(n,c,d='',a='',t=(),q='',f=(),**k):F.append(dict(n=n,c=c,d=d,a=a,t=list(t),q=q,f=list(f),**k))
 TV,DV,BG,CP,RC,PL,CR,CD,PN,CV,CC,CB,CZ='Torlino Vimercati','Dovera','Bagnolo Cremasco','Corte Palasio','Ripalta Cremasca','Palazzo Pignano','Crema','Credera Rubbiano','Pandino','Caravaggio','Casaletto Ceredano','Capralba','Crespiatica'
@@ -229,6 +230,26 @@ z('Bottaiano','Ricengo','Butaià','La villa e la sua cascina',[
  "Com'era lavorare alla Obizza?",[CAS('19'),NAT,W('Bottaiano')],p=[9.74072,45.4164])
 
 slug=lambda s:re.sub('[^a-z]+','-',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()).strip('-')
+# frazioni dei 16 comuni cremaschi
+z('Corte Madama','Castelleone','','Il feudo della duchessa',["La «madama» è Bianca Maria Visconti, moglie di Francesco Sforza: questa terra era sua personalmente. Per i mulini della Corte usò l'acqua della roggia Gaiazza, che viene giù da Salvirola.", "È stata comune a sé. La parrocchia è di San Martino."],"Dov'erano i mulini della duchessa?",[W('Castelleone'),dict(t='V. Ferrari, Toponomastica di Salvirola, 1998',u=B+'toponomastica/download/Salvirola_n_5.pdf')])
+z('Regona','Castelleone',q='Che cosa si racconta di Regona?')
+z('Cà Nove','Castelleone',q='Che cosa si racconta di Cà Nove?')
+z('San Latino','Castelleone','','Una frazione, due comuni',["Una parte è di Castelleone, l'altra di Gombito. La chiesa è dell'Ottocento.", "Da queste parti passava una strada romana, tra Cremona e Milano."],"Da quale parte del confine abitavi, e cambiava qualcosa?",[W('Castelleone')])
+z('Trecca','Gombito',q='Che cosa si racconta di Trecca?')
+z('Vallotta','Castelleone',q='Che cosa si racconta di Vallotta?')
+z('Fustagno','Castelleone',q='Che cosa si racconta di Fustagno?')
+z('Vallotta di Sotto','Castelleone',q='Che cosa si racconta di Vallotta di Sotto?')
+z('La Pellegra','Castelleone',q='Che cosa si racconta di La Pellegra?')
+z('La Novella','Castelleone',q='Che cosa si racconta di La Novella?')
+z('Le Valli','Castelleone','','Cascine intorno a Bressanoro',["Circa 220 persone, quasi tutte in cascina. La chiesa è Santa Maria in Bressanoro, quella rifatta nel Quattrocento per il frate Amedeo Menezes de Silva. In agosto c'è la sagra."],"Com'è la sagra delle Valli?",[W('Castelleone'),dict(t='Lombardia Beni Culturali, scheda LMD80-00046, Santa Maria Bressanoro',u='https://lombardiabeniculturali.it/architetture/schede-complete/LMD80-00046')])
+z('Pradazzo','Castelleone',q='Che cosa si racconta di Pradazzo?')
+z('Valseresino','Castelleone',q='Che cosa si racconta di Valseresino?')
+z('Ripalta Vecchia','Madignano','Riólta','La riva vecchia',["Quando il Serio cambiò letto, le Ripalte si trovarono su due sponde: Nuova e Guerina da una parte, Vecchia e Arpina dall'altra. Nei documenti antichi questa si chiama semplicemente Rivolta, e il dialetto dice ancora Riólta.","La chiesa di Sant'Imerio fu rifondata nel 1041; quella di oggi fu rifatta tra il 1700 e il 1703. Ripalta Vecchia è stata comune fino al 1868, poi è passata a Madignano."],"Per andare all'altra Ripalta, da dove si attraversava il Serio?",[dict(t='V. Ferrari, Toponomastica di Madignano e Ripalta Vecchia, 1994',u='https://bibliotecadigitale.provincia.cremona.it/toponomastica/download/madignano_e_ripalta_vecchia_n_2.pdf'),dict(t='Wikipedia, Madignano (CC BY-SA)',u='https://it.wikipedia.org/wiki/Madignano')])
+z("Ca' del Facco",'Salvirola',q="Che cosa si racconta di Ca' del Facco?")
+z('Villacampagna','Soncino','','Sulla strada per Cremona',["Circa trecento persone. Paola Elisabetta Cerioli, nata a Soncino e fondatrice dell'Istituto della Sacra Famiglia, aprì qui una delle sue prime case.", "La chiesa è di San Bernardo, ma la festa è ai primi di maggio, per San Gottardo."],"Perché si festeggia San Gottardo, se la chiesa è di San Bernardo?",[W('Soncino'),SAG])
+z('Isengo','Soncino','','Le tombe sotto il metanodotto',["Negli anni Novanta, scavando per posare i tubi del gas, vennero fuori pozzi e tombe fatte di tegole. Forse erano di un insediamento longobardo.", "Ci vivono un centinaio di persone. La chiesa è di San Bartolomeo."],"Qualcuno ha visto gli scavi degli anni Novanta?",[W('Soncino')])
+z('Melotta','Casaletto di Sopra','La Melòta','Un naviglio in fondo a una gola',["Il naviglio scavato nel 1442 per Francesco Sforza qui taglia il pianalto e scorre in basso, tra rive ripide e boschi di farnie, olmi e carpini. Dal 1980 questo tratto è protetto.", "Sul pianalto un ponte a due file di archi, in parte crollato, scavalcava la valletta del naviglio per portare acqua ai campi di sopra. La tirava su una ruota, di una decina di metri. La ruota non c'è più.", "Anche la lontra se n'è andata, da più di mezzo secolo."],"Chi ha visto girare la ruota, o ne ha sentito parlare?",[W('Naviglio della Melotta'),W('Melotta'),W('Soncino'),dict(t='A. Dellera, Alla scoperta del Pianalto della Melotta, Cremaonline, 2016',u='https://www.cremaonline.it/rubriche/04-10-2016_Alla+scoperta+del+Pianalto+della+Melotta/')])
+z('Gallignano','Soncino','','Qui si abitava prima che a Soncino',["Sta più in alto del resto del comune, all'asciutto quando in basso c'erano le paludi. Nei dintorni sono state trovate due ville romane e alcune fornaci, e c'è chi pensa che Soncino sia nato dopo.", "La chiesa è di Sant'Imerio. La sagra è in ottobre."],"Che cosa si raccontava in casa delle ville romane di Gallignano?",[W('Soncino'),SAG])
 b=json.load(open(R+'/base.json'));P={n:p for n,p,_ in b['frazioni']}
 # mancano su OpenStreetMap come frazioni, o sono appena oltre il contorno della mappa
 for n,p,l in(('Bottaiano',[9.74072,45.4164],1),('Gaeta',[9.60516,45.36348],2)):
