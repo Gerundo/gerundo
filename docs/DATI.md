@@ -3,7 +3,7 @@
 Coordinate sempre `[longitudine, latitudine]` in WGS84.
 
 **`punti.json`**: elenco di fontanili (`k:"f"`), boschi (`"b"`), cascine (`"c"`), luoghi antichi (`"l"`).
-`id`, `k`, `n` nome, `n2` altro nome, `t` tipo, `c` comune, `p` punto, `u` scheda di origine.
+`id`, `k`, `n` nome, `n2` altro nome, `t` tipo, `c` comune, `p` punto, `u` scheda di origine. I musei sono `"l"` con `t:"Museo"`; dove un luogo già presente ne ospita uno c'è `mu:1` e `mus`, il nome del museo. `ap:1` vuol dire posizione approssimata, `nv:1` apertura non verificata. Le posizioni dei musei vengono da Wikidata (CC0).
 Fontanili: `st` stato nel censimento, `dr` data del rilievo, `acq` acqua, `al` come sale, `ve` vegetazione, `ac` accesso, `lo` località, `rg` roggia vicina, `ft`/`fa` collegamenti alle foto originali di testa e asta, che il sito non mostra, `solo` presente solo nella mappa di partenza.
 Boschi: `ha` ettari, `g` poligono, `pr` da guardare per primo. Cascine e luoghi: `cat` è nel catalogo regionale, `da` datazione, `sc` conservazione, `us` uso.
 

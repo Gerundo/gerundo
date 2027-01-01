@@ -2,6 +2,7 @@
 - Codice: MIT (`LICENSE`). Leaflet: BSD-2. Caratteri Overpass e Spectral: OFL.
 - Dati OpenStreetMap: ODbL, © collaboratori di OpenStreetMap. Dati della Regione Lombardia: secondo le singole banche dati.
 - Campi, case, filari, abitato e territorio intorno nel disegno (`sito/dati/campi/`, `terreno.json`, `intorno.json`): Regione Lombardia, Database topografico (rilievi 2006-2019) e DUSAF 8.0 (2024), CC BY 4.0, rielaborati. Le modifiche sono descritte in `docs/DATI.md`.
+- Musei: posizioni da Wikidata, CC0; testi riscritti, con le fonti in ogni pagina.
 - Fontanili, censimento regionale 2009-2011: licenza non trovata. Le foto del censimento non sono usate.
 - Storie dei comuni e voci tratte da Wikipedia: opere derivate, CC BY-SA 4.0, fonte in ogni pagina.
 - Sfondo satellitare e foto del 2021 nel confronto (ortofoto 2021): immagini lette dal vivo dal servizio regionale, mai copiate.
