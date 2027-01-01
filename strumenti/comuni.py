@@ -76,6 +76,7 @@ NAT=dict(t="Natura e ambiente nella provincia di Cremona dall'VIII al XIX secolo
 CAS=lambda pp:dict(t='V. Ferrari, in Antiche cascine e nuovi paesaggi agrari, Camera di Commercio di Cremona, 2013, p. '+pp)
 FF={"Spino d'Adda":[CAS('146')],'Capergnanica':[CAS('148')],'Ricengo':[PAS,NAT],'Quintano':[NAT,PAS],'Ripalta Guerina':[dict(t='V. Ferrari, Toponomastica di Ripalta Arpina, 1995',u=B+'toponomastica/download/Ripalta_Arpina_n_3.pdf')]}
 p_=R+'/natura_immagini.json';IM=json.load(open(p_)) if os.path.exists(p_) else {}
+FOTO=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'foto_paesi.json')))
 II={'Ricengo':'ricengo','Pieranica':'pieranica'}
 FF.update({
  "Offanengo":[{'t': 'Lombardia Beni Culturali, scheda CR210-00018, corredo della tomba 3', 'u': 'https://lombardiabeniculturali.it/reperti-archeologici/schede-complete/CR210-00018'}, {'t': 'V. Manenti, in Né troppa, né troppo poca, Museo della civiltà contadina di Offanengo, 2022, pp. 33-57', 'u': 'https://www.museoffa.it/wp-content/uploads/2025/06/Ne-troppa-ne-troppo-poca.pdf'}, {'t': 'Lombardia Beni Culturali, Territorio di Crema, sec. XVI - 1797', 'u': 'https://www.lombardiabeniculturali.it/istituzioni/schede/4001261/'}],
@@ -104,4 +105,5 @@ for n,v in C.items():
     d,pr,a,t,q=v[:5];w=v[5] if len(v)>5 else n;nn=n.replace(' - ','-')
     out.append(dict(id='comune-'+slug(n),k='comune',n=nn,d=d,pr=pr,a=a,t=t,q=q,p=cen[n],f=FF.get(nn,[])+[] if nn in SOLO else FF.get(nn,[])+[dict(t='Wikipedia, '+nn+' (CC BY-SA)',u=W+w.replace(' ','_').replace("'",'%27'))]))
     if II.get(nn) in IM: out[-1]['im']=[IM[II[nn]]]
+    elif nn in FOTO: out[-1]['im']=[FOTO[nn]]
 json.dump(out,open(R+'/comuni.json','w'),ensure_ascii=False,separators=(',',':'));print(len(out),'comuni')

@@ -250,6 +250,7 @@ z('Villacampagna','Soncino','','Sulla strada per Cremona',["Circa trecento perso
 z('Isengo','Soncino','','Le tombe sotto il metanodotto',["Negli anni Novanta, scavando per posare i tubi del gas, vennero fuori pozzi e tombe fatte di tegole. Forse erano di un insediamento longobardo.", "Ci vivono un centinaio di persone. La chiesa è di San Bartolomeo."],"Qualcuno ha visto gli scavi degli anni Novanta?",[W('Soncino')])
 z('Melotta','Casaletto di Sopra','La Melòta','Un naviglio in fondo a una gola',["Il naviglio scavato nel 1442 per Francesco Sforza qui taglia il pianalto e scorre in basso, tra rive ripide e boschi di farnie, olmi e carpini. Dal 1980 questo tratto è protetto.", "Sul pianalto un ponte a due file di archi, in parte crollato, scavalcava la valletta del naviglio per portare acqua ai campi di sopra. La tirava su una ruota, di una decina di metri. La ruota non c'è più.", "Anche la lontra se n'è andata, da più di mezzo secolo."],"Chi ha visto girare la ruota, o ne ha sentito parlare?",[W('Naviglio della Melotta'),W('Melotta'),W('Soncino'),dict(t='A. Dellera, Alla scoperta del Pianalto della Melotta, Cremaonline, 2016',u='https://www.cremaonline.it/rubriche/04-10-2016_Alla+scoperta+del+Pianalto+della+Melotta/')])
 z('Gallignano','Soncino','','Qui si abitava prima che a Soncino',["Sta più in alto del resto del comune, all'asciutto quando in basso c'erano le paludi. Nei dintorni sono state trovate due ville romane e alcune fornaci, e c'è chi pensa che Soncino sia nato dopo.", "La chiesa è di Sant'Imerio. La sagra è in ottobre."],"Che cosa si raccontava in casa delle ville romane di Gallignano?",[W('Soncino'),SAG])
+FOTO=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'foto_paesi.json')))
 b=json.load(open(R+'/base.json'));P={n:p for n,p,_ in b['frazioni']}
 # mancano su OpenStreetMap come frazioni, o sono appena oltre il contorno della mappa
 for n,p,l in(('Bottaiano',[9.74072,45.4164],1),('Gaeta',[9.60516,45.36348],2)):
@@ -263,6 +264,7 @@ for x in F:
     assert all(l in voci for l in x.get('lg',[])),x
     assert bool(x['t'])==bool(x['f']),x['n']
     y=dict(id='frazione-'+slug(x['n']),k='fraz',p=p,**{k:v for k,v in x.items() if v})
+    if x['n'] in FOTO:y['im']=[FOTO[x['n']]]
     O.append(y)
 N={x['n'] for x in O}
 assert not[n for n in P if n not in N and not n.startswith('Campisico')],'senza pagina'
