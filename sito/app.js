@@ -234,7 +234,7 @@ function nomi(){const z=map.getZoom(),k=[z,sat?1:0,sel?.id,[...filtro],Object.en
  for(const [q,m] of messi)if(!ora.has(q)){gN.removeLayer(m);messi.delete(q)}
  for(const [q,e] of ora)if(!messi.has(q))messi.set(q,L.marker(e.q,{icon:L.divIcon({className:e.c,html:e.h}),keyboard:false,interactive:false}).addTo(gN))}
 $("mappa").addEventListener("click",e=>{const a=e.target.closest("[data-c]");if(a){e.preventDefault();e.stopPropagation();apri(BY[a.dataset.c])}},true);
-function evid(){gS.clearLayers();if(acceso)for(const i of acceso.ids){const y=BY[i];if(y)for(const [color,weight] of[["#0b0b0b",7],["#ffe14d",3.5]])L.circleMarker(ll(y.p),{renderer:cC,color,weight,radius:10,fill:false,interactive:false}).addTo(gS)}if(!sel||!sel.p&&!sel.l)return;
+function evid(){gS.clearLayers();if(acceso)for(const i of acceso.ids){const y=BY[i];if(y)for(const [color,weight] of[["#33261e",7],["#ffe14d",3.5]])L.circleMarker(ll(y.p),{renderer:cC,color,weight,radius:10,fill:false,interactive:false}).addTo(gS)}if(!sel||!sel.p&&!sel.l)return;
  const z=map.getZoom(),A=sat?K():{...K(),...CARTA()},o={renderer:cC,interactive:false,fill:false},su=(f,w)=>{for(const [color,piu,opacity] of[["#084c65",7,.8],["#fffcf3",4,1]])f({...o,color,opacity,weight:w+piu}).addTo(gS)};
  if(sel.l){const l=sel.l.map(s=>s.map(ll)),v=via(sel),w=Math.max(v?largo("via",z):largo(rango(sel),z),3.5);su(q=>L.polyline(l,q),w);L.polyline(l,{...o,color:v?"#965522":"#277698",weight:w,dashArray:sel.k=="s"?"8 6":null,lineCap:sel.k=="s"?"butt":"round"}).addTo(gS)}
  else if(sel.g)su(q=>L.polygon(sel.g.map(r=>r.map(ll)),q),1);
@@ -263,7 +263,7 @@ const ridisegna=()=>{const a=$("filtri").scrollLeft,b=$("sotto").scrollLeft;filt
 // Primo tocco: accende il tema e apre i suoi tipi. Se il tema è acceso ma un altro è aperto, lo apre. Se è già aperto, lo spegne.
 $("filtri").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(b.dataset.spegni)acceso=null;else if(!k)pulisci();else if(aperto==k){filtro.delete(k);delete scelti[k];aperto=[...filtro].pop()||""}else{filtro.add(k);aperto=k;$("sotto").scrollLeft=0}ridisegna();if(k)$("filtri").querySelector(`[data-k="${k}"]`).focus({preventScroll:true})};
 $("sotto").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g,s=scelti[aperto]??=new Set;if(g==="")s.clear();else s.has(+g)?s.delete(+g):s.add(+g);ridisegna();$("sotto").querySelector(`[data-g="${g}"]`).focus({preventScroll:true})};
-$("qui").onclick=()=>{const no=()=>{$("stato").textContent="Il telefono non mi dà la posizione. Controlla il permesso nel browser."};if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{const q=[p.coords.latitude,p.coords.longitude];io?.remove();io=L.circleMarker(q,{radius:9,color:"#fff",weight:3,fillColor:"#0b0b0b",fillOpacity:1,interactive:false}).addTo(map);if(ZONA.pad(.1).contains(q))map.setView(q,15);else $("stato").textContent="Sei fuori dal territorio della mappa."},no,{enableHighAccuracy:true,timeout:9000})};
+$("qui").onclick=()=>{const no=()=>{$("stato").textContent="Il telefono non mi dà la posizione. Controlla il permesso nel browser."};if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{const q=[p.coords.latitude,p.coords.longitude];io?.remove();io=L.circleMarker(q,{radius:9,color:"#fff",weight:3,fillColor:"#33261e",fillOpacity:1,interactive:false}).addTo(map);if(ZONA.pad(.1).contains(q))map.setView(q,15);else $("stato").textContent="Sei fuori dal territorio della mappa."},no,{enableHighAccuracy:true,timeout:9000})};
 // --- ricerca
 let IDX=[],su=-1;function trova(q){const w=pul(q).split(/\s+/).filter(Boolean);if(!w.length)return[];const r=[];for(const [x,n,t] of IDX){if(!w.every(k=>t.includes(k)))continue;const a=pul(q);r.push([x,(n==a?100:n.startsWith(a)?50:n.includes(a)?25:0)+(x.k=="comune"?20:x.k=="fraz"?18:eVoce(x)?15:storia(x)?8:0)-(x.an?40:0)])}return r.sort((a,b)=>b[1]-a[1]).slice(0,12).map(a=>a[0])}
 const voce=(x,s)=>`<a href="#${esc(x.id)}">${punto(tema(x))}<span>${esc(nome(x))}<small>${esc(s??(eVoce(x)?`${tipoDi(x)}, ${x.a}`:[tipoDi(x),x.c].filter(Boolean).join(", ")))}</small></span></a>`;
@@ -315,9 +315,9 @@ $("vScopri").addEventListener("click",e=>{const b=e.target.closest("[data-t]"),r
 // il disegno d'apertura: le acque vere del territorio, tutte insieme
 function lago(){const cv=$("lago");if(!cv||!cv.clientWidth)return;const w=cv.clientWidth,h=cv.clientHeight,r=Math.min(2,devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const g=cv.getContext("2d");g.scale(r,r);const b=rett({g:[base.per]}),k=Math.cos(45.4*R2),st=w>800,s=(st?w*.56:w*1.25)/(b[2]-b[0]),cx=st?w*.7:w*.55,cy=st?h*.5:h*.4,X=p=>cx+(p[0]-(b[0]+b[2])/2)*s,Y=p=>cy-(p[1]-45.40)*s/k;
  const li=(l,c,wd)=>{g.strokeStyle=c;g.lineWidth=wd;g.beginPath();for(const q of l)q.forEach((p,i)=>i?g.lineTo(X(p),Y(p)):g.moveTo(X(p),Y(p)));g.stroke()};g.lineCap=g.lineJoin="round";
- for(const x of PT)if(x.k=="r")li(x.l,x.an?"#6a6a6a":"#fff",x.an?.7:1.3);for(const f of base.fiumi)li(f.l,"#d3121e",/^(Adda|Serio|Oglio)$/.test(f.n)?5:1.6);
+ for(const x of PT)if(x.k=="r")li(x.l,x.an?"#6a6a6a":"#fff",x.an?.7:1.3);for(const f of base.fiumi)li(f.l,"#e08a63",/^(Adda|Serio|Oglio)$/.test(f.n)?5:1.6);
  g.fillStyle="#fff";for(const x of PT)if(x.k=="f"){g.beginPath();g.arc(X(x.p),Y(x.p),st?2.2:1.8,0,7);g.fill()}
- const v=st?g.createLinearGradient(0,0,w*.62,0):g.createLinearGradient(0,h,0,h*.1);v.addColorStop(0,"#0b0b0b");v.addColorStop(st?.5:.55,"#0b0b0bd9");v.addColorStop(1,"#0b0b0b00");g.fillStyle=v;g.fillRect(0,0,w,h)}
+ const v=st?g.createLinearGradient(0,0,w*.62,0):g.createLinearGradient(0,h,0,h*.1);v.addColorStop(0,"#33261e");v.addColorStop(st?.5:.55,"#33261ed9");v.addColorStop(1,"#33261e00");g.fillStyle=v;g.fillRect(0,0,w,h)}
 // --- pagine
 const elenco=(t,a,s)=>`<h2>${t}</h2><ul class="voci">${a.map(x=>`<li>${voce(x,s(x))}</li>`).join("")}</ul>`;
 // le tessere: foto se c'è, altrimenti il pezzo di mappa o il nome in dialetto
